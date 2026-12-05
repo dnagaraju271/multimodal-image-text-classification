@@ -22,6 +22,12 @@ results/*
 !results/README.md
 !results/figures/
 !results/experiments/
+!results/model_comparison.json
+!results/model_comparison.csv
+!results/per_class_metrics.csv
+!results/analysis.json
+!results/analysis.md
+!results/early_stopping_split.json
 results/figures/*
 
 # Local caches and backups (not source code)
