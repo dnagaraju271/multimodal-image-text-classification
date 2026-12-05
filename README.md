@@ -1,10 +1,10 @@
-# Multi-Modal Classification and Analysis of Images and Text using Deep Learning
+# Multimodal Image and Text Classification
 
-**Course:** IG.3510 Machine Learning, ISEP, academic year 2026–2027
-**Student:** Nagaraju Dharavath
-**Live demo (runs in your browser, no server):** [dnagaraju271.github.io/projects/multimodal-classification/live](https://dnagaraju271.github.io/projects/multimodal-classification/live/)
-**Project page:** [dnagaraju271.github.io/projects/multimodal-classification](https://dnagaraju271.github.io/projects/multimodal-classification/)
-**Full report:** [docs/Multimodal_Classification_Report.pdf](docs/Multimodal_Classification_Report.pdf)
+Seven-class, multi-label object classification from photos and their captions, comparing an image CNN, a caption RNN and their fusion.
+
+- **Live demo:** [runs in your browser, no server needed](https://dnagaraju271.github.io/projects/multimodal-classification/live/)
+- **Project page:** [dnagaraju271.github.io/projects/multimodal-classification](https://dnagaraju271.github.io/projects/multimodal-classification/)
+- **Full report:** [docs/Multimodal_Classification_Report.pdf](docs/Multimodal_Classification_Report.pdf)
 
 This project tests whether combining a photo with its caption classifies objects better than either source alone. Three models are compared on a seven-class, multi-label subset of MS COCO 2017 (bicycle, bird, bus, cat, dog, horse, motorcycle):
 
@@ -44,9 +44,11 @@ Cross-validation on train2017 chose the image backbone and the text encoder befo
 
 Per-class metrics: [results/per_class_metrics.csv](results/per_class_metrics.csv). Bootstrap intervals and the caption-robustness test: [results/analysis.md](results/analysis.md). Every cross-validation run: [results/experiments/](results/experiments/).
 
-### Academic decisions confirmed with the professor
+### Design decisions
 
-The professor confirmed that either **softmax or sigmoid** outputs can be used, and that a **BiLSTM** is acceptable. This project uses **sigmoid** outputs, because one image can contain several of the seven classes; softmax would force the class scores to compete as mutually exclusive alternatives. For the text branch, a BiGRU and a BiLSTM were both cross-validated, with learned and Word2Vec embeddings. The BiGRU with Word2Vec scored best (0.852 against 0.830 macro-F1 for the BiLSTM with Word2Vec), so the final model uses it.
+- **Sigmoid outputs, not softmax.** One image can contain several of the seven classes. Softmax would force the class scores to compete as mutually exclusive alternatives, so each class gets an independent sigmoid and a 0.5 threshold.
+- **BiGRU with Word2Vec for text.** A BiGRU and a BiLSTM were both cross-validated, each with learned and with Word2Vec embeddings. The BiGRU with Word2Vec scored best: 0.852 macro-F1, against 0.830 for the BiLSTM with Word2Vec.
+- **Two-stage fusion training.** Each branch is trained on its own first, then the fusion head, which avoids the image branch overfitting before the text branch has learned.
 
 ### Reading a live prediction
 
