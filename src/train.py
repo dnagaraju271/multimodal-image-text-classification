@@ -20,7 +20,7 @@ import tensorflow as tf
 from src.config import CLASSES, MODELS, RESULTS, SEED
 from src.data_pipeline import fit_vectorizer, label_matrix, load_manifest
 from src.metrics import calculate_metrics
-from src.models import BACKBONES, EMBEDDINGS, RNN_TYPES, ModelConfig
+from src.models import BACKBONES, EMBEDDINGS, FUSION_TRAINING, RNN_TYPES, ModelConfig
 from src.text_embeddings import build_embedding_matrix
 from src.training import (
     EARLY_STOPPING_FRACTION, MODEL_KINDS, fit_model, load_vectorizer, predict_probabilities,
@@ -65,7 +65,7 @@ def resolve_config(args):
     config = ModelConfig.from_json(args.config) if args.config else ModelConfig()
     overrides = {
         "backbone": args.backbone, "rnn": args.rnn, "embedding": args.embedding,
-        "fusion_layers": args.fusion_layers, "fusion_units": args.fusion_units,
+        "fusion_layers": args.fusion_layers, "fusion_training": args.fusion_training, "fusion_units": args.fusion_units,
         "dropout": args.dropout, "learning_rate": args.learning_rate, "batch_size": args.batch_size,
     }
     return dataclasses.replace(config, **{k: v for k, v in overrides.items() if v is not None})
@@ -83,6 +83,7 @@ def main():
     parser.add_argument("--embedding", choices=EMBEDDINGS)
     parser.add_argument("--fusion-layers", type=int)
     parser.add_argument("--fusion-units", type=int)
+    parser.add_argument("--fusion-training", choices=FUSION_TRAINING)
     parser.add_argument("--glove-path")
     parser.add_argument("--models", nargs="+", default=list(MODEL_KINDS), choices=MODEL_KINDS)
     parser.add_argument("--fine-tune", action="store_true")
@@ -126,13 +127,27 @@ def main():
     MODELS.mkdir(parents=True, exist_ok=True)
     run = {"config": config.to_dict(), "epochs_requested": args.epochs, "fine_tune": args.fine_tune,
            "embedding": embedding_info, "tensorflow": tf.__version__, "models": {}}
-    for kind in args.models:
+    trained = {}
+    for kind in [k for k in MODEL_KINDS if k in args.models]:
         print(f"\n===== {kind} =====")
         start = time.time()
+        branch_models = None
+        if kind == "multimodal" and config.fusion_training == "two_stage":
+            branch_models = []
+            for branch in ("image_only", "text_only"):
+                if branch not in trained:
+                    path = MODELS / f"{branch}.keras"
+                    if not path.exists():
+                        raise FileNotFoundError(f"Two-stage fusion needs {path}; train {branch} first.")
+                    print(f"Loading {branch} from {path} for two-stage fusion")
+                    trained[branch] = tf.keras.models.load_model(path, compile=False)
+                branch_models.append(trained[branch])
         model, history = fit_model(
             kind, fit_train, early_stop, vectorizer, epochs=args.epochs,
             fine_tune=args.fine_tune, config=config, embedding_matrix=matrix, weights=weights,
+            branch_models=branch_models,
         )
+        trained[kind] = model
         model.save(MODELS / f"{kind}.keras")
         completed = getattr(history, "total_epochs_completed", len(history.history.get("loss", [])))
         run["models"][kind] = {"epochs_completed": completed, "seconds": round(time.time() - start),

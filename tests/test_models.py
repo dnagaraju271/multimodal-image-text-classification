@@ -125,3 +125,19 @@ def test_pretrained_weights_load_with_preprocessing_layer(tmp_path, backbone):
         if layer.get_weights():
             for a, b in zip(layer.get_weights(), encoder.get_layer(layer.name).get_weights()):
                 np.testing.assert_array_equal(a, b)
+
+
+def test_transfer_branch_weights_into_fusion_model():
+    from src.models import transfer_branch_weights
+    config = ModelConfig(rnn="gru")
+    image = build_model("image_only", 40, config=config, image_input="features")
+    text = build_model("text_only", 40, config=config)
+    fusion = build_model("multimodal", 40, config=config, image_input="features")
+    copied = transfer_branch_weights(fusion, [image, text])
+    assert set(copied) == {"image_projection", "word_embedding", "bidirectional_gru", "text_projection"}
+    for name in copied:
+        source = image if name == "image_projection" else text
+        for a, b in zip(source.get_layer(name).get_weights(), fusion.get_layer(name).get_weights()):
+            np.testing.assert_array_equal(a, b)
+    with pytest.raises(ValueError):
+        ModelConfig(fusion_training="bogus")

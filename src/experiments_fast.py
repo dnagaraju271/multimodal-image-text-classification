@@ -36,7 +36,8 @@ from src.data_pipeline import fit_vectorizer, label_matrix, load_manifest
 from src.features import load_features
 from src.losses import WeightedBinaryCrossentropy
 from src.metrics import calculate_metrics
-from src.models import BACKBONES, EMBEDDINGS, RNN_TYPES, ModelConfig, build_model
+from src.models import (BACKBONES, EMBEDDINGS, FUSION_TRAINING, RNN_TYPES, ModelConfig, build_model,
+                        transfer_branch_weights)
 from src.text_embeddings import build_embedding_matrix
 from src.training import positive_weights, split_early_stopping
 
@@ -92,8 +93,7 @@ def run_one(kind, config, train, store, fit_idx, eval_idx, seed, max_epochs, pat
     fit_all = train.iloc[fit_idx]
     fit_part, stop_part = split_early_stopping(fit_all.reset_index(drop=True), seed=seed)
     # Map the inner split back to positions in ``train`` for feature lookup.
-    fit_pos = fit_all.index.to_numpy()
-    id_to_pos = dict(zip(fit_all.image_id, fit_pos))
+    id_to_pos = dict(zip(fit_all.image_id, fit_all.index.to_numpy()))
     fit_rows = np.array([id_to_pos[i] for i in fit_part.image_id])
     stop_rows = np.array([id_to_pos[i] for i in stop_part.image_id])
     eval_rows = np.asarray(eval_idx)
@@ -106,36 +106,57 @@ def run_one(kind, config, train, store, fit_idx, eval_idx, seed, max_epochs, pat
         matrix, info = build_embedding_matrix(
             config.embedding, vectorizer, captions, config.embedding_dim, glove_path
         )
-        all_tokens = vectorizer(train.caption.fillna("").astype(str).to_numpy()).numpy()
-        inputs["text"] = all_tokens
+        inputs["text"] = vectorizer(train.caption.fillna("").astype(str).to_numpy()).numpy()
     if kind in ("image_only", "multimodal"):
         inputs["image_features"] = store.get(config.backbone)
     labels = label_matrix(train)
+    loss = WeightedBinaryCrossentropy(positive_weights(fit_part))
 
-    def pick(rows):
-        x = {name: values[rows] for name, values in inputs.items()}
-        if kind == "image_only":
-            x = x["image_features"]
-        elif kind == "text_only":
-            x = x["text"]
-        return x, labels[rows]
+    def pick(model_kind, rows):
+        if model_kind == "image_only":
+            return inputs["image_features"][rows], labels[rows]
+        if model_kind == "text_only":
+            return inputs["text"][rows], labels[rows]
+        return {name: values[rows] for name, values in inputs.items()}, labels[rows]
 
-    model = build_model(kind, vocab_size, config=config, embedding_matrix=matrix, image_input="features")
-    model.compile(optimizer=tf.keras.optimizers.Adam(config.learning_rate),
-                  loss=WeightedBinaryCrossentropy(positive_weights(fit_part)))
-    x_fit, y_fit = pick(fit_rows)
-    x_stop, y_stop = pick(stop_rows)
-    history = model.fit(
-        x_fit, y_fit, validation_data=(x_stop, y_stop), epochs=max_epochs,
-        batch_size=config.batch_size, verbose=0, shuffle=True,
-        callbacks=[tf.keras.callbacks.EarlyStopping(
-            monitor="val_loss", patience=patience, restore_best_weights=True)],
-    )
-    x_eval, y_eval = pick(eval_rows)
+    def fit(model_kind, learning_rate, model=None):
+        if model is None:
+            tf.keras.utils.set_random_seed(seed)
+            model = build_model(model_kind, vocab_size, config=config, embedding_matrix=matrix,
+                                image_input="features")
+        model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate), loss=loss)
+        x_fit, y_fit = pick(model_kind, fit_rows)
+        history = model.fit(
+            x_fit, y_fit, validation_data=pick(model_kind, stop_rows), epochs=max_epochs,
+            batch_size=config.batch_size, verbose=0, shuffle=True,
+            callbacks=[tf.keras.callbacks.EarlyStopping(
+                monitor="val_loss", patience=patience, restore_best_weights=True)],
+        )
+        return model, len(history.history["val_loss"])
+
+    if kind == "multimodal" and config.fusion_training == "two_stage":
+        image_model, image_epochs = fit("image_only", config.learning_rate)
+        text_model, text_epochs = fit("text_only", config.learning_rate)
+        tf.keras.utils.set_random_seed(seed)
+        model = build_model("multimodal", vocab_size, config=config, embedding_matrix=matrix,
+                            image_input="features")
+        branches = transfer_branch_weights(model, [image_model, text_model])
+        for name in branches:
+            model.get_layer(name).trainable = False
+        model, head_epochs = fit("multimodal", config.learning_rate, model)
+        frozen_embedding = config.embedding.endswith("_frozen")
+        for name in branches:
+            model.get_layer(name).trainable = not (name == "word_embedding" and frozen_embedding)
+        model, tune_epochs = fit("multimodal", config.learning_rate / 10, model)
+        epochs = {"epochs_run": image_epochs + text_epochs + head_epochs + tune_epochs,
+                  "stage_epochs": [image_epochs, text_epochs, head_epochs, tune_epochs]}
+    else:
+        model, run_epochs = fit(kind, config.learning_rate)
+        epochs = {"epochs_run": run_epochs}
+
+    x_eval, y_eval = pick(kind, eval_rows)
     probabilities = tf.math.sigmoid(model.predict(x_eval, batch_size=256, verbose=0)).numpy()
-    metrics = calculate_metrics(y_eval, probabilities)
-    losses = history.history["val_loss"]
-    return metrics, {"epochs_run": len(losses), "best_epoch": int(np.argmin(losses)) + 1, **info}
+    return calculate_metrics(y_eval, probabilities), {**epochs, **info}
 
 
 class RunLog:
@@ -259,14 +280,15 @@ def stage_compare(args):
 def stage_search(args):
     train = train_partition()
     store, log, split_list = FeatureStore(train), RunLog("search"), folds(train, args.folds)
-    base = _base_config(args)
+    base = dataclasses.replace(_base_config(args), fusion_training=args.fusion_training)
     combos = list(itertools.product(*SEARCH_SPACE.values()))
     random.Random(SEED).shuffle(combos)
     # Trial 1 is always the current head, so the search can only match or beat it.
-    current = (3e-4, 32, base.fusion_layers, base.fusion_units, base.dropout)
+    current = (base.learning_rate, base.batch_size, base.fusion_layers, base.fusion_units, base.dropout)
     trials = [current] + [c for c in combos if c != current][: max(args.trials - 1, 0)]
     print(f"Random search on the multimodal model: {len(trials)} trials x {args.folds} folds "
-          f"(backbone={base.backbone}, rnn={base.rnn}, embedding={base.embedding})")
+          f"(backbone={base.backbone}, rnn={base.rnn}, embedding={base.embedding}, "
+          f"fusion_training={base.fusion_training})")
     rows = []
     for number, values in enumerate(trials, 1):
         config = dataclasses.replace(base, **dict(zip(SEARCH_SPACE, values)))
@@ -274,7 +296,8 @@ def stage_search(args):
                  f"L={config.fusion_layers} u={config.fusion_units} d={config.dropout}")
         rows.append(cross_validate(log, label, "multimodal", config, train, store, split_list, args))
     best = max(rows, key=_rank_key)
-    _write("search", {"search": "random search", "space": SEARCH_SPACE,
+    _write(f"search_{base.fusion_training}", {"search": "random search", "space": SEARCH_SPACE,
+                      "fusion_training": base.fusion_training,
                       "selection_metric": "mean macro-F1 across folds (mAP breaks ties)",
                       "best": best, "trials": rows}, rows)
     _save_best(ModelConfig.from_dict(best["config"]), "search", {"best_trial": best["label"],
@@ -289,6 +312,12 @@ def stage_cv(args):
     print(f"{args.folds}-fold cross-validation of the selected configuration: {config.to_dict()}")
     rows = [cross_validate(log, f"{kind} (selected)", kind, config, train, store, split_list, args)
             for kind in ("image_only", "text_only", "multimodal")]
+    # Ablation: the same fusion model trained the other way, to measure the effect
+    # of the fusion training strategy.
+    other = [m for m in FUSION_TRAINING if m != config.fusion_training][0]
+    rows.append(cross_validate(log, f"multimodal ({other}, ablation)", "multimodal",
+                               dataclasses.replace(config, fusion_training=other),
+                               train, store, split_list, args))
     _write("cv", {"protocol": f"{args.folds}-fold stratified CV on official_train (cached features, "
                               "frozen backbone)", "config": config.to_dict(), "results": rows}, rows)
     _print_table(rows)
@@ -319,6 +348,8 @@ def main():
                         choices=EMBEDDINGS)
     parser.add_argument("--glove-path", default=None)
     parser.add_argument("--glove-dim", type=int, default=100)
+    parser.add_argument("--fusion-training", choices=FUSION_TRAINING, default="two_stage",
+                        help="search stage: how the fusion model is trained (default two_stage)")
     parser.add_argument("--ignore-best", action="store_true",
                         help="start from the default configuration instead of best_config.json")
     args = parser.parse_args()

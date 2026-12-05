@@ -1,0 +1,33 @@
+{
+  "config": {
+    "backbone": "efficientnetb0",
+    "rnn": "gru",
+    "rnn_units": 64,
+    "bidirectional": true,
+    "embedding": "word2vec",
+    "embedding_dim": 128,
+    "fusion_layers": 3,
+    "fusion_units": 256,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "fusion_training": "two_stage"
+  },
+  "history": [
+    {
+      "stage": "compare",
+      "best_image": "image_only efficientnetb0",
+      "best_text": "text_only gru word2vec"
+    },
+    {
+      "stage": "search",
+      "best_trial": "trial 14 lr=0.001 bs=32 L=1 u=512 d=0.3",
+      "macro_f1_mean": 0.772017220514972
+    },
+    {
+      "stage": "search",
+      "best_trial": "trial 17 lr=0.001 bs=16 L=3 u=256 d=0.3",
+      "macro_f1_mean": 0.8552179650101982
+    }
+  ]
+}

@@ -37,6 +37,12 @@ BACKBONES = {
 }
 RNN_TYPES = ("lstm", "gru")
 EMBEDDINGS = ("learned", "word2vec", "word2vec_frozen", "glove", "glove_frozen")
+# "end_to_end": train the whole fusion model at once.
+# "two_stage": pretrain the image-only and text-only models, copy their branch
+# weights into the fusion model, train the fusion head with the branches frozen,
+# then fine-tune everything at a 10x lower learning rate. This avoids the image
+# branch overfitting before the text branch has learned (modality imbalance).
+FUSION_TRAINING = ("end_to_end", "two_stage")
 IMAGENET_BGR_MEAN = (103.939, 116.779, 123.68)
 
 
@@ -53,6 +59,7 @@ class ModelConfig:
     dropout: float = 0.4
     learning_rate: float = 1e-4
     batch_size: int = 8
+    fusion_training: str = "end_to_end"
 
     def __post_init__(self):
         if self.backbone not in BACKBONES:
@@ -61,6 +68,8 @@ class ModelConfig:
             raise ValueError(f"Unknown rnn {self.rnn!r}; choose from {RNN_TYPES}")
         if self.embedding not in EMBEDDINGS:
             raise ValueError(f"Unknown embedding {self.embedding!r}; choose from {EMBEDDINGS}")
+        if self.fusion_training not in FUSION_TRAINING:
+            raise ValueError(f"Unknown fusion_training {self.fusion_training!r}; choose from {FUSION_TRAINING}")
         if self.fusion_layers < 1:
             raise ValueError("fusion_layers must be at least 1")
 
@@ -210,3 +219,21 @@ def build_model(
         name = "image" if image_input == "pixels" else "image_features"
         return keras.Model({name: image_in, "text": text_in}, logits, name="multimodal_classifier")
     raise ValueError(f"Unknown model kind: {kind}")
+
+
+def transfer_branch_weights(target, sources, skip=("class_logits",)):
+    """Copy weights from unimodal models into ``target`` for layers with the same name.
+
+    Returns the names of the layers that received weights (the pretrained branches).
+    """
+    target_names = {layer.name for layer in target.layers}
+    copied = []
+    for source in sources:
+        for layer in source.layers:
+            if layer.name in skip or layer.name not in target_names or not layer.get_weights():
+                continue
+            target.get_layer(layer.name).set_weights(layer.get_weights())
+            copied.append(layer.name)
+    if not copied:
+        raise RuntimeError("No branch weights were transferred into the fusion model.")
+    return copied

@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 from src.config import MODELS, SEED, SEQUENCE_LENGTH
 from src.data_pipeline import label_matrix, make_dataset
 from src.losses import WeightedBinaryCrossentropy
-from src.models import ModelConfig, build_model
+from src.models import ModelConfig, build_model, transfer_branch_weights
 
 MODEL_KINDS = ("image_only", "text_only", "multimodal")
 EARLY_STOPPING_FRACTION = 0.10
@@ -78,12 +78,14 @@ def fit_model(
     kind, train_frame, validation_frame, vectorizer, epochs=8, batch_size=None,
     learning_rate=None, dropout=None, fine_tune=False, verbose=2,
     config: ModelConfig | None = None, embedding_matrix=None, weights="imagenet",
-    fine_tune_layers=30,
+    fine_tune_layers=30, branch_models=None,
 ):
     """Train a full pixel-input model.
 
     ``validation_frame`` is used only for early stopping. Explicit
     ``batch_size``/``learning_rate``/``dropout`` arguments override ``config``.
+    For a two-stage multimodal model, ``branch_models`` must hold the trained
+    image-only and text-only models whose branches are reused.
     """
     config = dataclasses.replace(config or ModelConfig())
     if batch_size is not None:
@@ -95,9 +97,11 @@ def fit_model(
     tf.keras.utils.set_random_seed(SEED)
     model = build_model(kind, len(vectorizer.get_vocabulary()), config=config,
                         embedding_matrix=embedding_matrix, weights=weights)
-    _compile(model, train_frame, config.learning_rate)
     train_ds = make_dataset(train_frame, vectorizer, kind, config.batch_size, shuffle=True)
     val_ds = make_dataset(validation_frame, vectorizer, kind, config.batch_size, shuffle=False)
+    if kind == "multimodal" and config.fusion_training == "two_stage":
+        return _fit_two_stage(model, config, branch_models, train_frame, train_ds, val_ds, epochs, verbose)
+    _compile(model, train_frame, config.learning_rate)
     use_fine_tuning = fine_tune and kind in ("image_only", "multimodal") and epochs >= 3
     frozen_epochs = max(1, epochs - 2) if use_fine_tuning else epochs
     first_callbacks = [tf.keras.callbacks.EarlyStopping(
@@ -136,6 +140,40 @@ def fit_model(
     # Keras History contains only the most recent .fit() call. Preserve the
     # total across frozen and fine-tuning phases for accurate experiment logs.
     history.total_epochs_completed = total_epochs_completed
+    history.phase_log = log
+    return model, history
+
+
+def _fit_two_stage(model, config, branch_models, train_frame, train_ds, val_ds, epochs, verbose):
+    """Fusion with pretrained branches: train the head, then fine-tune the branches.
+
+    The image encoder keeps the weights it learned (including fine-tuning) in the
+    image-only model and stays frozen; the projections, the recurrent layer and
+    (unless frozen by the config) the word embedding are fine-tuned at lr / 10.
+    """
+    if not branch_models or len(branch_models) != 2:
+        raise ValueError("Two-stage fusion needs the trained image_only and text_only models.")
+    branches = transfer_branch_weights(model, branch_models)
+    for name in branches:
+        model.get_layer(name).trainable = False
+    log, total = {}, 0
+    phases = (("fusion_head", config.learning_rate), ("branch_fine_tune", config.learning_rate / 10))
+    for phase, learning_rate in phases:
+        if phase == "branch_fine_tune":
+            frozen_embedding = config.embedding.endswith("_frozen")
+            for name in branches:
+                keep_frozen = name == "image_encoder" or (name == "word_embedding" and frozen_embedding)
+                model.get_layer(name).trainable = not keep_frozen
+        _compile(model, train_frame, learning_rate)
+        history = model.fit(
+            train_ds, validation_data=val_ds, epochs=epochs, verbose=verbose, shuffle=False,
+            callbacks=[tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=2,
+                                                        restore_best_weights=True)],
+        )
+        total += len(history.history.get("loss", []))
+        log[phase] = {k: [float(v) for v in vals] for k, vals in history.history.items()}
+    log["transferred_layers"] = branches
+    history.total_epochs_completed = total
     history.phase_log = log
     return model, history
 
