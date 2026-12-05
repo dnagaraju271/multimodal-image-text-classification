@@ -1,0 +1,283 @@
+{
+  "split": "official_val",
+  "images": 750,
+  "captions_changed_by_masking": 642,
+  "masked_captions_still_with_class_word": 0,
+  "class_words": {
+    "bicycle": [
+      "bicycle",
+      "bicycles",
+      "bike",
+      "bikes",
+      "biking",
+      "biker",
+      "bikers",
+      "cyclist",
+      "cyclists",
+      "cycle",
+      "cycles",
+      "cycling"
+    ],
+    "bird": [
+      "bird",
+      "birds",
+      "seagull",
+      "seagulls",
+      "gull",
+      "gulls",
+      "pigeon",
+      "pigeons",
+      "duck",
+      "ducks",
+      "parrot",
+      "parrots",
+      "hawk",
+      "hawks",
+      "owl",
+      "owls",
+      "sparrow",
+      "sparrows",
+      "goose",
+      "geese",
+      "swan",
+      "swans",
+      "crow",
+      "crows",
+      "eagle",
+      "eagles",
+      "jay"
+    ],
+    "bus": [
+      "bus",
+      "buses",
+      "busses",
+      "buss",
+      "trolley",
+      "trolleys"
+    ],
+    "cat": [
+      "cat",
+      "cats",
+      "kitten",
+      "kittens",
+      "kitty",
+      "kitties",
+      "feline",
+      "felines"
+    ],
+    "dog": [
+      "dog",
+      "dogs",
+      "puppy",
+      "puppies",
+      "pup",
+      "pups",
+      "canine",
+      "canines",
+      "terrier",
+      "terriers",
+      "retriever",
+      "retrievers",
+      "shepherd",
+      "shepherds",
+      "shepard"
+    ],
+    "horse": [
+      "horse",
+      "horses",
+      "pony",
+      "ponies",
+      "foal",
+      "foals",
+      "stallion",
+      "stallions",
+      "mare",
+      "mares",
+      "equestrian",
+      "jockey",
+      "jockeys"
+    ],
+    "motorcycle": [
+      "motorcycle",
+      "motorcycles",
+      "motorbike",
+      "motorbikes",
+      "motorcyclist",
+      "motorcyclists",
+      "moped",
+      "mopeds",
+      "scooter",
+      "scooters"
+    ]
+  },
+  "image_only_independent_of_caption": true,
+  "caption_robustness": {
+    "original": {
+      "image_only": {
+        "macro_f1": 0.7495802334909702,
+        "micro_f1": 0.7415846711548421,
+        "mean_average_precision": 0.853975084247357,
+        "exact_match_accuracy": 0.5586666666666666
+      },
+      "text_only": {
+        "macro_f1": 0.8562245911894436,
+        "micro_f1": 0.842993809791784,
+        "mean_average_precision": 0.9290196836495986,
+        "exact_match_accuracy": 0.7426666666666667
+      },
+      "multimodal": {
+        "macro_f1": 0.8582224992406324,
+        "micro_f1": 0.8448660714285714,
+        "mean_average_precision": 0.9309513940086569,
+        "exact_match_accuracy": 0.7453333333333333
+      }
+    },
+    "class_words_removed": {
+      "image_only": {
+        "macro_f1": 0.7495802334909702,
+        "micro_f1": 0.7415846711548421,
+        "mean_average_precision": 0.853975084247357,
+        "exact_match_accuracy": 0.5586666666666666
+      },
+      "text_only": {
+        "macro_f1": 0.524333011686505,
+        "micro_f1": 0.5246053853296193,
+        "mean_average_precision": 0.6192623559125771,
+        "exact_match_accuracy": 0.24533333333333332
+      },
+      "multimodal": {
+        "macro_f1": 0.7280090901750919,
+        "micro_f1": 0.703631010794897,
+        "mean_average_precision": 0.8440300044409561,
+        "exact_match_accuracy": 0.47333333333333333
+      }
+    },
+    "no_caption": {
+      "image_only": {
+        "macro_f1": 0.7495802334909702,
+        "micro_f1": 0.7415846711548421,
+        "mean_average_precision": 0.853975084247357,
+        "exact_match_accuracy": 0.5586666666666666
+      },
+      "text_only": {
+        "macro_f1": 0.04682274247491639,
+        "micro_f1": 0.1828358208955224,
+        "mean_average_precision": 0.16427329192546586,
+        "exact_match_accuracy": 0.124
+      },
+      "multimodal": {
+        "macro_f1": 0.7349156998521759,
+        "micro_f1": 0.7255520504731862,
+        "mean_average_precision": 0.8285235256697482,
+        "exact_match_accuracy": 0.536
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "resamples": 2000,
+    "comparisons": {
+      "multimodal_vs_text_only": {
+        "macro_f1": {
+          "difference": 0.0019979080511888236,
+          "ci95": [
+            -0.00981748504104959,
+            0.014123216712653692
+          ],
+          "share_of_resamples_above_zero": 0.6395
+        },
+        "micro_f1": {
+          "difference": 0.0018722616367874423,
+          "ci95": [
+            -0.01085350365906893,
+            0.015192950946849504
+          ],
+          "share_of_resamples_above_zero": 0.616
+        },
+        "mean_average_precision": {
+          "difference": 0.0019317103590582585,
+          "ci95": [
+            -0.004236560322128016,
+            0.00823474464718742
+          ],
+          "share_of_resamples_above_zero": 0.738
+        },
+        "exact_match_accuracy": {
+          "difference": 0.002666666666666595,
+          "ci95": [
+            -0.020000000000000018,
+            0.02533333333333343
+          ],
+          "share_of_resamples_above_zero": 0.554
+        }
+      },
+      "multimodal_vs_image_only": {
+        "macro_f1": {
+          "difference": 0.10864226574966218,
+          "ci95": [
+            0.09042674885157703,
+            0.1281194633831671
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "micro_f1": {
+          "difference": 0.10328140027372934,
+          "ci95": [
+            0.08543453521220697,
+            0.12251661048278396
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "mean_average_precision": {
+          "difference": 0.07697630976129988,
+          "ci95": [
+            0.06119673816710074,
+            0.09291098210238148
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "exact_match_accuracy": {
+          "difference": 0.18666666666666665,
+          "ci95": [
+            0.15466666666666673,
+            0.21866666666666668
+          ],
+          "share_of_resamples_above_zero": 1.0
+        }
+      },
+      "text_only_vs_image_only": {
+        "macro_f1": {
+          "difference": 0.10664435769847336,
+          "ci95": [
+            0.08512301303173285,
+            0.12892240792459975
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "micro_f1": {
+          "difference": 0.1014091386369419,
+          "ci95": [
+            0.07969942736393185,
+            0.12409757720342482
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "mean_average_precision": {
+          "difference": 0.07504459940224162,
+          "ci95": [
+            0.056845084683266406,
+            0.09347813958845633
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "exact_match_accuracy": {
+          "difference": 0.18400000000000005,
+          "ci95": [
+            0.14666666666666672,
+            0.21999999999999997
+          ],
+          "share_of_resamples_above_zero": 1.0
+        }
+      }
+    }
+  }
+}

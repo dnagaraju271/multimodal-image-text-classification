@@ -318,7 +318,9 @@ def fit_vectorizer(captions):
     return vectorizer
 
 
-def make_dataset(frame, vectorizer, modality: str, batch_size: int = 8, shuffle: bool = False):
+def make_dataset(frame, vectorizer, modality: str, batch_size: int = 8, shuffle: bool = False,
+                 caption_augmentation: tuple[float, float] | None = None):
+    """tf.data pipeline; caption_augmentation=(mask_prob, drop_prob) for fusion training only."""
     root = MANIFEST.parents[2]
     paths = np.asarray([str(root / path) for path in frame.image_path], dtype=str)
     captions = frame.caption.fillna("").astype(str).to_numpy()
@@ -334,6 +336,9 @@ def make_dataset(frame, vectorizer, modality: str, batch_size: int = 8, shuffle:
             image = tf.image.resize(image, IMAGE_SIZE, antialias=True)
             inputs["image"] = tf.cast(image, tf.float32)
         if modality in ("text_only", "multimodal"):
+            if caption_augmentation and modality == "multimodal":
+                from src.captions import augment_caption_tf
+                caption = augment_caption_tf(caption, *caption_augmentation)
             inputs["text"] = vectorizer(caption)
 
         # A single-input Keras Functional model expects a tensor, not a

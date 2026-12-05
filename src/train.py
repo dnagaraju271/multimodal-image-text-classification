@@ -125,8 +125,12 @@ def main():
         print(f"{config.embedding} embedding covers {embedding_info['coverage']:.1%} of the vocabulary")
     weights = None if args.weights == "none" else args.weights
     MODELS.mkdir(parents=True, exist_ok=True)
+    run_path = MODELS / "run_config.json"
+    previous = json.loads(run_path.read_text(encoding="utf-8")) if run_path.exists() else {}
+    # Keep the records of models that are not retrained in this run.
+    kept = {k: v for k, v in previous.get("models", {}).items() if k not in args.models}
     run = {"config": config.to_dict(), "epochs_requested": args.epochs, "fine_tune": args.fine_tune,
-           "embedding": embedding_info, "tensorflow": tf.__version__, "models": {}}
+           "embedding": embedding_info, "tensorflow": tf.__version__, "models": kept}
     trained = {}
     for kind in [k for k in MODEL_KINDS if k in args.models]:
         print(f"\n===== {kind} =====")
@@ -152,9 +156,11 @@ def main():
         completed = getattr(history, "total_epochs_completed", len(history.history.get("loss", [])))
         run["models"][kind] = {"epochs_completed": completed, "seconds": round(time.time() - start),
                                "history": history.phase_log}
-        (MODELS / "run_config.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
+        run["models"][kind]["config"] = config.to_dict()
+        run_path.write_text(json.dumps(run, indent=2), encoding="utf-8")
         print(f"Saved {kind}; total epochs completed across all phases: {completed}")
-    evaluate_saved(frame, vectorizer, args.models)
+    # Evaluate every saved model so the comparison table stays complete.
+    evaluate_saved(frame, vectorizer, MODEL_KINDS)
 
 
 if __name__ == "__main__":

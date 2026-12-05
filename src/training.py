@@ -97,7 +97,9 @@ def fit_model(
     tf.keras.utils.set_random_seed(SEED)
     model = build_model(kind, len(vectorizer.get_vocabulary()), config=config,
                         embedding_matrix=embedding_matrix, weights=weights)
-    train_ds = make_dataset(train_frame, vectorizer, kind, config.batch_size, shuffle=True)
+    augmentation = (config.caption_mask_prob, config.caption_drop_prob)
+    train_ds = make_dataset(train_frame, vectorizer, kind, config.batch_size, shuffle=True,
+                            caption_augmentation=augmentation if any(augmentation) else None)
     val_ds = make_dataset(validation_frame, vectorizer, kind, config.batch_size, shuffle=False)
     if kind == "multimodal" and config.fusion_training == "two_stage":
         return _fit_two_stage(model, config, branch_models, train_frame, train_ds, val_ds, epochs, verbose)

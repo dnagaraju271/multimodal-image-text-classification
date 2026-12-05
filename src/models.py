@@ -60,6 +60,11 @@ class ModelConfig:
     learning_rate: float = 1e-4
     batch_size: int = 8
     fusion_training: str = "end_to_end"
+    # Caption augmentation while training the fusion model (0 = off): with
+    # probability caption_drop_prob the caption is replaced by "no caption",
+    # otherwise with probability caption_mask_prob its class words are removed.
+    caption_mask_prob: float = 0.0
+    caption_drop_prob: float = 0.0
 
     def __post_init__(self):
         if self.backbone not in BACKBONES:
@@ -70,6 +75,9 @@ class ModelConfig:
             raise ValueError(f"Unknown embedding {self.embedding!r}; choose from {EMBEDDINGS}")
         if self.fusion_training not in FUSION_TRAINING:
             raise ValueError(f"Unknown fusion_training {self.fusion_training!r}; choose from {FUSION_TRAINING}")
+        if not (0 <= self.caption_mask_prob and 0 <= self.caption_drop_prob
+                and self.caption_mask_prob + self.caption_drop_prob <= 1):
+            raise ValueError("caption_mask_prob + caption_drop_prob must be within [0, 1]")
         if self.fusion_layers < 1:
             raise ValueError("fusion_layers must be at least 1")
 

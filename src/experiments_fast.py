@@ -12,6 +12,7 @@ images only, so the fold's evaluation images never influence training.
 Stages (run in this order):
     python -m src.experiments_fast compare   # CNN backbones; LSTM vs GRU; embeddings
     python -m src.experiments_fast search    # random search on the fusion model
+    python -m src.experiments_fast robust    # caption augmentation for robust fusion
     python -m src.experiments_fast cv        # 5-fold CV of the final configuration
 
 Results are written to results/experiments/. Finished runs are saved as they
@@ -31,6 +32,7 @@ import pandas as pd
 import tensorflow as tf
 from sklearn.model_selection import StratifiedKFold
 
+from src.captions import NO_CAPTION, mask_class_words
 from src.config import RESULTS, SEED
 from src.data_pipeline import fit_vectorizer, label_matrix, load_manifest
 from src.features import load_features
@@ -106,7 +108,12 @@ def run_one(kind, config, train, store, fit_idx, eval_idx, seed, max_epochs, pat
         matrix, info = build_embedding_matrix(
             config.embedding, vectorizer, captions, config.embedding_dim, glove_path
         )
-        inputs["text"] = vectorizer(train.caption.fillna("").astype(str).to_numpy()).numpy()
+        raw = train.caption.fillna("").astype(str)
+        inputs["text"] = vectorizer(raw.to_numpy()).numpy()
+        # Token variants for caption augmentation and robustness evaluation.
+        variants = {"original": inputs["text"],
+                    "class_words_removed": vectorizer(raw.map(mask_class_words).to_numpy()).numpy(),
+                    "no_caption": vectorizer(np.full(len(raw), NO_CAPTION)).numpy()}
     if kind in ("image_only", "multimodal"):
         inputs["image_features"] = store.get(config.backbone)
     labels = label_matrix(train)
@@ -119,16 +126,40 @@ def run_one(kind, config, train, store, fit_idx, eval_idx, seed, max_epochs, pat
             return inputs["text"][rows], labels[rows]
         return {name: values[rows] for name, values in inputs.items()}, labels[rows]
 
+    augment = (config.caption_mask_prob, config.caption_drop_prob)
+
+    def augmented_fusion_data():
+        """Per-epoch random caption condition for every fusion training example."""
+        stack = tf.constant(np.stack([variants["original"], variants["class_words_removed"],
+                                      variants["no_caption"]]))
+        features = tf.constant(inputs["image_features"])
+        y_all = tf.constant(labels)
+        mask_prob, drop_prob = augment
+
+        def make(i):
+            u = tf.random.uniform([])
+            choice = tf.where(u < drop_prob, 2, tf.where(u < drop_prob + mask_prob, 1, 0))
+            i = tf.cast(i, tf.int32)
+            return ({"image_features": tf.gather(features, i), "text": tf.gather(tf.gather(stack, choice), i)},
+                    tf.gather(y_all, i))
+
+        return (tf.data.Dataset.from_tensor_slices(fit_rows)
+                .shuffle(len(fit_rows), seed=seed, reshuffle_each_iteration=True)
+                .map(make, num_parallel_calls=tf.data.AUTOTUNE).batch(config.batch_size))
+
     def fit(model_kind, learning_rate, model=None):
         if model is None:
             tf.keras.utils.set_random_seed(seed)
             model = build_model(model_kind, vocab_size, config=config, embedding_matrix=matrix,
                                 image_input="features")
         model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate), loss=loss)
-        x_fit, y_fit = pick(model_kind, fit_rows)
+        if model_kind == "multimodal" and any(augment):
+            data = {"x": augmented_fusion_data()}
+        else:
+            x_fit, y_fit = pick(model_kind, fit_rows)
+            data = {"x": x_fit, "y": y_fit, "batch_size": config.batch_size, "shuffle": True}
         history = model.fit(
-            x_fit, y_fit, validation_data=pick(model_kind, stop_rows), epochs=max_epochs,
-            batch_size=config.batch_size, verbose=0, shuffle=True,
+            **data, validation_data=pick(model_kind, stop_rows), epochs=max_epochs, verbose=0,
             callbacks=[tf.keras.callbacks.EarlyStopping(
                 monitor="val_loss", patience=patience, restore_best_weights=True)],
         )
@@ -156,7 +187,15 @@ def run_one(kind, config, train, store, fit_idx, eval_idx, seed, max_epochs, pat
 
     x_eval, y_eval = pick(kind, eval_rows)
     probabilities = tf.math.sigmoid(model.predict(x_eval, batch_size=256, verbose=0)).numpy()
-    return calculate_metrics(y_eval, probabilities), {**epochs, **info}
+    conditions = {}
+    if kind in ("text_only", "multimodal"):
+        for condition, tokens in variants.items():
+            x = tokens[eval_rows] if kind == "text_only" else {
+                "image_features": inputs["image_features"][eval_rows], "text": tokens[eval_rows]}
+            p = tf.math.sigmoid(model.predict(x, batch_size=256, verbose=0)).numpy()
+            m = calculate_metrics(y_eval, p)
+            conditions[condition] = {"macro_f1": m["macro_f1"], "mean_average_precision": m["mean_average_precision"]}
+    return calculate_metrics(y_eval, probabilities), {**epochs, **info, "conditions": conditions}
 
 
 class RunLog:
@@ -208,6 +247,11 @@ def cross_validate(log, label, kind, config, train, store, split_list, args):
         for c in scores[0]["metrics"]["per_class"]
     }
     summary["mean_epochs"] = float(np.mean([r["epochs_run"] for r in scores]))
+    if scores[0].get("conditions"):
+        summary["conditions"] = {
+            c: {m: float(np.mean([r["conditions"][c][m] for r in scores]))
+                for m in ("macro_f1", "mean_average_precision")}
+            for c in scores[0]["conditions"]}
     if "coverage" in scores[0]:
         summary["embedding_coverage_mean"] = float(np.mean([r["coverage"] for r in scores]))
     return summary
@@ -305,6 +349,48 @@ def stage_search(args):
     _print_table(sorted(rows, key=_rank_key, reverse=True)[:10])
 
 
+ROBUST_GRID = [(0.0, 0.0), (0.25, 0.0), (0.25, 0.1), (0.4, 0.2), (0.5, 0.3)]
+
+
+def stage_robust(args):
+    """Caption-augmentation study for the fusion model (official_train only).
+
+    Each setting (mask_prob, drop_prob) is cross-validated and evaluated with the
+    original captions, with class words removed and with no caption. The chosen
+    setting has the best mean macro-F1 over the two degraded conditions among
+    settings whose clean macro-F1 is within --clean-tolerance of no augmentation.
+    """
+    train = train_partition()
+    store, log, split_list = FeatureStore(train), RunLog("robust"), folds(train, args.folds)
+    base = _base_config(args)
+    print(f"Caption-augmentation study: {len(ROBUST_GRID)} settings x {args.folds} folds "
+          f"(fusion_training={base.fusion_training})")
+    rows = []
+    for mask_prob, drop_prob in ROBUST_GRID:
+        config = dataclasses.replace(base, caption_mask_prob=mask_prob, caption_drop_prob=drop_prob)
+        rows.append(cross_validate(log, f"multimodal mask={mask_prob} drop={drop_prob}", "multimodal",
+                                   config, train, store, split_list, args))
+    reference = next(r for r in rows if r["config"]["caption_mask_prob"] == 0 and r["config"]["caption_drop_prob"] == 0)
+
+    def degraded(r):
+        return np.mean([r["conditions"][c]["macro_f1"] for c in ("class_words_removed", "no_caption")])
+
+    eligible = [r for r in rows if r["macro_f1_mean"] >= reference["macro_f1_mean"] - args.clean_tolerance]
+    best = max(eligible, key=degraded)
+    print("\n{:<34} {:>10} {:>14} {:>12} {:>10}".format("setting", "clean F1", "no class words", "no caption", "eligible"))
+    for r in rows:
+        c = r["conditions"]
+        print("{:<34} {:>10.4f} {:>14.4f} {:>12.4f} {:>10}".format(
+            r["label"], r["macro_f1_mean"], c["class_words_removed"]["macro_f1"],
+            c["no_caption"]["macro_f1"], "yes" if r in eligible else "no"))
+    _write("robust", {"protocol": f"{args.folds}-fold stratified CV on official_train; evaluation under three "
+                                  "caption conditions", "grid": ROBUST_GRID,
+                      "selection": f"best mean degraded macro-F1 with clean macro-F1 >= reference - "
+                                   f"{args.clean_tolerance}", "best": best, "settings": rows}, rows)
+    _save_best(ModelConfig.from_dict(best["config"]), "robust", {"best_setting": best["label"],
+               "clean_macro_f1": best["macro_f1_mean"], "degraded_macro_f1": float(degraded(best))})
+
+
 def stage_cv(args):
     train = train_partition()
     store, log, split_list = FeatureStore(train), RunLog("cv"), folds(train, args.folds)
@@ -334,7 +420,7 @@ def _print_table(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("stage", choices=("compare", "search", "cv"))
+    parser.add_argument("stage", choices=("compare", "search", "robust", "cv"))
     parser.add_argument("--folds", type=int, default=None, help="default: 5 (compare, cv), 3 (search)")
     parser.add_argument("--trials", type=int, default=20)
     parser.add_argument("--max-epochs", type=int, default=30)
@@ -350,12 +436,15 @@ def main():
     parser.add_argument("--glove-dim", type=int, default=100)
     parser.add_argument("--fusion-training", choices=FUSION_TRAINING, default="two_stage",
                         help="search stage: how the fusion model is trained (default two_stage)")
+    parser.add_argument("--clean-tolerance", type=float, default=0.005,
+                        help="robust stage: allowed drop in clean macro-F1 vs no augmentation")
     parser.add_argument("--ignore-best", action="store_true",
                         help="start from the default configuration instead of best_config.json")
     args = parser.parse_args()
     if args.folds is None:
         args.folds = 3 if args.stage == "search" else 5
-    {"compare": stage_compare, "search": stage_search, "cv": stage_cv}[args.stage](args)
+    {"compare": stage_compare, "search": stage_search, "robust": stage_robust,
+     "cv": stage_cv}[args.stage](args)
 
 
 if __name__ == "__main__":
