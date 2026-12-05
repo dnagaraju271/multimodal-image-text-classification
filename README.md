@@ -12,6 +12,12 @@ This project tests whether combining a photo with its caption classifies objects
 2. **Text-only:** Word2Vec embeddings trained on the training captions, followed by a bidirectional GRU.
 3. **Fusion:** both encodings concatenated and passed through three fully connected layers, trained in two stages.
 
+![The live demo classifying a photo of horses and a bus that has a misleading caption](docs/figures/live_demo.png)
+
+*The live demo with a deliberately misleading caption. The image model finds the horse and the bus; the text model is fooled into "motorcycle" at 98%. Try it at the link above.*
+
+![Fusion model architecture](docs/figures/fusion_architecture.png)
+
 ## Results
 
 Held-out evaluation on 750 official COCO val2017 images, used once, after all model selection was done on train2017:
@@ -25,6 +31,16 @@ Held-out evaluation on 750 official COCO val2017 images, used once, after all mo
 - **With complete captions, fusion and text are statistically tied.** The 95% bootstrap interval for the macro-F1 difference is −0.010 to +0.014. Both beat the image model by about 0.11.
 - **Fusion is robust when captions fail.** With class words removed from the captions, text-only falls to 0.524 macro-F1 and fusion keeps 0.728. With no caption, text-only drops to 0.047 and fusion keeps 0.735.
 - **Training strategy matters most.** Trained end to end, fusion overfits through its image branch and scores 0.757 in cross-validation, below text alone. Pretraining each branch first raises it to 0.858.
+
+![F1 per class on val2017 for the three models](docs/figures/per_class_f1_val2017.png)
+
+![Macro-F1 of the three models with original captions, class words removed and no caption](docs/figures/caption_robustness_val2017.png)
+
+### Model selection
+
+Cross-validation on train2017 chose the image backbone and the text encoder before any test-set evaluation:
+
+![Cross-validated macro-F1 of the CNN backbones and text encoders](docs/figures/model_selection_cv.png)
 
 Per-class metrics: [results/per_class_metrics.csv](results/per_class_metrics.csv). Bootstrap intervals and the caption-robustness test: [results/analysis.md](results/analysis.md). Every cross-validation run: [results/experiments/](results/experiments/).
 

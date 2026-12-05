@@ -10,6 +10,8 @@ pinned: false
 
 # Multimodal image + caption inference API
 
+> **Note (December 2026):** Hugging Face now requires a paid PRO plan for Docker Spaces, so this Space is not deployed. The published demo runs the models directly in the browser instead (see `scripts/export_browser.py`). These files are kept for anyone with a PRO plan; `python -m scripts.deploy_huggingface --wait` deploys them.
+
 This Space serves the FastAPI backend for the portfolio's live multimodal classification demo.
 
 The Dockerfile clones the public application source from:
