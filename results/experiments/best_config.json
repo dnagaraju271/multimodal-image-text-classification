@@ -11,7 +11,9 @@
     "dropout": 0.3,
     "learning_rate": 0.001,
     "batch_size": 16,
-    "fusion_training": "two_stage"
+    "fusion_training": "two_stage",
+    "caption_mask_prob": 0.0,
+    "caption_drop_prob": 0.0
   },
   "history": [
     {
@@ -28,6 +30,12 @@
       "stage": "search",
       "best_trial": "trial 17 lr=0.001 bs=16 L=3 u=256 d=0.3",
       "macro_f1_mean": 0.8552179650101982
+    },
+    {
+      "stage": "robust",
+      "best_setting": "multimodal mask=0.0 drop=0.0",
+      "clean_macro_f1": 0.8582825803282988,
+      "degraded_macro_f1": 0.6772505696252462
     }
   ]
 }

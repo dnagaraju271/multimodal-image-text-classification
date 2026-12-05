@@ -1,0 +1,376 @@
+{
+  "protocol": "5-fold stratified CV on official_train; evaluation under three caption conditions",
+  "grid": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.0
+    ],
+    [
+      0.25,
+      0.1
+    ],
+    [
+      0.4,
+      0.2
+    ],
+    [
+      0.5,
+      0.3
+    ]
+  ],
+  "selection": "best mean degraded macro-F1 with clean macro-F1 >= reference - 0.005",
+  "best": {
+    "label": "multimodal mask=0.0 drop=0.0",
+    "kind": "multimodal",
+    "config": {
+      "backbone": "efficientnetb0",
+      "rnn": "gru",
+      "rnn_units": 64,
+      "bidirectional": true,
+      "embedding": "word2vec",
+      "embedding_dim": 128,
+      "fusion_layers": 3,
+      "fusion_units": 256,
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "fusion_training": "two_stage",
+      "caption_mask_prob": 0.0,
+      "caption_drop_prob": 0.0
+    },
+    "folds": 5,
+    "macro_f1_mean": 0.8582825803282988,
+    "macro_f1_std": 0.013513376809101885,
+    "micro_f1_mean": 0.84631429620932,
+    "micro_f1_std": 0.011924695708657262,
+    "mean_average_precision_mean": 0.9300907145946296,
+    "mean_average_precision_std": 0.010941422384534907,
+    "exact_match_accuracy_mean": 0.7413333333333332,
+    "exact_match_accuracy_std": 0.01672489827240283,
+    "macro_precision_mean": 0.8372144591274419,
+    "macro_precision_std": 0.017685380049721828,
+    "macro_recall_mean": 0.8842296744763095,
+    "macro_recall_std": 0.01460977503722421,
+    "per_class_f1_mean": {
+      "bicycle": 0.7106454544853718,
+      "bird": 0.8517420550636802,
+      "bus": 0.8055829100983047,
+      "cat": 0.9533361261465443,
+      "dog": 0.9065538959433385,
+      "horse": 0.9543023358231345,
+      "motorcycle": 0.825815284737718
+    },
+    "mean_epochs": 20.6,
+    "conditions": {
+      "original": {
+        "macro_f1": 0.8582825803282988,
+        "mean_average_precision": 0.9300907145946296
+      },
+      "class_words_removed": {
+        "macro_f1": 0.6812451836643139,
+        "mean_average_precision": 0.7998876091579292
+      },
+      "no_caption": {
+        "macro_f1": 0.6732559555861786,
+        "mean_average_precision": 0.7931211065476375
+      }
+    },
+    "embedding_coverage_mean": 0.5652200000000001
+  },
+  "settings": [
+    {
+      "label": "multimodal mask=0.0 drop=0.0",
+      "kind": "multimodal",
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.0,
+        "caption_drop_prob": 0.0
+      },
+      "folds": 5,
+      "macro_f1_mean": 0.8582825803282988,
+      "macro_f1_std": 0.013513376809101885,
+      "micro_f1_mean": 0.84631429620932,
+      "micro_f1_std": 0.011924695708657262,
+      "mean_average_precision_mean": 0.9300907145946296,
+      "mean_average_precision_std": 0.010941422384534907,
+      "exact_match_accuracy_mean": 0.7413333333333332,
+      "exact_match_accuracy_std": 0.01672489827240283,
+      "macro_precision_mean": 0.8372144591274419,
+      "macro_precision_std": 0.017685380049721828,
+      "macro_recall_mean": 0.8842296744763095,
+      "macro_recall_std": 0.01460977503722421,
+      "per_class_f1_mean": {
+        "bicycle": 0.7106454544853718,
+        "bird": 0.8517420550636802,
+        "bus": 0.8055829100983047,
+        "cat": 0.9533361261465443,
+        "dog": 0.9065538959433385,
+        "horse": 0.9543023358231345,
+        "motorcycle": 0.825815284737718
+      },
+      "mean_epochs": 20.6,
+      "conditions": {
+        "original": {
+          "macro_f1": 0.8582825803282988,
+          "mean_average_precision": 0.9300907145946296
+        },
+        "class_words_removed": {
+          "macro_f1": 0.6812451836643139,
+          "mean_average_precision": 0.7998876091579292
+        },
+        "no_caption": {
+          "macro_f1": 0.6732559555861786,
+          "mean_average_precision": 0.7931211065476375
+        }
+      },
+      "embedding_coverage_mean": 0.5652200000000001
+    },
+    {
+      "label": "multimodal mask=0.25 drop=0.0",
+      "kind": "multimodal",
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.25,
+        "caption_drop_prob": 0.0
+      },
+      "folds": 5,
+      "macro_f1_mean": 0.8422710330915975,
+      "macro_f1_std": 0.014957534324217937,
+      "micro_f1_mean": 0.8331433720743547,
+      "micro_f1_std": 0.014081618891133919,
+      "mean_average_precision_mean": 0.9241780558480824,
+      "mean_average_precision_std": 0.012441439613509577,
+      "exact_match_accuracy_mean": 0.7283333333333333,
+      "exact_match_accuracy_std": 0.020172864061517012,
+      "macro_precision_mean": 0.8144539688398096,
+      "macro_precision_std": 0.015326008083266096,
+      "macro_recall_mean": 0.8738608327395264,
+      "macro_recall_std": 0.015586380678134377,
+      "per_class_f1_mean": {
+        "bicycle": 0.7094769832792792,
+        "bird": 0.8370464259957837,
+        "bus": 0.7925924635017022,
+        "cat": 0.9488694850929967,
+        "dog": 0.8690035972936119,
+        "horse": 0.9232728203695946,
+        "motorcycle": 0.815635456108214
+      },
+      "mean_epochs": 21.8,
+      "conditions": {
+        "original": {
+          "macro_f1": 0.8422710330915975,
+          "mean_average_precision": 0.9241780558480824
+        },
+        "class_words_removed": {
+          "macro_f1": 0.7356598822843745,
+          "mean_average_precision": 0.8456605786487961
+        },
+        "no_caption": {
+          "macro_f1": 0.6972319375922233,
+          "mean_average_precision": 0.8191501557489185
+        }
+      },
+      "embedding_coverage_mean": 0.5652200000000001
+    },
+    {
+      "label": "multimodal mask=0.25 drop=0.1",
+      "kind": "multimodal",
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.25,
+        "caption_drop_prob": 0.1
+      },
+      "folds": 5,
+      "macro_f1_mean": 0.8374683675063366,
+      "macro_f1_std": 0.019252939081411236,
+      "micro_f1_mean": 0.828858881641237,
+      "micro_f1_std": 0.018601621061675188,
+      "mean_average_precision_mean": 0.922423250779892,
+      "mean_average_precision_std": 0.01197585645135141,
+      "exact_match_accuracy_mean": 0.7183333333333334,
+      "exact_match_accuracy_std": 0.032037304644568464,
+      "macro_precision_mean": 0.8053949511848323,
+      "macro_precision_std": 0.022400632224289712,
+      "macro_recall_mean": 0.8740999406615073,
+      "macro_recall_std": 0.015155613237551081,
+      "per_class_f1_mean": {
+        "bicycle": 0.7023706536904565,
+        "bird": 0.8300211787711188,
+        "bus": 0.8025269882496202,
+        "cat": 0.9338880434768828,
+        "dog": 0.864669602337522,
+        "horse": 0.9142872780913646,
+        "motorcycle": 0.8145148279273915
+      },
+      "mean_epochs": 22.0,
+      "conditions": {
+        "original": {
+          "macro_f1": 0.8374683675063366,
+          "mean_average_precision": 0.922423250779892
+        },
+        "class_words_removed": {
+          "macro_f1": 0.742834437527482,
+          "mean_average_precision": 0.8484046557123743
+        },
+        "no_caption": {
+          "macro_f1": 0.7249707346221228,
+          "mean_average_precision": 0.833366437434008
+        }
+      },
+      "embedding_coverage_mean": 0.5652200000000001
+    },
+    {
+      "label": "multimodal mask=0.4 drop=0.2",
+      "kind": "multimodal",
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.4,
+        "caption_drop_prob": 0.2
+      },
+      "folds": 5,
+      "macro_f1_mean": 0.831720930122388,
+      "macro_f1_std": 0.016362153035412573,
+      "micro_f1_mean": 0.824271134759457,
+      "micro_f1_std": 0.01663771666081191,
+      "mean_average_precision_mean": 0.9181610580505977,
+      "mean_average_precision_std": 0.01268538228345768,
+      "exact_match_accuracy_mean": 0.712,
+      "exact_match_accuracy_std": 0.03273207736897993,
+      "macro_precision_mean": 0.7972513881435684,
+      "macro_precision_std": 0.019370671428631674,
+      "macro_recall_mean": 0.8706378172526206,
+      "macro_recall_std": 0.014305873122711614,
+      "per_class_f1_mean": {
+        "bicycle": 0.7043603654383616,
+        "bird": 0.8236841200543887,
+        "bus": 0.7917195142918527,
+        "cat": 0.9270069063143831,
+        "dog": 0.8548294841770152,
+        "horse": 0.9035828757658534,
+        "motorcycle": 0.8168632448148619
+      },
+      "mean_epochs": 21.2,
+      "conditions": {
+        "original": {
+          "macro_f1": 0.831720930122388,
+          "mean_average_precision": 0.9181610580505977
+        },
+        "class_words_removed": {
+          "macro_f1": 0.7484313922448802,
+          "mean_average_precision": 0.8508914183553744
+        },
+        "no_caption": {
+          "macro_f1": 0.728346710347903,
+          "mean_average_precision": 0.8389469871584673
+        }
+      },
+      "embedding_coverage_mean": 0.5652200000000001
+    },
+    {
+      "label": "multimodal mask=0.5 drop=0.3",
+      "kind": "multimodal",
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.5,
+        "caption_drop_prob": 0.3
+      },
+      "folds": 5,
+      "macro_f1_mean": 0.8250242337223345,
+      "macro_f1_std": 0.01974618182026922,
+      "micro_f1_mean": 0.8183127781108425,
+      "micro_f1_std": 0.019602599569463423,
+      "mean_average_precision_mean": 0.9144844015911442,
+      "mean_average_precision_std": 0.012861537343173145,
+      "exact_match_accuracy_mean": 0.7020000000000001,
+      "exact_match_accuracy_std": 0.03623610844938452,
+      "macro_precision_mean": 0.7889439628684518,
+      "macro_precision_std": 0.027936274537275922,
+      "macro_recall_mean": 0.8670019407768672,
+      "macro_recall_std": 0.01180196619374015,
+      "per_class_f1_mean": {
+        "bicycle": 0.702988641809619,
+        "bird": 0.8342702693725712,
+        "bus": 0.794348895834877,
+        "cat": 0.9116467657731343,
+        "dog": 0.8312717047693965,
+        "horse": 0.8956627715550873,
+        "motorcycle": 0.8049805869416561
+      },
+      "mean_epochs": 20.8,
+      "conditions": {
+        "original": {
+          "macro_f1": 0.8250242337223345,
+          "mean_average_precision": 0.9144844015911442
+        },
+        "class_words_removed": {
+          "macro_f1": 0.745524078593397,
+          "mean_average_precision": 0.8510766744879528
+        },
+        "no_caption": {
+          "macro_f1": 0.7325973926034588,
+          "mean_average_precision": 0.8391491494617798
+        }
+      },
+      "embedding_coverage_mean": 0.5652200000000001
+    }
+  ]
+}
