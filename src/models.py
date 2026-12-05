@@ -105,7 +105,24 @@ def image_encoder(backbone="efficientnetb0", weights="imagenet"):
     x = _preprocess(pixels, mode)
     # Building the backbone on our tensor keeps a flat layer list, which the
     # fine-tuning code relies on to unfreeze the top layers.
-    net = application(include_top=False, weights=weights, input_tensor=x, pooling="avg")
+    if mode == "none" or weights is None:
+        net = application(include_top=False, weights=weights, input_tensor=x, pooling="avg")
+    else:
+        # Keras loads pretrained .h5 weights by layer order, which an extra
+        # preprocessing layer would shift. Load them into a standalone copy,
+        # then copy them into the flat model by (identical) layer name.
+        reference = application(include_top=False, weights=weights,
+                                input_shape=(*IMAGE_SIZE, 3), pooling="avg")
+        net = application(include_top=False, weights=None, input_tensor=x, pooling="avg")
+        copied = 0
+        for layer in reference.layers:
+            values = layer.get_weights()
+            if values:
+                net.get_layer(layer.name).set_weights(values)
+                copied += 1
+        if copied == 0:
+            raise RuntimeError(f"No pretrained weights were copied for {backbone}.")
+        del reference
     net.trainable = False
     encoder = tf.keras.Model(pixels, net.output, name="image_encoder")
     encoder.trainable = False

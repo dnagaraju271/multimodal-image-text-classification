@@ -107,3 +107,21 @@ def test_early_stopping_split_is_disjoint_and_stratified():
 def test_sequence_input_length():
     model = build_model("text_only", 30)
     assert model.input_shape == (None, SEQUENCE_LENGTH)
+
+
+@pytest.mark.parametrize("backbone", ["resnet50", "mobilenetv2"])
+def test_pretrained_weights_load_with_preprocessing_layer(tmp_path, backbone):
+    """Regression: weights saved as .h5 must load despite the extra preprocessing layer."""
+    application = BACKBONES[backbone][0]
+    reference = application(include_top=False, weights=None, input_shape=(*IMAGE_SIZE, 3), pooling="avg")
+    rng = np.random.default_rng(0)
+    for layer in reference.layers:  # distinctive weights so a silent miss would be caught
+        if layer.get_weights():
+            layer.set_weights([rng.normal(size=w.shape).astype("float32") * 0.01 for w in layer.get_weights()])
+    path = tmp_path / f"{backbone}_notop.weights.h5"
+    reference.save_weights(path)
+    encoder = image_encoder(backbone, weights=str(path))
+    for layer in reference.layers:
+        if layer.get_weights():
+            for a, b in zip(layer.get_weights(), encoder.get_layer(layer.name).get_weights()):
+                np.testing.assert_array_equal(a, b)

@@ -40,6 +40,9 @@ from src.models import BACKBONES, EMBEDDINGS, RNN_TYPES, ModelConfig, build_mode
 from src.text_embeddings import build_embedding_matrix
 from src.training import positive_weights, split_early_stopping
 
+# Each fold builds a fresh model, so Keras retracing warnings are expected noise.
+tf.get_logger().setLevel("ERROR")
+
 OUT = RESULTS / "experiments"
 BEST_CONFIG = OUT / "best_config.json"
 SEARCH_SPACE = {
