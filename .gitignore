@@ -21,4 +21,11 @@ models/*
 results/*
 !results/README.md
 !results/figures/
+!results/experiments/
 results/figures/*
+
+# Local caches and backups (not source code)
+features/
+backups/
+.demo-logs/
+logs/

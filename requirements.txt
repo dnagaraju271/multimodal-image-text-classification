@@ -10,3 +10,4 @@ uvicorn[standard]>=0.30,<1
 python-multipart>=0.0.9
 pytest>=8,<10
 huggingface_hub>=0.28,<2
+gensim==4.4.0
