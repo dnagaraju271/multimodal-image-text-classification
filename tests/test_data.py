@@ -119,3 +119,51 @@ def test_stratified_subset_rejects_insufficient_class_candidates():
 
     with pytest.raises(ValueError, match="Not enough motorcycle-only candidates"):
         _stratified_subset(rows, limit=75, seed=42)
+
+
+def test_candidates_split_into_images_with_and_without_classes(tmp_path):
+    import json
+    from src.data_pipeline import _candidates
+
+    instances = {"images": [{"id": i, "file_name": f"{i}.jpg"} for i in (1, 2, 3)],
+                 "annotations": [{"image_id": 1, "category_id": 18},   # dog
+                                 {"image_id": 2, "category_id": 1}]}   # person only
+    captions = {"annotations": [{"image_id": i, "caption": f"caption {i}"} for i in (1, 2)]}
+    (tmp_path / "instances_train2017.json").write_text(json.dumps(instances))
+    (tmp_path / "captions_train2017.json").write_text(json.dumps(captions))
+    with_class = _candidates("train", tmp_path)
+    without = _candidates("train", tmp_path, negatives=True)
+    assert [(r["image_id"], r["labels"]) for r in with_class] == [(1, ["dog"])]
+    # Image 3 has no caption, so it is skipped in both lists.
+    assert [(r["image_id"], r["labels"]) for r in without] == [(2, [])]
+
+
+def test_metrics_report_false_labels_on_images_without_a_class():
+    import numpy as np
+    from src.metrics import calculate_metrics
+
+    y = np.array([[1, 0, 0, 0, 0, 0, 0], [0] * 7, [0] * 7])
+    p = np.array([[0.9] + [0.1] * 6, [0.1] * 7, [0.8] + [0.1] * 6])
+    m = calculate_metrics(y, p)
+    assert m["images_without_class"] == 2
+    assert m["false_label_rate_without_class"] == 0.5
+
+
+def test_positive_weights_ignore_images_without_a_class():
+    import pandas as pd
+    from src.training import positive_weights
+
+    labels = [["cat"], ["dog"], ["cat", "dog"]]
+    base = positive_weights(pd.DataFrame({"labels_list": labels}))
+    more = positive_weights(pd.DataFrame({"labels_list": labels + [[]] * 10}))
+    assert base == more
+
+
+def test_early_stopping_split_keeps_images_without_a_class():
+    import pandas as pd
+    from src.training import split_early_stopping
+
+    labels = [[c] for c in CLASSES for _ in range(10)] + [[]] * 30
+    frame = pd.DataFrame({"image_id": range(len(labels)), "labels_list": labels})
+    fit, stop = split_early_stopping(frame, fraction=0.2)
+    assert sum(not l for l in stop.labels_list) == 6

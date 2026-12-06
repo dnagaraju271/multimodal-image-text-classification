@@ -6,6 +6,17 @@ from sklearn.metrics import accuracy_score, average_precision_score, f1_score, p
 from src.config import CLASSES, THRESHOLD
 
 
+def _empty_image_metrics(y_true, predicted):
+    """How the model handles images that contain none of the classes."""
+    empty = y_true.sum(axis=1) == 0
+    if not empty.any():
+        return {}
+    return {
+        "images_without_class": int(empty.sum()),
+        "false_label_rate_without_class": float(predicted[empty].any(axis=1).mean()),
+    }
+
+
 def calculate_metrics(y_true, probabilities, threshold=THRESHOLD):
     y_true = np.asarray(y_true, dtype=int)
     probabilities = np.asarray(probabilities, dtype=float)
@@ -38,6 +49,7 @@ def calculate_metrics(y_true, probabilities, threshold=THRESHOLD):
         "micro_f1": float(f1_score(y_true, predicted, average="micro", zero_division=0)),
         "mean_average_precision": float(np.mean(aps)) if aps else 0.0,
         "exact_match_accuracy": float(accuracy_score(y_true, predicted)),
+        **_empty_image_metrics(y_true, predicted),
         "num_images": int(len(y_true)),
         "per_class": per_class,
     }

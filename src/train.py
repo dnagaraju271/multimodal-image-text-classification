@@ -41,7 +41,13 @@ def evaluate_saved(frame, vectorizer, kinds=MODEL_KINDS):
             continue
         model = tf.keras.models.load_model(path, compile=False)
         probabilities = predict_probabilities(model, validation, vectorizer, kind)
-        report["models"][kind] = calculate_metrics(label_matrix(validation), probabilities)
+        y = label_matrix(validation)
+        report["models"][kind] = calculate_metrics(y, probabilities)
+        with_class = y.sum(axis=1) > 0
+        if not with_class.all():
+            # Same images as the earlier evaluation, for a like-for-like comparison.
+            report.setdefault("models_on_images_with_a_class", {})[kind] = calculate_metrics(
+                y[with_class], probabilities[with_class])
     run_config = MODELS / "run_config.json"
     if run_config.exists():
         report["training_run"] = json.loads(run_config.read_text(encoding="utf-8"))

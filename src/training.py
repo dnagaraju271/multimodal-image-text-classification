@@ -24,7 +24,8 @@ def split_early_stopping(train, fraction=EARLY_STOPPING_FRACTION, seed=SEED):
     label, or on "multi" for multi-label images, so every class appears in both
     parts. The split is at image-ID level because the manifest has one row per image.
     """
-    strata = [labels[0] if len(labels) == 1 else "multi" for labels in train.labels_list]
+    strata = [("none" if not labels else labels[0] if len(labels) == 1 else "multi")
+              for labels in train.labels_list]
     try:
         fit_part, stop_part = train_test_split(
             train, test_size=fraction, random_state=seed, stratify=strata
@@ -57,8 +58,15 @@ def load_vectorizer():
 
 
 def positive_weights(frame):
-    """Per-class positive weight = negatives / positives, clipped to [1, 10]."""
+    """Per-class positive weight = negatives / positives, clipped to [1, 10].
+
+    Counted on images that contain at least one class. Images with none of the
+    classes would otherwise raise every weight (about 5 to about 9 with 2,000 of
+    them) and push the models to predict classes that are not there, which is
+    the error those images are added to remove.
+    """
     y = label_matrix(frame)
+    y = y[y.sum(axis=1) > 0] if (y.sum(axis=1) > 0).any() else y
     positive = y.sum(axis=0)
     negative = len(y) - positive
     return np.clip(negative / np.maximum(positive, 1), 1.0, 10.0).tolist()

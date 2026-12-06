@@ -3,6 +3,7 @@
 #
 #   bash run.sh            test the project, then start the API server (default)
 #   bash run.sh test       run the automated tests and the API check only
+#   bash run.sh retrain    add photos without any of the classes, retrain and evaluate (about 30 minutes)
 #   bash run.sh reproduce  re-run every experiment and the final training (about 2 hours)
 #   bash run.sh demo       open the live in-browser demo
 #
@@ -21,8 +22,8 @@ step() { printf '\n==> %s\n' "$1"; }
 open_url() { command -v open >/dev/null && open "$1" || echo "Open $1 in your browser."; }
 
 case "$MODE" in
-  server|test|reproduce|demo) ;;
-  *) echo "Unknown mode '$MODE'. Use: bash run.sh [server|test|reproduce|demo]"; exit 1 ;;
+  server|test|retrain|reproduce|demo) ;;
+  *) echo "Unknown mode '$MODE'. Use: bash run.sh [server|test|retrain|reproduce|demo]"; exit 1 ;;
 esac
 
 if [ "$MODE" = "demo" ]; then
@@ -84,6 +85,19 @@ case "$MODE" in
   test)
     run_checks
     ;;
+  retrain)
+    step "Back up the current models"
+    STAMP="$(date +%Y%m%d-%H%M%S)"; mkdir -p "backups/models-$STAMP"
+    cp models/*.keras models/*.json "backups/models-$STAMP/" && echo "Saved to backups/models-$STAMP"
+    step "Dataset: the same 3,750 photos plus 2,500 photos with none of the classes"
+    python -m src.data_pipeline --max-train-images 3000 --max-val-images 750 --workers 8
+    step "Train the three models"
+    python -m src.train --config results/experiments/best_config.json --epochs 12 --fine-tune
+    step "Per-class thresholds chosen on the early-stopping split"; python -m src.thresholds
+    step "Bootstrap intervals and caption robustness"; python -m src.analysis
+    run_checks
+    echo; echo "Done. Results are in results/. Previous models: backups/models-$STAMP"
+    ;;
   reproduce)
     run_checks
     [ -f dataset/processed/manifest.csv ] || python -m src.data_pipeline --max-train-images 3000 --max-val-images 750 --workers 8
@@ -94,6 +108,7 @@ case "$MODE" in
     step "Final 5-fold cross-validation"; python -m src.experiments_fast cv
     step "Final training and held-out evaluation"
     python -m src.train --config results/experiments/best_config.json --epochs 12 --fine-tune
+    step "Per-class thresholds chosen on the early-stopping split"; python -m src.thresholds
     step "Bootstrap intervals and caption robustness"; python -m src.analysis
     echo; echo "Done. Results are in results/."
     ;;

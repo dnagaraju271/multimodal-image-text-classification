@@ -15,7 +15,8 @@ import tensorflow as tf
 
 from src.config import (
     CATEGORY_TO_CLASS, CLASSES, IMAGE_SIZE, MANIFEST, MAX_TOKENS,
-    MULTI_LABEL_FRACTION, PROCESSED, RAW, SEQUENCE_LENGTH, TARGET_CATEGORIES,
+    MULTI_LABEL_FRACTION, NEGATIVE_TRAIN_IMAGES, NEGATIVE_VAL_IMAGES, PROCESSED, RAW,
+    SEQUENCE_LENGTH, TARGET_CATEGORIES,
 )
 
 ANNOTATIONS_URL = "http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
@@ -73,7 +74,8 @@ def _ensure_annotations() -> Path:
     return folder
 
 
-def _candidates(split: str, folder: Path) -> list[dict]:
+def _candidates(split: str, folder: Path, negatives: bool = False) -> list[dict]:
+    """Captioned images that contain a target class, or (negatives=True) none of them."""
     with (folder / f"instances_{split}2017.json").open(encoding="utf-8") as f:
         instance_data = json.load(f)
     with (folder / f"captions_{split}2017.json").open(encoding="utf-8") as f:
@@ -91,13 +93,13 @@ def _candidates(split: str, folder: Path) -> list[dict]:
     result = []
     for image in instance_data["images"]:
         image_id = int(image["id"])
-        if image_id not in image_labels or image_id not in image_captions:
+        if image_id not in image_captions or (image_id in image_labels) == negatives:
             continue
         result.append({
             "image_id": image_id,
             "file_name": image["file_name"],
             "url": image.get("coco_url") or "",
-            "labels": sorted(image_labels[image_id]),
+            "labels": sorted(image_labels.get(image_id, ())),
             "caption": " . ".join(image_captions[image_id]),
         })
     return result
@@ -186,17 +188,27 @@ def _download_image(row: dict, split: str) -> tuple[dict, str | None]:
         return row, str(exc)
 
 
-def prepare(max_train: int = 3000, max_val: int = 750, workers: int = 8) -> pd.DataFrame:
+def prepare(max_train: int = 3000, max_val: int = 750, workers: int = 8,
+            negative_train: int = NEGATIVE_TRAIN_IMAGES, negative_val: int = NEGATIVE_VAL_IMAGES) -> pd.DataFrame:
     folder = _ensure_annotations()
     rows = []
-    for split, limit in (("train", max_train), ("val", max_val)):
+    for split, limit, negative_limit in (("train", max_train, negative_train), ("val", max_val, negative_val)):
+        seed = 42 if split == "train" else 43
         candidates = _candidates(split, folder)
         print(f"{split}2017 candidate images with labels and captions: {len(candidates)}")
-        selected = _stratified_subset(candidates, limit, 42 if split == "train" else 43)
+        selected = _stratified_subset(candidates, limit, seed)
+        if negative_limit:
+            pool = _candidates(split, folder, negatives=True)
+            if len(pool) < negative_limit:
+                raise ValueError(f"Not enough {split}2017 images without a target class: "
+                                 f"need {negative_limit}, have {len(pool)}.")
+            # A separate random stream, so adding negatives never changes the positive sample.
+            selected = selected + random.Random(seed + 1000).sample(pool, negative_limit)
         print(
             f"  stratified selection: "
             f"{sum(len(set(row['labels'])) == 1 for row in selected)} single-label, "
-            f"{sum(len(set(row['labels'])) > 1 for row in selected)} multi-label"
+            f"{sum(len(set(row['labels'])) > 1 for row in selected)} multi-label, "
+            f"{sum(not row['labels'] for row in selected)} with none of the classes"
         )
         completed, failures = [], []
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -226,6 +238,7 @@ def prepare(max_train: int = 3000, max_val: int = 750, workers: int = 8) -> pd.D
         sampling_summary[split] = {
             "single_label_images": int(sum(len(labels) == 1 for labels in label_sets)),
             "multi_label_images": int(sum(len(labels) > 1 for labels in label_sets)),
+            "images_without_target_class": int(sum(not labels for labels in label_sets)),
             "single_label_images_by_class": {
                 name: int(sum(labels == {name} for labels in label_sets))
                 for name in CLASSES
@@ -243,7 +256,8 @@ def prepare(max_train: int = 3000, max_val: int = 750, workers: int = 8) -> pd.D
             "target_multi_label_fraction": MULTI_LABEL_FRACTION,
             "actual_by_split": sampling_summary,
         },
-        "note": "Class counts overlap because an image can contain several target classes.",
+        "note": ("Class counts overlap because an image can contain several target classes. "
+                 "Images without a target class teach the models to answer 'none'."),
     }
     (PROCESSED / "coverage_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
@@ -265,8 +279,7 @@ def load_manifest() -> pd.DataFrame:
         unknown = set(labels).difference(CLASSES)
         if unknown:
             raise ValueError(f"Unknown labels: {sorted(unknown)}")
-        if not labels:
-            raise ValueError("Empty target label list found.")
+        # An empty list is valid: the image contains none of the seven classes.
     root = MANIFEST.parents[2]
     missing = [p for p in frame.image_path if not (root / p).is_file()]
     if missing:
@@ -357,10 +370,15 @@ def main():
     parser.add_argument("--max-train-images", type=int, default=3000)
     parser.add_argument("--max-val-images", type=int, default=750)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--negative-train-images", type=int, default=NEGATIVE_TRAIN_IMAGES,
+                        help="train2017 images with none of the seven classes (0 = none)")
+    parser.add_argument("--negative-val-images", type=int, default=NEGATIVE_VAL_IMAGES,
+                        help="val2017 images with none of the seven classes (0 = none)")
     args = parser.parse_args()
     if not 1 <= args.workers <= 32:
         parser.error("--workers must be between 1 and 32")
-    prepare(args.max_train_images, args.max_val_images, args.workers)
+    prepare(args.max_train_images, args.max_val_images, args.workers,
+            args.negative_train_images, args.negative_val_images)
 
 
 if __name__ == "__main__":

@@ -30,3 +30,9 @@ MAX_TOKENS = 20000
 SEQUENCE_LENGTH = 60
 SEED = 42
 THRESHOLD = 0.5
+
+# Photos that contain none of the seven classes, each with its own captions.
+# Without them every training image has at least one class, and the models
+# never learn to answer "none" (they then label 95% of such photos).
+NEGATIVE_TRAIN_IMAGES = 2000
+NEGATIVE_VAL_IMAGES = 500
