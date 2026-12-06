@@ -1,0 +1,171 @@
+{
+  "dataset": "PASCAL VOC 2007 test",
+  "photos_total": 4952,
+  "photos_with_classes": 1958,
+  "photos_without_classes": {
+    "image_only": {
+      "false_label_rate": 0.9532398129592519,
+      "false_labels_per_class": {
+        "bicycle": 890,
+        "bird": 1084,
+        "bus": 641,
+        "cat": 625,
+        "dog": 968,
+        "horse": 242,
+        "motorcycle": 401
+      },
+      "auroc_any_class_vs_none": 0.9289719206884999
+    },
+    "multimodal_no_caption": {
+      "false_label_rate": 0.9502338009352037,
+      "false_labels_per_class": {
+        "bicycle": 621,
+        "bird": 719,
+        "bus": 655,
+        "cat": 331,
+        "dog": 1156,
+        "horse": 176,
+        "motorcycle": 576
+      },
+      "auroc_any_class_vs_none": 0.8910130441338927
+    }
+  },
+  "support": {
+    "bicycle": 250,
+    "bird": 289,
+    "bus": 183,
+    "cat": 332,
+    "dog": 433,
+    "horse": 279,
+    "motorcycle": 233
+  },
+  "photos_with_classes_metrics": {
+    "image_only": {
+      "threshold": 0.5,
+      "macro_precision": 0.7810462799592468,
+      "macro_recall": 0.9496174782552564,
+      "macro_f1": 0.8551535917492499,
+      "micro_precision": 0.772986167615948,
+      "micro_recall": 0.9504752376188094,
+      "micro_f1": 0.8525914292124748,
+      "mean_average_precision": 0.9600514855263572,
+      "exact_match_accuracy": 0.7395301327885597,
+      "num_images": 1958,
+      "per_class": {
+        "bicycle": {
+          "precision": 0.6368563685636857,
+          "recall": 0.94,
+          "f1": 0.7592891760904685,
+          "support": 250,
+          "average_precision": 0.9292830732749143
+        },
+        "bird": {
+          "precision": 0.7308707124010554,
+          "recall": 0.9584775086505191,
+          "f1": 0.8293413173652695,
+          "support": 289,
+          "average_precision": 0.9728903802362091
+        },
+        "bus": {
+          "precision": 0.88,
+          "recall": 0.9617486338797814,
+          "f1": 0.9190600522193212,
+          "support": 183,
+          "average_precision": 0.9783291278399576
+        },
+        "cat": {
+          "precision": 0.7939698492462312,
+          "recall": 0.9518072289156626,
+          "f1": 0.8657534246575342,
+          "support": 332,
+          "average_precision": 0.9672829360282649
+        },
+        "dog": {
+          "precision": 0.7904761904761904,
+          "recall": 0.9584295612009238,
+          "f1": 0.8663883089770354,
+          "support": 433,
+          "average_precision": 0.9483145003058008
+        },
+        "horse": {
+          "precision": 0.8745874587458746,
+          "recall": 0.9498207885304659,
+          "f1": 0.9106529209621993,
+          "support": 279,
+          "average_precision": 0.9776015519559228
+        },
+        "motorcycle": {
+          "precision": 0.7605633802816901,
+          "recall": 0.927038626609442,
+          "f1": 0.8355899419729207,
+          "support": 233,
+          "average_precision": 0.9466588290434318
+        }
+      }
+    },
+    "multimodal_no_caption": {
+      "threshold": 0.5,
+      "macro_precision": 0.7677728787177021,
+      "macro_recall": 0.928677064046173,
+      "macro_f1": 0.8391301533562228,
+      "micro_precision": 0.7703150912106136,
+      "micro_recall": 0.9294647323661831,
+      "micro_f1": 0.8424393561550669,
+      "mean_average_precision": 0.942519728797184,
+      "exact_match_accuracy": 0.7293156281920327,
+      "num_images": 1958,
+      "per_class": {
+        "bicycle": {
+          "precision": 0.6728395061728395,
+          "recall": 0.872,
+          "f1": 0.759581881533101,
+          "support": 250,
+          "average_precision": 0.8921587221821088
+        },
+        "bird": {
+          "precision": 0.7822349570200573,
+          "recall": 0.9446366782006921,
+          "f1": 0.8557993730407524,
+          "support": 289,
+          "average_precision": 0.9622303805857816
+        },
+        "bus": {
+          "precision": 0.708502024291498,
+          "recall": 0.9562841530054644,
+          "f1": 0.813953488372093,
+          "support": 183,
+          "average_precision": 0.9507475848118744
+        },
+        "cat": {
+          "precision": 0.8113207547169812,
+          "recall": 0.9066265060240963,
+          "f1": 0.8563300142247511,
+          "support": 332,
+          "average_precision": 0.9531695464761717
+        },
+        "dog": {
+          "precision": 0.77882797731569,
+          "recall": 0.9515011547344111,
+          "f1": 0.8565488565488566,
+          "support": 433,
+          "average_precision": 0.9243970270479828
+        },
+        "horse": {
+          "precision": 0.9006849315068494,
+          "recall": 0.942652329749104,
+          "f1": 0.9211908931698775,
+          "support": 279,
+          "average_precision": 0.9788963763884726
+        },
+        "motorcycle": {
+          "precision": 0.72,
+          "recall": 0.927038626609442,
+          "f1": 0.8105065666041276,
+          "support": 233,
+          "average_precision": 0.9360384640878959
+        }
+      }
+    }
+  },
+  "seconds_cpu": 218.3
+}

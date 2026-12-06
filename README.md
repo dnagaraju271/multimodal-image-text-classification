@@ -36,6 +36,17 @@ Held-out evaluation on 750 official COCO val2017 images, used once, after all mo
 
 ![Macro-F1 of the three models with original captions, class words removed and no caption](docs/figures/caption_robustness_val2017.png)
 
+### Real-world test on unseen photos
+
+To check how the image model works outside COCO, it was run on the PASCAL VOC 2007 test set: real photos from a different collection and annotation effort, never used in training or selection. VOC has no captions, so this tests the image path.
+
+| Photos | Result |
+|---|---|
+| 1,958 photos with at least one of the seven classes | Macro-F1 **0.855**, mAP **0.960**, 95% of the classes present found |
+| 2,994 photos with none of the seven classes | A false label on **95%** of them; the highest score still separates the two groups with AUROC 0.93 |
+
+The second row is the main limitation: every training image contained at least one class, so the model never learned to answer "none". Training with such photos and choosing the threshold on held-out data is the next step. Script: [scripts/eval_voc2007.py](scripts/eval_voc2007.py); results: [results/real_world/voc2007_results.json](results/real_world/voc2007_results.json). A 50-second demo video is in [docs/linkedin/](docs/linkedin/).
+
 ### Model selection
 
 Cross-validation on train2017 chose the image backbone and the text encoder before any test-set evaluation:
@@ -68,6 +79,7 @@ The main answer to "what is in this image?" is the **image-only prediction**, wh
 | `src/analysis.py`, `src/captions.py` | Bootstrap intervals, caption masking and robustness test |
 | `src/api/main.py` | FastAPI inference server (image upload with optional caption) |
 | `scripts/export_browser.py` | Exports the models for in-browser inference (ONNX encoder and JavaScript heads) |
+| `scripts/eval_voc2007.py` | Real-world test on PASCAL VOC 2007 photos, including photos without any of the classes |
 | `scripts/check_api.py` | End-to-end API test, including caption independence of the image model |
 | `scripts/deploy_huggingface.py` | Uploads models to the private Hugging Face repository and creates a Docker Space (Docker Spaces need a paid plan) |
 | `tests/` | 33 automated tests |
@@ -109,4 +121,4 @@ Endpoints: `GET /api/health`, `GET /api/models/status`, `GET /api/metrics`, `POS
 
 ## Limitations
 
-COCO captions name the object far more reliably than real-world text, which favours the text model. The subset has 3,750 images, so differences under about 0.01 macro-F1 cannot be separated from chance. Training ran on a CPU, which limited fine-tuning. Section 10 of the report covers these and the next steps.
+COCO captions name the object far more reliably than real-world text, which favours the text model. The subset has 3,750 images, so differences under about 0.01 macro-F1 cannot be separated from chance. Training ran on a CPU, which limited fine-tuning. The models were trained only on photos containing at least one of the classes, so on photos with none of them they still raise a label 95% of the time (see the real-world test above). Section 10 of the report covers these and the next steps.
