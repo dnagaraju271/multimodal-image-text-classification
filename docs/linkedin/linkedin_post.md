@@ -1,4 +1,4 @@
-I built a model that classifies a photo using the picture, its caption, or both, then tested it on photos from a dataset it had never seen.
+Can a computer recognise what is in a photo better if it also reads the caption? I built three deep learning models to find out, then tested them on photos from a dataset they had never seen.
 
 The task: find seven object classes (bicycle, bird, bus, cat, dog, horse, motorcycle) in COCO photos, where one photo can contain several. I compared three models:
 • Image: EfficientNetB0
@@ -18,7 +18,7 @@ Real-world test: on 1,958 photos from PASCAL VOC 2007, a different dataset, the 
 
 One limitation the test exposed: on photos that contain none of the seven classes, the model still assigns a label 95% of the time. Every training image contained at least one class, so it never learned to say "none". Retraining with such photos is my next step.
 
-The demo runs entirely in your browser with ONNX Runtime Web, so your photo never leaves your device.
+You can try it yourself with your own photo. It runs entirely in your browser with ONNX Runtime Web: nothing to install, and your photo never leaves your device.
 
 Try it: https://dnagaraju271.github.io/projects/multimodal-classification/live/
 Code, report and results: https://github.com/dnagaraju271/multimodal-image-text-classification

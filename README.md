@@ -45,7 +45,7 @@ To check how the image model works outside COCO, it was run on the PASCAL VOC 20
 | 1,958 photos with at least one of the seven classes | Macro-F1 **0.855**, mAP **0.960**, 95% of the classes present found |
 | 2,994 photos with none of the seven classes | A false label on **95%** of them; the highest score still separates the two groups with AUROC 0.93 |
 
-The second row is the main limitation: every training image contained at least one class, so the model never learned to answer "none". Training with such photos and choosing the threshold on held-out data is the next step. Script: [scripts/eval_voc2007.py](scripts/eval_voc2007.py); results: [results/real_world/voc2007_results.json](results/real_world/voc2007_results.json). A 50-second demo video is in [docs/linkedin/](docs/linkedin/).
+The second row is the main limitation: every training image contained at least one class, so the model never learned to answer "none". Training with such photos and choosing the threshold on held-out data is the next step. Script: [scripts/eval_voc2007.py](scripts/eval_voc2007.py); results: [results/real_world/voc2007_results.json](results/real_world/voc2007_results.json). A narrated demo video (1 min 45 s) is in [docs/linkedin/](docs/linkedin/).
 
 ### Model selection
 

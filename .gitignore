@@ -35,3 +35,6 @@ features/
 backups/
 .demo-logs/
 logs/
+
+# Packaged copy of the LinkedIn post files
+docs/linkedin/*.zip
