@@ -27,7 +27,7 @@ def test_default_config_keeps_original_architecture():
 
 @pytest.mark.parametrize("kind", ["image_only", "text_only", "multimodal"])
 @pytest.mark.parametrize("backbone", sorted(BACKBONES))
-def test_every_kind_and_backbone_has_one_output_per_class(kind, backbone):
+def test_every_kind_and_backbone_has_seven_outputs(kind, backbone):
     config = ModelConfig(backbone=backbone)
     model = build_model(kind, 100, config=config, image_input="features")
     assert model.output_shape == (None, len(CLASSES))

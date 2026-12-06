@@ -11,7 +11,7 @@ CAPTION = "A man riding a Motorcycle past two buses. . Two dogs and a puppy near
 
 def test_mask_removes_class_words_and_synonyms_only():
     assert standardize(mask_class_words(CAPTION)) == standardize(
-        "A riding a past two . . Two and a near .")  # "man" is a person word
+        "A man riding a past two . . Two and a near .")
 
 
 def test_tf_masking_matches_python_masking():

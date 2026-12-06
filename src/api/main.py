@@ -112,12 +112,12 @@ def model_status():
             expected = len(CLASSES)
             compatible = all(value == expected for value in output_classes.values())
             message = (
-                "All three models and the text vocabulary are ready."
+                "All three seven-class models and the text vocabulary are ready."
                 if compatible
                 else (
                     "Model artifacts are from an older class configuration. "
                     f"Expected {expected} outputs per model; found {output_classes}. "
-                    "Retrain all three models with the current dataset."
+                    "Retrain all three models with the current seven-class dataset."
                 )
             )
             return {

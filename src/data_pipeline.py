@@ -13,11 +13,10 @@ import numpy as np
 import pandas as pd
 import tensorflow as tf
 
-from PIL import Image
-
 from src.config import (
-    CATEGORY_TO_CLASS, CLASSES, IMAGE_SIZE, MANIFEST, MAX_TOKENS, MIN_IMAGES_PER_CLASS,
-    PROCESSED, RAW, SEQUENCE_LENGTH, STORED_IMAGE_SIDE, TARGET_CATEGORIES, TRAIN_IMAGES, VAL_IMAGES,
+    CATEGORY_TO_CLASS, CLASSES, IMAGE_SIZE, MANIFEST, MAX_TOKENS,
+    MULTI_LABEL_FRACTION, NEGATIVE_TRAIN_IMAGES, NEGATIVE_VAL_IMAGES, PROCESSED, RAW,
+    SEQUENCE_LENGTH, TARGET_CATEGORIES,
 )
 
 ANNOTATIONS_URL = "http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
@@ -75,16 +74,12 @@ def _ensure_annotations() -> Path:
     return folder
 
 
-def _candidates(split: str, folder: Path) -> list[dict]:
-    """Every captioned image of a split with its target classes (an empty list if it has none)."""
+def _candidates(split: str, folder: Path, negatives: bool = False) -> list[dict]:
+    """Captioned images that contain a target class, or (negatives=True) none of them."""
     with (folder / f"instances_{split}2017.json").open(encoding="utf-8") as f:
         instance_data = json.load(f)
     with (folder / f"captions_{split}2017.json").open(encoding="utf-8") as f:
         caption_data = json.load(f)
-    names = {int(c["id"]): c["name"] for c in instance_data["categories"]}
-    mismatched = {k: v for k, v in CATEGORY_TO_CLASS.items() if names.get(k) != v}
-    if mismatched:
-        raise ValueError(f"COCO category ids do not match src/config.py: {mismatched}")
     image_labels: dict[int, set[str]] = {}
     for annotation in instance_data["annotations"]:
         category = int(annotation["category_id"])
@@ -98,7 +93,7 @@ def _candidates(split: str, folder: Path) -> list[dict]:
     result = []
     for image in instance_data["images"]:
         image_id = int(image["id"])
-        if image_id not in image_captions:
+        if image_id not in image_captions or (image_id in image_labels) == negatives:
             continue
         result.append({
             "image_id": image_id,
@@ -110,59 +105,81 @@ def _candidates(split: str, folder: Path) -> list[dict]:
     return result
 
 
-def _coverage_subset(rows: list[dict], limit: int, seed: int, min_per_class: int) -> list[dict]:
-    """Random sample of `limit` images in which every class appears at least `min_per_class` times.
+def _stratified_subset(rows: list[dict], limit: int, seed: int) -> list[dict]:
+    """Sample single-label examples equally by class plus a fixed multi-label share.
 
-    Rare classes are filled first (rarest first) from images that contain them,
-    then the rest is drawn uniformly at random, which keeps COCO's natural class
-    mix and its images with none of the classes. Deterministic for a given seed.
+    The default 13.2% multi-label share yields 372 single-label examples per
+    class plus 396 multi-label examples for a 3,000-image training subset,
+    and 93 per class plus 99 multi-label examples for a 750-image validation
+    subset. Candidate rows are sampled only within their official COCO split.
     """
+    if limit < len(CLASSES):
+        raise ValueError(
+            f"Image limit must be at least {len(CLASSES)} to include every class."
+        )
+
     image_ids = [int(row["image_id"]) for row in rows]
     if len(image_ids) != len(set(image_ids)):
         raise ValueError("Candidate rows contain duplicate image IDs.")
-    if limit >= len(rows):
-        return sorted(rows, key=lambda row: int(row["image_id"]))
+
+    multi_limit = int(round(limit * MULTI_LABEL_FRACTION))
+    single_total = limit - multi_limit
+    base_quota, remainder = divmod(single_total, len(CLASSES))
+    if base_quota < 1:
+        raise ValueError("Image limit is too small for the configured class strata.")
+
+    single_quotas = {
+        name: base_quota + int(index < remainder)
+        for index, name in enumerate(CLASSES)
+    }
+    single_pools = {
+        name: [
+            row for row in rows
+            if set(row["labels"]) == {name}
+        ]
+        for name in CLASSES
+    }
+    multi_pool = [
+        row for row in rows if len(set(row["labels"])) > 1
+    ]
+
+    for name, quota in single_quotas.items():
+        available = len(single_pools[name])
+        if available < quota:
+            raise ValueError(
+                f"Not enough {name}-only candidates: need {quota}, have {available}."
+            )
+    if len(multi_pool) < multi_limit:
+        raise ValueError(
+            f"Not enough multi-label candidates: need {multi_limit}, "
+            f"have {len(multi_pool)}."
+        )
+
     rng = random.Random(seed)
-    by_class = {name: [i for i, row in enumerate(rows) if name in row["labels"]] for name in CLASSES}
-    chosen: set[int] = set()
-    counts = {name: 0 for name in CLASSES}
-    for name in sorted(CLASSES, key=lambda n: len(by_class[n])):
-        need = min(min_per_class, len(by_class[name])) - counts[name]
-        if need <= 0:
-            continue
-        pool = [i for i in by_class[name] if i not in chosen]
-        for i in rng.sample(pool, min(need, len(pool))):
-            chosen.add(i)
-            for label in rows[i]["labels"]:
-                counts[label] += 1
-    if len(chosen) > limit:
-        raise ValueError(f"min_per_class={min_per_class} needs {len(chosen)} images, more than limit={limit}.")
-    rest = [i for i in range(len(rows)) if i not in chosen]
-    chosen.update(rng.sample(rest, limit - len(chosen)))
-    return sorted((rows[i] for i in chosen), key=lambda row: int(row["image_id"]))
+    selected = []
+    for name in CLASSES:
+        selected.extend(rng.sample(single_pools[name], single_quotas[name]))
+    if multi_limit:
+        selected.extend(rng.sample(multi_pool, multi_limit))
+
+    selected.sort(key=lambda row: int(row["image_id"]))
+    selected_ids = [int(row["image_id"]) for row in selected]
+    if len(selected_ids) != len(set(selected_ids)):
+        raise RuntimeError("Stratified sampling produced duplicate image IDs.")
+    if len(selected) != limit:
+        raise RuntimeError(
+            f"Stratified sampling produced {len(selected)} rows; expected {limit}."
+        )
+    return selected
 
 
 def _download_image(row: dict, split: str) -> tuple[dict, str | None]:
-    """Download one COCO image and store it with its longer side at STORED_IMAGE_SIDE."""
-    target = RAW / f"images{STORED_IMAGE_SIDE}" / f"{split}2017" / row["file_name"]
+    target = RAW / "images" / f"{split}2017" / row["file_name"]
     # COCO publishes these image endpoints as HTTP. Do not rewrite them to HTTPS:
     # on some networks images.cocodataset.org presents a certificate for another hostname.
     url = row["url"] or f"http://images.cocodataset.org/{split}2017/{row['file_name']}"
     try:
-        if not (target.exists() and target.stat().st_size):
-            original = RAW / "images" / f"{split}2017" / row["file_name"]
-            source = original if original.exists() else target.with_suffix(".download.jpg")
-            if source != original:
-                _download(url, source, timeout=60)
-            with Image.open(source) as image:
-                image = image.convert("RGB")
-                image.thumbnail((STORED_IMAGE_SIDE, STORED_IMAGE_SIDE), Image.LANCZOS)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                temporary = target.with_suffix(".part.jpg")
-                image.save(temporary, "JPEG", quality=90)
-                temporary.replace(target)
-            if source != original:
-                source.unlink(missing_ok=True)
+        _download(url, target, timeout=60)
         result = row.copy()
         result["image_path"] = str(target.relative_to(MANIFEST.parents[2]))
         result["split"] = "official_" + split
@@ -171,17 +188,28 @@ def _download_image(row: dict, split: str) -> tuple[dict, str | None]:
         return row, str(exc)
 
 
-def prepare(max_train: int = TRAIN_IMAGES, max_val: int = VAL_IMAGES, workers: int = 8,
-            min_per_class: int = MIN_IMAGES_PER_CLASS) -> pd.DataFrame:
+def prepare(max_train: int = 3000, max_val: int = 750, workers: int = 8,
+            negative_train: int = NEGATIVE_TRAIN_IMAGES, negative_val: int = NEGATIVE_VAL_IMAGES) -> pd.DataFrame:
     folder = _ensure_annotations()
     rows = []
-    for split, limit in (("train", max_train), ("val", max_val)):
+    for split, limit, negative_limit in (("train", max_train, negative_train), ("val", max_val, negative_val)):
+        seed = 42 if split == "train" else 43
         candidates = _candidates(split, folder)
-        print(f"{split}2017 captioned images: {len(candidates)}")
-        selected = _coverage_subset(candidates, limit, 42 if split == "train" else 43,
-                                    min_per_class if split == "train" else 0)
-        print(f"  selected {len(selected)}: {sum(bool(r['labels']) for r in selected)} with at least one class, "
-              f"{sum(not r['labels'] for r in selected)} with none")
+        print(f"{split}2017 candidate images with labels and captions: {len(candidates)}")
+        selected = _stratified_subset(candidates, limit, seed)
+        if negative_limit:
+            pool = _candidates(split, folder, negatives=True)
+            if len(pool) < negative_limit:
+                raise ValueError(f"Not enough {split}2017 images without a target class: "
+                                 f"need {negative_limit}, have {len(pool)}.")
+            # A separate random stream, so adding negatives never changes the positive sample.
+            selected = selected + random.Random(seed + 1000).sample(pool, negative_limit)
+        print(
+            f"  stratified selection: "
+            f"{sum(len(set(row['labels'])) == 1 for row in selected)} single-label, "
+            f"{sum(len(set(row['labels'])) > 1 for row in selected)} multi-label, "
+            f"{sum(not row['labels'] for row in selected)} with none of the classes"
+        )
         completed, failures = [], []
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [pool.submit(_download_image, row, split) for row in selected]
@@ -191,8 +219,8 @@ def prepare(max_train: int = TRAIN_IMAGES, max_val: int = VAL_IMAGES, workers: i
                     failures.append(error)
                 else:
                     completed.append(item)
-                if index % 500 == 0 or index == len(futures):
-                    print(f"  {split}: {index}/{len(futures)} processed", flush=True)
+                if index % 100 == 0 or index == len(futures):
+                    print(f"  {split}: {index}/{len(futures)} processed")
         if failures:
             print(f"Warning: {len(failures)} image downloads failed; first error: {failures[0]}")
         rows.extend(completed)
@@ -202,29 +230,37 @@ def prepare(max_train: int = TRAIN_IMAGES, max_val: int = VAL_IMAGES, workers: i
     frame = frame.sort_values(["split", "image_id"]).drop_duplicates("image_id").reset_index(drop=True)
     PROCESSED.mkdir(parents=True, exist_ok=True)
     frame.assign(labels=frame.labels.map(json.dumps)).to_csv(MANIFEST, index=False)
-    summary = {}
+    coverage = {}
+    sampling_summary = {}
     for split, group in frame.groupby("split"):
+        coverage[split] = class_image_counts(group, labels_column="labels")
         label_sets = [set(_labels_as_list(value)) for value in group["labels"]]
-        summary[split] = {
-            "images": int(len(group)),
-            "images_without_class": int(sum(not labels for labels in label_sets)),
-            "mean_classes_per_image": round(float(np.mean([len(l) for l in label_sets])), 2),
-            "class_image_counts": class_image_counts(group, labels_column="labels"),
+        sampling_summary[split] = {
+            "single_label_images": int(sum(len(labels) == 1 for labels in label_sets)),
+            "multi_label_images": int(sum(len(labels) > 1 for labels in label_sets)),
+            "images_without_target_class": int(sum(not labels for labels in label_sets)),
+            "single_label_images_by_class": {
+                name: int(sum(labels == {name} for labels in label_sets))
+                for name in CLASSES
+            },
         }
     report = {
-        "task": f"{len(CLASSES)}-class multi-label classification",
+        "task": "seven-class multi-label classification",
         "classes": CLASSES,
         "coco_category_ids": TARGET_CATEGORIES,
         "images": int(len(frame)),
-        "sampling": {"strategy": "random sample topped up to a minimum number of images per class",
-                     "train_images": max_train, "val_images": max_val,
-                     "min_images_per_class_in_train": min_per_class,
-                     "stored_image_side": STORED_IMAGE_SIDE},
-        "splits": summary,
-        "note": "Class counts overlap because an image can contain several classes.",
+        "split_counts": {k: int(v) for k, v in frame.split.value_counts().items()},
+        "class_image_counts": coverage,
+        "sampling": {
+            "strategy": "equal single-class strata plus a sampled multi-label stratum",
+            "target_multi_label_fraction": MULTI_LABEL_FRACTION,
+            "actual_by_split": sampling_summary,
+        },
+        "note": ("Class counts overlap because an image can contain several target classes. "
+                 "Images without a target class teach the models to answer 'none'."),
     }
     (PROCESSED / "coverage_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(json.dumps({k: v for k, v in report.items() if k not in ("classes", "coco_category_ids")}, indent=1)[:3000])
+    print(json.dumps(report, indent=2))
     return frame
 
 
@@ -331,15 +367,18 @@ def make_dataset(frame, vectorizer, modality: str, batch_size: int = 8, shuffle:
 
 def main():
     parser = argparse.ArgumentParser(description="Prepare a bounded MS COCO 2017 image-caption dataset.")
-    parser.add_argument("--max-train-images", type=int, default=TRAIN_IMAGES)
-    parser.add_argument("--max-val-images", type=int, default=VAL_IMAGES)
-    parser.add_argument("--min-per-class", type=int, default=MIN_IMAGES_PER_CLASS,
-                        help="minimum train2017 images per class")
+    parser.add_argument("--max-train-images", type=int, default=3000)
+    parser.add_argument("--max-val-images", type=int, default=750)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--negative-train-images", type=int, default=NEGATIVE_TRAIN_IMAGES,
+                        help="train2017 images with none of the seven classes (0 = none)")
+    parser.add_argument("--negative-val-images", type=int, default=NEGATIVE_VAL_IMAGES,
+                        help="val2017 images with none of the seven classes (0 = none)")
     args = parser.parse_args()
     if not 1 <= args.workers <= 32:
         parser.error("--workers must be between 1 and 32")
-    prepare(args.max_train_images, args.max_val_images, args.workers, args.min_per_class)
+    prepare(args.max_train_images, args.max_val_images, args.workers,
+            args.negative_train_images, args.negative_val_images)
 
 
 if __name__ == "__main__":

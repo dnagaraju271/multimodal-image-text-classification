@@ -3,7 +3,7 @@
 #
 #   bash run.sh            test the project, then start the API server (default)
 #   bash run.sh test       run the automated tests and the API check only
-#   bash run.sh retrain    download the 80-class dataset, train and evaluate (about 2 hours)
+#   bash run.sh retrain    add photos without any of the classes, retrain and evaluate (about 30 minutes)
 #   bash run.sh reproduce  re-run every experiment and the final training (about 2 hours)
 #   bash run.sh demo       open the live in-browser demo
 #
@@ -86,23 +86,21 @@ case "$MODE" in
     run_checks
     ;;
   retrain)
-    if ls models/*.keras >/dev/null 2>&1; then
-      step "Back up the current models"
-      STAMP="$(date +%Y%m%d-%H%M%S)"; mkdir -p "backups/models-$STAMP"
-      cp models/*.keras models/*.json "backups/models-$STAMP/" && echo "Saved to backups/models-$STAMP"
-    fi
-    step "Dataset: 16,000 train2017 photos and all 5,000 val2017 photos, 80 classes"
-    python -m src.data_pipeline --workers 16
+    step "Back up the current models"
+    STAMP="$(date +%Y%m%d-%H%M%S)"; mkdir -p "backups/models-$STAMP"
+    cp models/*.keras models/*.json "backups/models-$STAMP/" && echo "Saved to backups/models-$STAMP"
+    step "Dataset: the same 3,750 photos plus 2,500 photos with none of the classes"
+    python -m src.data_pipeline --max-train-images 3000 --max-val-images 750 --workers 8
     step "Train the three models"
     python -m src.train --config results/experiments/best_config.json --epochs 12 --fine-tune
     step "Per-class thresholds chosen on the early-stopping split"; python -m src.thresholds
     step "Bootstrap intervals and caption robustness"; python -m src.analysis
     run_checks
-    echo; echo "Done. Results are in results/."
+    echo; echo "Done. Results are in results/. Previous models: backups/models-$STAMP"
     ;;
   reproduce)
     run_checks
-    [ -f dataset/processed/manifest.csv ] || python -m src.data_pipeline --workers 16
+    [ -f dataset/processed/manifest.csv ] || python -m src.data_pipeline --max-train-images 3000 --max-val-images 750 --workers 8
     step "Cache CNN features";            python -m src.features --backbones efficientnetb0 resnet50
     step "Compare CNNs, RNNs, embeddings"; python -m src.experiments_fast compare
     step "Random search of the fusion head"; python -m src.experiments_fast search

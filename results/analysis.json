@@ -1,7 +1,7 @@
 {
   "split": "official_val",
-  "images": 750,
-  "captions_changed_by_masking": 642,
+  "images": 1250,
+  "captions_changed_by_masking": 652,
   "masked_captions_still_with_class_word": 0,
   "class_words": {
     "bicycle": [
@@ -114,62 +114,62 @@
   "caption_robustness": {
     "original": {
       "image_only": {
-        "macro_f1": 0.7495802334909702,
-        "micro_f1": 0.7415846711548421,
-        "mean_average_precision": 0.853975084247357,
-        "exact_match_accuracy": 0.5586666666666666
+        "macro_f1": 0.6861874602081752,
+        "micro_f1": 0.6802236908998475,
+        "mean_average_precision": 0.7942661013757429,
+        "exact_match_accuracy": 0.6152
       },
       "text_only": {
-        "macro_f1": 0.8562245911894436,
-        "micro_f1": 0.842993809791784,
-        "mean_average_precision": 0.9290196836495986,
-        "exact_match_accuracy": 0.7426666666666667
+        "macro_f1": 0.7955680646892997,
+        "micro_f1": 0.7711496746203904,
+        "mean_average_precision": 0.878283885199054,
+        "exact_match_accuracy": 0.724
       },
       "multimodal": {
-        "macro_f1": 0.8582224992406324,
-        "micro_f1": 0.8448660714285714,
-        "mean_average_precision": 0.9309513940086569,
-        "exact_match_accuracy": 0.7453333333333333
+        "macro_f1": 0.795981343164086,
+        "micro_f1": 0.7832322118036403,
+        "mean_average_precision": 0.882823845559067,
+        "exact_match_accuracy": 0.748
       }
     },
     "class_words_removed": {
       "image_only": {
-        "macro_f1": 0.7495802334909702,
-        "micro_f1": 0.7415846711548421,
-        "mean_average_precision": 0.853975084247357,
-        "exact_match_accuracy": 0.5586666666666666
+        "macro_f1": 0.6861874602081752,
+        "micro_f1": 0.6802236908998475,
+        "mean_average_precision": 0.7942661013757429,
+        "exact_match_accuracy": 0.6152
       },
       "text_only": {
-        "macro_f1": 0.524333011686505,
-        "micro_f1": 0.5246053853296193,
-        "mean_average_precision": 0.6192623559125771,
-        "exact_match_accuracy": 0.24533333333333332
+        "macro_f1": 0.35713327816045787,
+        "micro_f1": 0.4033116499112951,
+        "mean_average_precision": 0.47960626071888296,
+        "exact_match_accuracy": 0.4448
       },
       "multimodal": {
-        "macro_f1": 0.7280090901750919,
-        "micro_f1": 0.703631010794897,
-        "mean_average_precision": 0.8440300044409561,
-        "exact_match_accuracy": 0.47333333333333333
+        "macro_f1": 0.7005901100832216,
+        "micro_f1": 0.6891891891891891,
+        "mean_average_precision": 0.783456205591358,
+        "exact_match_accuracy": 0.6536
       }
     },
     "no_caption": {
       "image_only": {
-        "macro_f1": 0.7495802334909702,
-        "micro_f1": 0.7415846711548421,
-        "mean_average_precision": 0.853975084247357,
-        "exact_match_accuracy": 0.5586666666666666
+        "macro_f1": 0.6861874602081752,
+        "micro_f1": 0.6802236908998475,
+        "mean_average_precision": 0.7942661013757429,
+        "exact_match_accuracy": 0.6152
       },
       "text_only": {
-        "macro_f1": 0.04682274247491639,
-        "micro_f1": 0.1828358208955224,
-        "mean_average_precision": 0.16427329192546586,
-        "exact_match_accuracy": 0.124
+        "macro_f1": 0.03006442376521117,
+        "micro_f1": 0.13946869070208728,
+        "mean_average_precision": 0.09805714285714284,
+        "exact_match_accuracy": 0.0744
       },
       "multimodal": {
-        "macro_f1": 0.7349156998521759,
-        "micro_f1": 0.7255520504731862,
-        "mean_average_precision": 0.8285235256697482,
-        "exact_match_accuracy": 0.536
+        "macro_f1": 0.6899801507303659,
+        "micro_f1": 0.6764705882352942,
+        "mean_average_precision": 0.7638307094025877,
+        "exact_match_accuracy": 0.6312
       }
     }
   },
@@ -178,102 +178,102 @@
     "comparisons": {
       "multimodal_vs_text_only": {
         "macro_f1": {
-          "difference": 0.0019979080511888236,
+          "difference": 0.00041327847478622726,
           "ci95": [
-            -0.00981748504104959,
-            0.014123216712653692
+            -0.014796052498734965,
+            0.015543031084735356
           ],
-          "share_of_resamples_above_zero": 0.6395
+          "share_of_resamples_above_zero": 0.5165
         },
         "micro_f1": {
-          "difference": 0.0018722616367874423,
+          "difference": 0.01208253718324992,
           "ci95": [
-            -0.01085350365906893,
-            0.015192950946849504
+            -0.003935347633368333,
+            0.028527031185758424
           ],
-          "share_of_resamples_above_zero": 0.616
+          "share_of_resamples_above_zero": 0.928
         },
         "mean_average_precision": {
-          "difference": 0.0019317103590582585,
+          "difference": 0.004539960360013029,
           "ci95": [
-            -0.004236560322128016,
-            0.00823474464718742
+            -0.0052951904092512605,
+            0.014110151448945145
           ],
-          "share_of_resamples_above_zero": 0.738
+          "share_of_resamples_above_zero": 0.8075
         },
         "exact_match_accuracy": {
-          "difference": 0.002666666666666595,
+          "difference": 0.02400000000000002,
           "ci95": [
-            -0.020000000000000018,
-            0.02533333333333343
+            0.0024000000000000687,
+            0.045599999999999974
           ],
-          "share_of_resamples_above_zero": 0.554
+          "share_of_resamples_above_zero": 0.9875
         }
       },
       "multimodal_vs_image_only": {
         "macro_f1": {
-          "difference": 0.10864226574966218,
+          "difference": 0.10979388295591075,
           "ci95": [
-            0.09042674885157703,
-            0.1281194633831671
+            0.09186924909077143,
+            0.12723522028102274
           ],
           "share_of_resamples_above_zero": 1.0
         },
         "micro_f1": {
-          "difference": 0.10328140027372934,
+          "difference": 0.10300852090379287,
           "ci95": [
-            0.08543453521220697,
-            0.12251661048278396
+            0.08544685249544477,
+            0.11971961587555675
           ],
           "share_of_resamples_above_zero": 1.0
         },
         "mean_average_precision": {
-          "difference": 0.07697630976129988,
+          "difference": 0.08855774418332407,
           "ci95": [
-            0.06119673816710074,
-            0.09291098210238148
+            0.072005951720126,
+            0.10466818036691584
           ],
           "share_of_resamples_above_zero": 1.0
         },
         "exact_match_accuracy": {
-          "difference": 0.18666666666666665,
+          "difference": 0.13280000000000003,
           "ci95": [
-            0.15466666666666673,
-            0.21866666666666668
+            0.11119999999999997,
+            0.15599999999999992
           ],
           "share_of_resamples_above_zero": 1.0
         }
       },
       "text_only_vs_image_only": {
         "macro_f1": {
-          "difference": 0.10664435769847336,
+          "difference": 0.10938060448112452,
           "ci95": [
-            0.08512301303173285,
-            0.12892240792459975
+            0.08799697485652129,
+            0.1308846591585216
           ],
           "share_of_resamples_above_zero": 1.0
         },
         "micro_f1": {
-          "difference": 0.1014091386369419,
+          "difference": 0.09092598372054295,
           "ci95": [
-            0.07969942736393185,
-            0.12409757720342482
+            0.06853797976358,
+            0.11247284970008668
           ],
           "share_of_resamples_above_zero": 1.0
         },
         "mean_average_precision": {
-          "difference": 0.07504459940224162,
+          "difference": 0.08401778382331104,
           "ci95": [
-            0.056845084683266406,
-            0.09347813958845633
+            0.06292202554977551,
+            0.10448107632907695
           ],
           "share_of_resamples_above_zero": 1.0
         },
         "exact_match_accuracy": {
-          "difference": 0.18400000000000005,
+          "difference": 0.10880000000000001,
           "ci95": [
-            0.14666666666666672,
-            0.21999999999999997
+            0.08079999999999998,
+            0.13680000000000003
           ],
           "share_of_resamples_above_zero": 1.0
         }
