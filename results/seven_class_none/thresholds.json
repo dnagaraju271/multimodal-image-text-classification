@@ -1,0 +1,29 @@
+{
+  "image_only": {
+    "bicycle": 0.45,
+    "bird": 0.7,
+    "bus": 0.85,
+    "cat": 0.8,
+    "dog": 0.55,
+    "horse": 0.8,
+    "motorcycle": 0.75
+  },
+  "text_only": {
+    "bicycle": 0.6,
+    "bird": 0.9,
+    "bus": 0.5,
+    "cat": 0.75,
+    "dog": 0.3,
+    "horse": 0.55,
+    "motorcycle": 0.9
+  },
+  "multimodal": {
+    "bicycle": 0.5,
+    "bird": 0.95,
+    "bus": 0.75,
+    "cat": 0.55,
+    "dog": 0.85,
+    "horse": 0.7,
+    "motorcycle": 0.75
+  }
+}

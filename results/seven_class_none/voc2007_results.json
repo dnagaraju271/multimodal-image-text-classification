@@ -1,0 +1,31 @@
+{
+  "dataset": "PASCAL VOC 2007 test",
+  "models": "seven classes, trained with 2,000 photos without a class",
+  "photos_with_classes": 1958,
+  "photos_without_classes": 2994,
+  "image_only_at_0.5": {
+    "macro_f1": 0.8618685436587301,
+    "mean_average_precision": 0.9528327190333414,
+    "macro_recall": 0.9195383836784387,
+    "false_label_rate_without_class": 0.4231796927187709
+  },
+  "image_only_at_thresholds": {
+    "thresholds": {
+      "bicycle": 0.45,
+      "bird": 0.7,
+      "bus": 0.85,
+      "cat": 0.8,
+      "dog": 0.55,
+      "horse": 0.8,
+      "motorcycle": 0.75
+    },
+    "macro_f1": 0.8684637419276094,
+    "recall": 0.8799399699849925,
+    "false_label_rate_without_class": 0.2725450901803607
+  },
+  "auroc_any_class_vs_none": 0.9501935433686576,
+  "before_the_fix": {
+    "macro_f1": 0.855,
+    "false_label_rate_without_class": 0.953
+  }
+}

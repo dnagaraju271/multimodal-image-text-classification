@@ -1,0 +1,81 @@
+{
+  "task": "seven-class multi-label classification",
+  "classes": [
+    "bicycle",
+    "bird",
+    "bus",
+    "cat",
+    "dog",
+    "horse",
+    "motorcycle"
+  ],
+  "coco_category_ids": {
+    "bicycle": 2,
+    "bird": 16,
+    "bus": 6,
+    "cat": 17,
+    "dog": 18,
+    "horse": 19,
+    "motorcycle": 4
+  },
+  "images": 6250,
+  "split_counts": {
+    "official_train": 5000,
+    "official_val": 1250
+  },
+  "class_image_counts": {
+    "official_train": {
+      "bicycle": 597,
+      "bird": 428,
+      "bus": 521,
+      "cat": 438,
+      "dog": 481,
+      "horse": 439,
+      "motorcycle": 521
+    },
+    "official_val": {
+      "bicycle": 147,
+      "bird": 102,
+      "bus": 133,
+      "cat": 113,
+      "dog": 119,
+      "horse": 106,
+      "motorcycle": 138
+    }
+  },
+  "sampling": {
+    "strategy": "equal single-class strata plus a sampled multi-label stratum",
+    "target_multi_label_fraction": 0.132,
+    "actual_by_split": {
+      "official_train": {
+        "single_label_images": 2604,
+        "multi_label_images": 396,
+        "images_without_target_class": 2000,
+        "single_label_images_by_class": {
+          "bicycle": 372,
+          "bird": 372,
+          "bus": 372,
+          "cat": 372,
+          "dog": 372,
+          "horse": 372,
+          "motorcycle": 372
+        }
+      },
+      "official_val": {
+        "single_label_images": 651,
+        "multi_label_images": 99,
+        "images_without_target_class": 500,
+        "single_label_images_by_class": {
+          "bicycle": 93,
+          "bird": 93,
+          "bus": 93,
+          "cat": 93,
+          "dog": 93,
+          "horse": 93,
+          "motorcycle": 93
+        }
+      }
+    }
+  },
+  "note": "Class counts overlap because an image can contain several target classes. Images without a target class teach the models to answer 'none'."
+}

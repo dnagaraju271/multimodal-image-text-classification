@@ -1,0 +1,163 @@
+{
+  "config": {
+    "backbone": "efficientnetb0",
+    "rnn": "gru",
+    "rnn_units": 64,
+    "bidirectional": true,
+    "embedding": "word2vec",
+    "embedding_dim": 128,
+    "fusion_layers": 3,
+    "fusion_units": 256,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "fusion_training": "two_stage",
+    "caption_mask_prob": 0.0,
+    "caption_drop_prob": 0.0
+  },
+  "epochs_requested": 12,
+  "fine_tune": true,
+  "embedding": {
+    "embedding": "word2vec",
+    "coverage": 0.5817,
+    "word2vec_vocabulary": 3857
+  },
+  "tensorflow": "2.21.0",
+  "models": {
+    "image_only": {
+      "epochs_completed": 6,
+      "seconds": 214,
+      "history": {
+        "frozen_phase": {
+          "loss": [
+            0.5236905217170715,
+            0.3568142354488373,
+            0.29256734251976013,
+            0.22990663349628448
+          ],
+          "val_loss": [
+            0.3959214985370636,
+            0.3920991122722626,
+            0.41583868861198425,
+            0.43595603108406067
+          ]
+        },
+        "fine_tune_phase": {
+          "loss": [
+            0.26180994510650635,
+            0.1905052661895752
+          ],
+          "val_loss": [
+            0.38834720849990845,
+            0.42897990345954895
+          ]
+        }
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.0,
+        "caption_drop_prob": 0.0
+      }
+    },
+    "text_only": {
+      "epochs_completed": 4,
+      "seconds": 13,
+      "history": {
+        "frozen_phase": {
+          "loss": [
+            0.5909858345985413,
+            0.3271905183792114,
+            0.252063125371933,
+            0.21195504069328308
+          ],
+          "val_loss": [
+            0.3417961001396179,
+            0.2928599715232849,
+            0.2977293133735657,
+            0.29789626598358154
+          ]
+        }
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.0,
+        "caption_drop_prob": 0.0
+      }
+    },
+    "multimodal": {
+      "epochs_completed": 6,
+      "seconds": 236,
+      "history": {
+        "fusion_head": {
+          "loss": [
+            0.31442180275917053,
+            0.22118033468723297,
+            0.20494726300239563
+          ],
+          "val_loss": [
+            0.29482609033584595,
+            0.324802428483963,
+            0.34831827878952026
+          ]
+        },
+        "branch_fine_tune": {
+          "loss": [
+            0.21238717436790466,
+            0.18372957408428192,
+            0.16686572134494781
+          ],
+          "val_loss": [
+            0.2928614318370819,
+            0.29992857575416565,
+            0.3078949749469757
+          ]
+        },
+        "transferred_layers": [
+          "image_encoder",
+          "image_projection",
+          "word_embedding",
+          "bidirectional_gru",
+          "text_projection"
+        ]
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.0,
+        "caption_drop_prob": 0.0
+      }
+    }
+  }
+}
