@@ -1,7 +1,7 @@
-"""End-to-end check of the FastAPI service with the trained seven-class models.
+"""End-to-end check of the FastAPI service with the trained models.
 
 Runs the real app in-process (no server or tunnel needed) and verifies:
-1. /api/health and /api/models/status (all three models ready, 7 outputs each);
+1. /api/health and /api/models/status (all three models ready, one output per class);
 2. /api/predict on val2017 images with no caption, the true COCO caption and a
    deliberately wrong caption: the image-only prediction must be identical in
    all three cases, and text/fusion results appear only when a caption is given;

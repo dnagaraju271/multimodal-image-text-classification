@@ -17,7 +17,8 @@ def _empty_image_metrics(y_true, predicted):
     }
 
 
-def calculate_metrics(y_true, probabilities, threshold=THRESHOLD):
+def calculate_metrics(y_true, probabilities, threshold=THRESHOLD, classes=None):
+    classes = list(classes) if classes is not None else CLASSES
     y_true = np.asarray(y_true, dtype=int)
     probabilities = np.asarray(probabilities, dtype=float)
     predicted = (probabilities >= threshold).astype(int)
@@ -25,7 +26,7 @@ def calculate_metrics(y_true, probabilities, threshold=THRESHOLD):
         y_true, predicted, average=None, zero_division=0
     )
     per_class, aps = {}, []
-    for i, name in enumerate(CLASSES):
+    for i, name in enumerate(classes):
         ap = float(average_precision_score(y_true[:, i], probabilities[:, i])) if y_true[:, i].sum() else None
         if ap is not None:
             aps.append(ap)
