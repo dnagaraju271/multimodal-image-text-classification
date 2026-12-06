@@ -1,0 +1,179 @@
+{
+  "config": {
+    "backbone": "efficientnetb0",
+    "rnn": "gru",
+    "rnn_units": 64,
+    "bidirectional": true,
+    "embedding": "word2vec",
+    "embedding_dim": 128,
+    "fusion_layers": 3,
+    "fusion_units": 256,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "fusion_training": "two_stage",
+    "caption_mask_prob": 0.0,
+    "caption_drop_prob": 0.0
+  },
+  "epochs_requested": 12,
+  "fine_tune": true,
+  "embedding": {
+    "embedding": "word2vec",
+    "coverage": 0.5926,
+    "word2vec_vocabulary": 6836
+  },
+  "tensorflow": "2.21.0",
+  "models": {
+    "image_only": {
+      "epochs_completed": 7,
+      "seconds": 857,
+      "history": {
+        "frozen_phase": {
+          "loss": [
+            0.34824031591415405,
+            0.2644709646701813,
+            0.23962117731571198,
+            0.22033052146434784,
+            0.20477603375911713
+          ],
+          "val_loss": [
+            0.2828359305858612,
+            0.27515169978141785,
+            0.2748234272003174,
+            0.2806209921836853,
+            0.2835913896560669
+          ]
+        },
+        "fine_tune_phase": {
+          "loss": [
+            0.20573721826076508,
+            0.1829361468553543
+          ],
+          "val_loss": [
+            0.26924848556518555,
+            0.27688106894493103
+          ]
+        }
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.0,
+        "caption_drop_prob": 0.0
+      }
+    },
+    "text_only": {
+      "epochs_completed": 7,
+      "seconds": 80,
+      "history": {
+        "frozen_phase": {
+          "loss": [
+            0.40972843766212463,
+            0.26890042424201965,
+            0.2419721484184265,
+            0.2238270789384842,
+            0.208792045712471,
+            0.19193892180919647,
+            0.1781633347272873
+          ],
+          "val_loss": [
+            0.2704192101955414,
+            0.2426409274339676,
+            0.23254026472568512,
+            0.2304980307817459,
+            0.22819258272647858,
+            0.23354049026966095,
+            0.24058149755001068
+          ]
+        }
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.0,
+        "caption_drop_prob": 0.0
+      }
+    },
+    "multimodal": {
+      "epochs_completed": 10,
+      "seconds": 1464,
+      "history": {
+        "fusion_head": {
+          "loss": [
+            0.33354267477989197,
+            0.24013201892375946,
+            0.2227204591035843,
+            0.21432186663150787,
+            0.20951122045516968
+          ],
+          "val_loss": [
+            0.24656341969966888,
+            0.23668812215328217,
+            0.23018433153629303,
+            0.23119917511940002,
+            0.23093640804290771
+          ]
+        },
+        "branch_fine_tune": {
+          "loss": [
+            0.2060619294643402,
+            0.20043937861919403,
+            0.1948457658290863,
+            0.19220088422298431,
+            0.19008153676986694
+          ],
+          "val_loss": [
+            0.22606416046619415,
+            0.22462280094623566,
+            0.22419311106204987,
+            0.22482356429100037,
+            0.22565233707427979
+          ]
+        },
+        "transferred_layers": [
+          "image_encoder",
+          "image_projection",
+          "word_embedding",
+          "bidirectional_gru",
+          "text_projection"
+        ]
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "rnn": "gru",
+        "rnn_units": 64,
+        "bidirectional": true,
+        "embedding": "word2vec",
+        "embedding_dim": 128,
+        "fusion_layers": 3,
+        "fusion_units": 256,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "fusion_training": "two_stage",
+        "caption_mask_prob": 0.0,
+        "caption_drop_prob": 0.0
+      }
+    }
+  }
+}

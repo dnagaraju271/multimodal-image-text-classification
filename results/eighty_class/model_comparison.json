@@ -1,0 +1,3719 @@
+{
+  "task": "multi-label classification",
+  "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+  ],
+  "validation_split": "official_val",
+  "models": {
+    "image_only": {
+      "threshold": 0.5,
+      "macro_precision": 0.43096379420126896,
+      "macro_recall": 0.7782379290352158,
+      "macro_f1": 0.5386936556311364,
+      "micro_precision": 0.4279893775692095,
+      "micro_recall": 0.8041145512951952,
+      "micro_f1": 0.558641975308642,
+      "mean_average_precision": 0.6471985569632419,
+      "exact_match_accuracy": 0.1474,
+      "images_without_class": 48,
+      "false_label_rate_without_class": 0.8333333333333334,
+      "num_images": 5000,
+      "per_class": {
+        "person": {
+          "precision": 0.8740902474526928,
+          "recall": 0.8919420720386186,
+          "f1": 0.8829259327329535,
+          "support": 2693,
+          "average_precision": 0.9601171508162346
+        },
+        "bicycle": {
+          "precision": 0.30914826498422715,
+          "recall": 0.6577181208053692,
+          "f1": 0.4206008583690987,
+          "support": 149,
+          "average_precision": 0.5485296987485658
+        },
+        "car": {
+          "precision": 0.39601386481802425,
+          "recall": 0.8542056074766355,
+          "f1": 0.5411486086441681,
+          "support": 535,
+          "average_precision": 0.6743724310140956
+        },
+        "motorcycle": {
+          "precision": 0.47410358565737054,
+          "recall": 0.7484276729559748,
+          "f1": 0.5804878048780487,
+          "support": 159,
+          "average_precision": 0.7700161212444375
+        },
+        "airplane": {
+          "precision": 0.7049180327868853,
+          "recall": 0.8865979381443299,
+          "f1": 0.7853881278538812,
+          "support": 97,
+          "average_precision": 0.9031609368343647
+        },
+        "bus": {
+          "precision": 0.47941176470588237,
+          "recall": 0.8624338624338624,
+          "f1": 0.6162570888468809,
+          "support": 189,
+          "average_precision": 0.8012984878523483
+        },
+        "train": {
+          "precision": 0.6855670103092784,
+          "recall": 0.8471337579617835,
+          "f1": 0.7578347578347578,
+          "support": 157,
+          "average_precision": 0.8950136486475163
+        },
+        "truck": {
+          "precision": 0.2922173274596182,
+          "recall": 0.796,
+          "f1": 0.42749731471535984,
+          "support": 250,
+          "average_precision": 0.5264550790786829
+        },
+        "boat": {
+          "precision": 0.4682926829268293,
+          "recall": 0.7933884297520661,
+          "f1": 0.588957055214724,
+          "support": 121,
+          "average_precision": 0.7587379669228521
+        },
+        "traffic light": {
+          "precision": 0.39054726368159204,
+          "recall": 0.8219895287958116,
+          "f1": 0.5295109612141653,
+          "support": 191,
+          "average_precision": 0.6678613013996411
+        },
+        "fire hydrant": {
+          "precision": 0.3352601156069364,
+          "recall": 0.6744186046511628,
+          "f1": 0.44787644787644787,
+          "support": 86,
+          "average_precision": 0.6099859514121427
+        },
+        "stop sign": {
+          "precision": 0.2542372881355932,
+          "recall": 0.6521739130434783,
+          "f1": 0.36585365853658536,
+          "support": 69,
+          "average_precision": 0.5905528469716956
+        },
+        "parking meter": {
+          "precision": 0.14772727272727273,
+          "recall": 0.7027027027027027,
+          "f1": 0.24413145539906103,
+          "support": 37,
+          "average_precision": 0.5192003847747017
+        },
+        "bench": {
+          "precision": 0.29175946547884185,
+          "recall": 0.5574468085106383,
+          "f1": 0.3830409356725146,
+          "support": 235,
+          "average_precision": 0.4407743986454685
+        },
+        "bird": {
+          "precision": 0.4146341463414634,
+          "recall": 0.544,
+          "f1": 0.47058823529411764,
+          "support": 125,
+          "average_precision": 0.5239945850767638
+        },
+        "cat": {
+          "precision": 0.6234817813765182,
+          "recall": 0.8369565217391305,
+          "f1": 0.7146171693735499,
+          "support": 184,
+          "average_precision": 0.8621806672779826
+        },
+        "dog": {
+          "precision": 0.51931330472103,
+          "recall": 0.6836158192090396,
+          "f1": 0.5902439024390244,
+          "support": 177,
+          "average_precision": 0.6908646055847922
+        },
+        "horse": {
+          "precision": 0.5714285714285714,
+          "recall": 0.78125,
+          "f1": 0.6600660066006601,
+          "support": 128,
+          "average_precision": 0.7644628160835548
+        },
+        "sheep": {
+          "precision": 0.5087719298245614,
+          "recall": 0.8923076923076924,
+          "f1": 0.6480446927374302,
+          "support": 65,
+          "average_precision": 0.8501798387754776
+        },
+        "cow": {
+          "precision": 0.5245901639344263,
+          "recall": 0.735632183908046,
+          "f1": 0.6124401913875598,
+          "support": 87,
+          "average_precision": 0.6882732390295617
+        },
+        "elephant": {
+          "precision": 0.7920792079207921,
+          "recall": 0.898876404494382,
+          "f1": 0.8421052631578947,
+          "support": 89,
+          "average_precision": 0.9403784994461459
+        },
+        "bear": {
+          "precision": 0.75,
+          "recall": 0.9183673469387755,
+          "f1": 0.8256880733944955,
+          "support": 49,
+          "average_precision": 0.9295905006867488
+        },
+        "zebra": {
+          "precision": 0.8777777777777778,
+          "recall": 0.9294117647058824,
+          "f1": 0.9028571428571428,
+          "support": 85,
+          "average_precision": 0.957234410312137
+        },
+        "giraffe": {
+          "precision": 0.8773584905660378,
+          "recall": 0.9207920792079208,
+          "f1": 0.8985507246376812,
+          "support": 101,
+          "average_precision": 0.9637228811277745
+        },
+        "backpack": {
+          "precision": 0.2318181818181818,
+          "recall": 0.6710526315789473,
+          "f1": 0.34459459459459457,
+          "support": 228,
+          "average_precision": 0.3640665037921448
+        },
+        "umbrella": {
+          "precision": 0.40939597315436244,
+          "recall": 0.7011494252873564,
+          "f1": 0.5169491525423728,
+          "support": 174,
+          "average_precision": 0.6495028330234539
+        },
+        "handbag": {
+          "precision": 0.2527881040892193,
+          "recall": 0.6986301369863014,
+          "f1": 0.37124658780709735,
+          "support": 292,
+          "average_precision": 0.40575673299922566
+        },
+        "tie": {
+          "precision": 0.4846938775510204,
+          "recall": 0.6551724137931034,
+          "f1": 0.5571847507331378,
+          "support": 145,
+          "average_precision": 0.6729915714926028
+        },
+        "suitcase": {
+          "precision": 0.275,
+          "recall": 0.6285714285714286,
+          "f1": 0.3826086956521739,
+          "support": 105,
+          "average_precision": 0.4984446777303308
+        },
+        "frisbee": {
+          "precision": 0.41358024691358025,
+          "recall": 0.7976190476190477,
+          "f1": 0.5447154471544715,
+          "support": 84,
+          "average_precision": 0.7012980647924948
+        },
+        "skis": {
+          "precision": 0.7218543046357616,
+          "recall": 0.9083333333333333,
+          "f1": 0.8044280442804428,
+          "support": 120,
+          "average_precision": 0.8943924313592275
+        },
+        "snowboard": {
+          "precision": 0.2967741935483871,
+          "recall": 0.9387755102040817,
+          "f1": 0.45098039215686275,
+          "support": 49,
+          "average_precision": 0.6433154787692823
+        },
+        "sports ball": {
+          "precision": 0.4307228915662651,
+          "recall": 0.8461538461538461,
+          "f1": 0.5708582834331337,
+          "support": 169,
+          "average_precision": 0.5389621433836836
+        },
+        "kite": {
+          "precision": 0.5891472868217055,
+          "recall": 0.8351648351648352,
+          "f1": 0.6909090909090909,
+          "support": 91,
+          "average_precision": 0.8147258796151798
+        },
+        "baseball bat": {
+          "precision": 0.5625,
+          "recall": 0.8350515463917526,
+          "f1": 0.6721991701244814,
+          "support": 97,
+          "average_precision": 0.7867281480379887
+        },
+        "baseball glove": {
+          "precision": 0.703125,
+          "recall": 0.9,
+          "f1": 0.7894736842105263,
+          "support": 100,
+          "average_precision": 0.8656600976786031
+        },
+        "skateboard": {
+          "precision": 0.5654450261780105,
+          "recall": 0.8503937007874016,
+          "f1": 0.6792452830188679,
+          "support": 127,
+          "average_precision": 0.8421538401960634
+        },
+        "surfboard": {
+          "precision": 0.7222222222222222,
+          "recall": 0.87248322147651,
+          "f1": 0.790273556231003,
+          "support": 149,
+          "average_precision": 0.897888060286133
+        },
+        "tennis racket": {
+          "precision": 0.8333333333333334,
+          "recall": 0.9281437125748503,
+          "f1": 0.8781869688385269,
+          "support": 167,
+          "average_precision": 0.9477645159198843
+        },
+        "bottle": {
+          "precision": 0.25456053067993367,
+          "recall": 0.8100263852242744,
+          "f1": 0.38738170347003154,
+          "support": 379,
+          "average_precision": 0.46091912047879796
+        },
+        "wine glass": {
+          "precision": 0.28735632183908044,
+          "recall": 0.6818181818181818,
+          "f1": 0.40431266846361186,
+          "support": 110,
+          "average_precision": 0.4526064038626406
+        },
+        "cup": {
+          "precision": 0.29502262443438915,
+          "recall": 0.8358974358974359,
+          "f1": 0.4361204013377926,
+          "support": 390,
+          "average_precision": 0.5231937332529096
+        },
+        "fork": {
+          "precision": 0.3411458333333333,
+          "recall": 0.8451612903225807,
+          "f1": 0.48608534322820035,
+          "support": 155,
+          "average_precision": 0.5112348006144805
+        },
+        "knife": {
+          "precision": 0.3038229376257545,
+          "recall": 0.8342541436464088,
+          "f1": 0.44542772861356933,
+          "support": 181,
+          "average_precision": 0.4594550312561904
+        },
+        "spoon": {
+          "precision": 0.26939655172413796,
+          "recall": 0.8169934640522876,
+          "f1": 0.4051863857374392,
+          "support": 153,
+          "average_precision": 0.40540344949562857
+        },
+        "bowl": {
+          "precision": 0.3138231631382316,
+          "recall": 0.802547770700637,
+          "f1": 0.4512085944494181,
+          "support": 314,
+          "average_precision": 0.5514197451040125
+        },
+        "banana": {
+          "precision": 0.4472049689440994,
+          "recall": 0.6990291262135923,
+          "f1": 0.5454545454545454,
+          "support": 103,
+          "average_precision": 0.6350085214505403
+        },
+        "apple": {
+          "precision": 0.2787878787878788,
+          "recall": 0.6052631578947368,
+          "f1": 0.3817427385892116,
+          "support": 76,
+          "average_precision": 0.40716902758837703
+        },
+        "sandwich": {
+          "precision": 0.2730627306273063,
+          "recall": 0.7551020408163265,
+          "f1": 0.4010840108401084,
+          "support": 98,
+          "average_precision": 0.5318365951499869
+        },
+        "orange": {
+          "precision": 0.3893129770992366,
+          "recall": 0.6,
+          "f1": 0.4722222222222222,
+          "support": 85,
+          "average_precision": 0.5365574240489551
+        },
+        "broccoli": {
+          "precision": 0.5241935483870968,
+          "recall": 0.9154929577464789,
+          "f1": 0.6666666666666666,
+          "support": 71,
+          "average_precision": 0.8249310163479715
+        },
+        "carrot": {
+          "precision": 0.3010204081632653,
+          "recall": 0.7283950617283951,
+          "f1": 0.4259927797833935,
+          "support": 81,
+          "average_precision": 0.5182411827877008
+        },
+        "hot dog": {
+          "precision": 0.288,
+          "recall": 0.7058823529411765,
+          "f1": 0.4090909090909091,
+          "support": 51,
+          "average_precision": 0.5370717210708625
+        },
+        "pizza": {
+          "precision": 0.5127118644067796,
+          "recall": 0.7908496732026143,
+          "f1": 0.622107969151671,
+          "support": 153,
+          "average_precision": 0.8022782558154633
+        },
+        "donut": {
+          "precision": 0.3076923076923077,
+          "recall": 0.6451612903225806,
+          "f1": 0.4166666666666667,
+          "support": 62,
+          "average_precision": 0.48405972634211264
+        },
+        "cake": {
+          "precision": 0.36981132075471695,
+          "recall": 0.7903225806451613,
+          "f1": 0.5038560411311054,
+          "support": 124,
+          "average_precision": 0.5555057683346755
+        },
+        "chair": {
+          "precision": 0.3508005822416303,
+          "recall": 0.8310344827586207,
+          "f1": 0.49334698055271237,
+          "support": 580,
+          "average_precision": 0.5757064715642737
+        },
+        "couch": {
+          "precision": 0.3738095238095238,
+          "recall": 0.8051282051282052,
+          "f1": 0.510569105691057,
+          "support": 195,
+          "average_precision": 0.6483516908013615
+        },
+        "potted plant": {
+          "precision": 0.2431865828092243,
+          "recall": 0.6744186046511628,
+          "f1": 0.3574730354391371,
+          "support": 172,
+          "average_precision": 0.3532928762945812
+        },
+        "bed": {
+          "precision": 0.4541984732824427,
+          "recall": 0.7986577181208053,
+          "f1": 0.5790754257907542,
+          "support": 149,
+          "average_precision": 0.6882299681813703
+        },
+        "dining table": {
+          "precision": 0.4281496062992126,
+          "recall": 0.8682634730538922,
+          "f1": 0.5735003295978905,
+          "support": 501,
+          "average_precision": 0.6886746323371299
+        },
+        "toilet": {
+          "precision": 0.6748768472906403,
+          "recall": 0.9194630872483222,
+          "f1": 0.7784090909090909,
+          "support": 149,
+          "average_precision": 0.8783388592814019
+        },
+        "tv": {
+          "precision": 0.40375586854460094,
+          "recall": 0.8309178743961353,
+          "f1": 0.5434439178515008,
+          "support": 207,
+          "average_precision": 0.7011435584011411
+        },
+        "laptop": {
+          "precision": 0.48148148148148145,
+          "recall": 0.7814207650273224,
+          "f1": 0.5958333333333333,
+          "support": 183,
+          "average_precision": 0.7067421558250102
+        },
+        "mouse": {
+          "precision": 0.42021276595744683,
+          "recall": 0.8977272727272727,
+          "f1": 0.572463768115942,
+          "support": 88,
+          "average_precision": 0.7704644077769784
+        },
+        "remote": {
+          "precision": 0.31896551724137934,
+          "recall": 0.7655172413793103,
+          "f1": 0.45030425963488846,
+          "support": 145,
+          "average_precision": 0.5772534065910307
+        },
+        "keyboard": {
+          "precision": 0.4972677595628415,
+          "recall": 0.8584905660377359,
+          "f1": 0.629757785467128,
+          "support": 106,
+          "average_precision": 0.7805626040628775
+        },
+        "cell phone": {
+          "precision": 0.2938496583143508,
+          "recall": 0.602803738317757,
+          "f1": 0.39509954058192953,
+          "support": 214,
+          "average_precision": 0.43450610471711265
+        },
+        "microwave": {
+          "precision": 0.3142857142857143,
+          "recall": 0.8148148148148148,
+          "f1": 0.4536082474226804,
+          "support": 54,
+          "average_precision": 0.4544421320798549
+        },
+        "oven": {
+          "precision": 0.519774011299435,
+          "recall": 0.8,
+          "f1": 0.6301369863013698,
+          "support": 115,
+          "average_precision": 0.6971737928607329
+        },
+        "toaster": {
+          "precision": 0.08333333333333333,
+          "recall": 0.75,
+          "f1": 0.15,
+          "support": 8,
+          "average_precision": 0.16566809021134143
+        },
+        "sink": {
+          "precision": 0.48044692737430167,
+          "recall": 0.9197860962566845,
+          "f1": 0.6311926605504588,
+          "support": 187,
+          "average_precision": 0.8128199547073616
+        },
+        "refrigerator": {
+          "precision": 0.42441860465116277,
+          "recall": 0.7227722772277227,
+          "f1": 0.5347985347985348,
+          "support": 101,
+          "average_precision": 0.653091226603083
+        },
+        "book": {
+          "precision": 0.2808219178082192,
+          "recall": 0.7130434782608696,
+          "f1": 0.40294840294840295,
+          "support": 230,
+          "average_precision": 0.4772105678721972
+        },
+        "clock": {
+          "precision": 0.4523809523809524,
+          "recall": 0.6519607843137255,
+          "f1": 0.5341365461847389,
+          "support": 204,
+          "average_precision": 0.6855303312863484
+        },
+        "vase": {
+          "precision": 0.3076923076923077,
+          "recall": 0.7007299270072993,
+          "f1": 0.42761692650334077,
+          "support": 137,
+          "average_precision": 0.5689040371642791
+        },
+        "scissors": {
+          "precision": 0.16822429906542055,
+          "recall": 0.6428571428571429,
+          "f1": 0.26666666666666666,
+          "support": 28,
+          "average_precision": 0.49167782631571777
+        },
+        "teddy bear": {
+          "precision": 0.4316546762589928,
+          "recall": 0.6382978723404256,
+          "f1": 0.5150214592274678,
+          "support": 94,
+          "average_precision": 0.6639071668239409
+        },
+        "hair drier": {
+          "precision": 0.07446808510638298,
+          "recall": 0.7777777777777778,
+          "f1": 0.13592233009708737,
+          "support": 9,
+          "average_precision": 0.3180614834754226
+        },
+        "toothbrush": {
+          "precision": 0.18699186991869918,
+          "recall": 0.6764705882352942,
+          "f1": 0.2929936305732484,
+          "support": 34,
+          "average_precision": 0.4266302619835122
+        }
+      }
+    },
+    "text_only": {
+      "threshold": 0.5,
+      "macro_precision": 0.4976533876603357,
+      "macro_recall": 0.8495661618618687,
+      "macro_f1": 0.5990593652767515,
+      "micro_precision": 0.42111474525407155,
+      "micro_recall": 0.8535985236825917,
+      "micro_f1": 0.5639902456647399,
+      "mean_average_precision": 0.739210704435215,
+      "exact_match_accuracy": 0.1516,
+      "images_without_class": 48,
+      "false_label_rate_without_class": 0.9583333333333334,
+      "num_images": 5000,
+      "per_class": {
+        "person": {
+          "precision": 0.8770728190338861,
+          "recall": 0.9034533976977349,
+          "f1": 0.8900676788000732,
+          "support": 2693,
+          "average_precision": 0.9656880907700196
+        },
+        "bicycle": {
+          "precision": 0.1786833855799373,
+          "recall": 0.7651006711409396,
+          "f1": 0.289707750952986,
+          "support": 149,
+          "average_precision": 0.557333206192344
+        },
+        "car": {
+          "precision": 0.3448806774441878,
+          "recall": 0.8373831775700935,
+          "f1": 0.48854961832061067,
+          "support": 535,
+          "average_precision": 0.5781744908065991
+        },
+        "motorcycle": {
+          "precision": 0.5056603773584906,
+          "recall": 0.8427672955974843,
+          "f1": 0.6320754716981132,
+          "support": 159,
+          "average_precision": 0.8397730450092564
+        },
+        "airplane": {
+          "precision": 0.9387755102040817,
+          "recall": 0.9484536082474226,
+          "f1": 0.9435897435897436,
+          "support": 97,
+          "average_precision": 0.961503555373331
+        },
+        "bus": {
+          "precision": 0.3930232558139535,
+          "recall": 0.8941798941798942,
+          "f1": 0.5460420032310178,
+          "support": 189,
+          "average_precision": 0.8442768823957391
+        },
+        "train": {
+          "precision": 0.9079754601226994,
+          "recall": 0.9426751592356688,
+          "f1": 0.925,
+          "support": 157,
+          "average_precision": 0.9581892665396866
+        },
+        "truck": {
+          "precision": 0.2716236722306525,
+          "recall": 0.716,
+          "f1": 0.39383938393839385,
+          "support": 250,
+          "average_precision": 0.5206020570943661
+        },
+        "boat": {
+          "precision": 0.4622222222222222,
+          "recall": 0.859504132231405,
+          "f1": 0.6011560693641619,
+          "support": 121,
+          "average_precision": 0.823940051481066
+        },
+        "traffic light": {
+          "precision": 0.3273942093541203,
+          "recall": 0.7696335078534031,
+          "f1": 0.459375,
+          "support": 191,
+          "average_precision": 0.6414977491782015
+        },
+        "fire hydrant": {
+          "precision": 0.4,
+          "recall": 0.813953488372093,
+          "f1": 0.5363984674329502,
+          "support": 86,
+          "average_precision": 0.7949110875573263
+        },
+        "stop sign": {
+          "precision": 0.31543624161073824,
+          "recall": 0.6811594202898551,
+          "f1": 0.43119266055045874,
+          "support": 69,
+          "average_precision": 0.6639559944536778
+        },
+        "parking meter": {
+          "precision": 0.20610687022900764,
+          "recall": 0.7297297297297297,
+          "f1": 0.32142857142857145,
+          "support": 37,
+          "average_precision": 0.6911331588555137
+        },
+        "bench": {
+          "precision": 0.19081272084805653,
+          "recall": 0.6893617021276596,
+          "f1": 0.2988929889298893,
+          "support": 235,
+          "average_precision": 0.5472758185618817
+        },
+        "bird": {
+          "precision": 0.6643356643356644,
+          "recall": 0.76,
+          "f1": 0.7089552238805971,
+          "support": 125,
+          "average_precision": 0.793121951540097
+        },
+        "cat": {
+          "precision": 0.9621621621621622,
+          "recall": 0.967391304347826,
+          "f1": 0.964769647696477,
+          "support": 184,
+          "average_precision": 0.989519825620252
+        },
+        "dog": {
+          "precision": 0.8061224489795918,
+          "recall": 0.8926553672316384,
+          "f1": 0.8471849865951743,
+          "support": 177,
+          "average_precision": 0.927698280806535
+        },
+        "horse": {
+          "precision": 0.9512195121951219,
+          "recall": 0.9140625,
+          "f1": 0.9322709163346613,
+          "support": 128,
+          "average_precision": 0.9477931406603839
+        },
+        "sheep": {
+          "precision": 0.6161616161616161,
+          "recall": 0.9384615384615385,
+          "f1": 0.7439024390243902,
+          "support": 65,
+          "average_precision": 0.9548366235215435
+        },
+        "cow": {
+          "precision": 0.8163265306122449,
+          "recall": 0.9195402298850575,
+          "f1": 0.8648648648648649,
+          "support": 87,
+          "average_precision": 0.9424786010156447
+        },
+        "elephant": {
+          "precision": 0.9885057471264368,
+          "recall": 0.9662921348314607,
+          "f1": 0.9772727272727273,
+          "support": 89,
+          "average_precision": 0.9795107017482068
+        },
+        "bear": {
+          "precision": 0.8571428571428571,
+          "recall": 0.9795918367346939,
+          "f1": 0.9142857142857143,
+          "support": 49,
+          "average_precision": 0.9910860896082573
+        },
+        "zebra": {
+          "precision": 0.9021739130434783,
+          "recall": 0.9764705882352941,
+          "f1": 0.9378531073446328,
+          "support": 85,
+          "average_precision": 0.9853036109841427
+        },
+        "giraffe": {
+          "precision": 0.9611650485436893,
+          "recall": 0.9801980198019802,
+          "f1": 0.9705882352941176,
+          "support": 101,
+          "average_precision": 0.9969312261938174
+        },
+        "backpack": {
+          "precision": 0.17787418655097614,
+          "recall": 0.7192982456140351,
+          "f1": 0.2852173913043478,
+          "support": 228,
+          "average_precision": 0.27626256450435827
+        },
+        "umbrella": {
+          "precision": 0.5040322580645161,
+          "recall": 0.7183908045977011,
+          "f1": 0.5924170616113744,
+          "support": 174,
+          "average_precision": 0.7401131456060634
+        },
+        "handbag": {
+          "precision": 0.2181996086105675,
+          "recall": 0.7636986301369864,
+          "f1": 0.3394216133942161,
+          "support": 292,
+          "average_precision": 0.38806556655539404
+        },
+        "tie": {
+          "precision": 0.40625,
+          "recall": 0.7172413793103448,
+          "f1": 0.5187032418952618,
+          "support": 145,
+          "average_precision": 0.7176301991891161
+        },
+        "suitcase": {
+          "precision": 0.41025641025641024,
+          "recall": 0.7619047619047619,
+          "f1": 0.5333333333333333,
+          "support": 105,
+          "average_precision": 0.7530723691588824
+        },
+        "frisbee": {
+          "precision": 0.8478260869565217,
+          "recall": 0.9285714285714286,
+          "f1": 0.8863636363636364,
+          "support": 84,
+          "average_precision": 0.9580133720234595
+        },
+        "skis": {
+          "precision": 0.8623188405797102,
+          "recall": 0.9916666666666667,
+          "f1": 0.9224806201550387,
+          "support": 120,
+          "average_precision": 0.9718740011521334
+        },
+        "snowboard": {
+          "precision": 0.34814814814814815,
+          "recall": 0.9591836734693877,
+          "f1": 0.5108695652173914,
+          "support": 49,
+          "average_precision": 0.8876396555571084
+        },
+        "sports ball": {
+          "precision": 0.47005988023952094,
+          "recall": 0.9289940828402367,
+          "f1": 0.6242544731610338,
+          "support": 169,
+          "average_precision": 0.7503232587882951
+        },
+        "kite": {
+          "precision": 0.8514851485148515,
+          "recall": 0.945054945054945,
+          "f1": 0.8958333333333334,
+          "support": 91,
+          "average_precision": 0.9644694760441473
+        },
+        "baseball bat": {
+          "precision": 0.6713286713286714,
+          "recall": 0.9896907216494846,
+          "f1": 0.8,
+          "support": 97,
+          "average_precision": 0.9118252967400997
+        },
+        "baseball glove": {
+          "precision": 0.704225352112676,
+          "recall": 1.0,
+          "f1": 0.8264462809917356,
+          "support": 100,
+          "average_precision": 0.8250354923135023
+        },
+        "skateboard": {
+          "precision": 0.984,
+          "recall": 0.968503937007874,
+          "f1": 0.9761904761904762,
+          "support": 127,
+          "average_precision": 0.9793572222961745
+        },
+        "surfboard": {
+          "precision": 0.9205298013245033,
+          "recall": 0.9328859060402684,
+          "f1": 0.9266666666666666,
+          "support": 149,
+          "average_precision": 0.9610089320030656
+        },
+        "tennis racket": {
+          "precision": 0.9822485207100592,
+          "recall": 0.9940119760479041,
+          "f1": 0.9880952380952381,
+          "support": 167,
+          "average_precision": 0.9994706251115592
+        },
+        "bottle": {
+          "precision": 0.2593537414965986,
+          "recall": 0.8047493403693932,
+          "f1": 0.39228295819935693,
+          "support": 379,
+          "average_precision": 0.3918109268058974
+        },
+        "wine glass": {
+          "precision": 0.1957547169811321,
+          "recall": 0.7545454545454545,
+          "f1": 0.31086142322097376,
+          "support": 110,
+          "average_precision": 0.5134891710106368
+        },
+        "cup": {
+          "precision": 0.255125284738041,
+          "recall": 0.8615384615384616,
+          "f1": 0.3936731107205624,
+          "support": 390,
+          "average_precision": 0.4649605046458691
+        },
+        "fork": {
+          "precision": 0.31712962962962965,
+          "recall": 0.8838709677419355,
+          "f1": 0.46678023850085176,
+          "support": 155,
+          "average_precision": 0.5961725280556837
+        },
+        "knife": {
+          "precision": 0.25801282051282054,
+          "recall": 0.8895027624309392,
+          "f1": 0.4,
+          "support": 181,
+          "average_precision": 0.5103455550757883
+        },
+        "spoon": {
+          "precision": 0.24750499001996007,
+          "recall": 0.8104575163398693,
+          "f1": 0.37920489296636084,
+          "support": 153,
+          "average_precision": 0.34297549739744637
+        },
+        "bowl": {
+          "precision": 0.3225806451612903,
+          "recall": 0.8598726114649682,
+          "f1": 0.46915725456125107,
+          "support": 314,
+          "average_precision": 0.5239037894061522
+        },
+        "banana": {
+          "precision": 0.47752808988764045,
+          "recall": 0.8252427184466019,
+          "f1": 0.604982206405694,
+          "support": 103,
+          "average_precision": 0.7553057369955057
+        },
+        "apple": {
+          "precision": 0.32903225806451614,
+          "recall": 0.6710526315789473,
+          "f1": 0.44155844155844154,
+          "support": 76,
+          "average_precision": 0.6039369867595151
+        },
+        "sandwich": {
+          "precision": 0.3157894736842105,
+          "recall": 0.8571428571428571,
+          "f1": 0.46153846153846156,
+          "support": 98,
+          "average_precision": 0.7160357418403855
+        },
+        "orange": {
+          "precision": 0.416,
+          "recall": 0.611764705882353,
+          "f1": 0.49523809523809526,
+          "support": 85,
+          "average_precision": 0.6054791018843952
+        },
+        "broccoli": {
+          "precision": 0.4489795918367347,
+          "recall": 0.9295774647887324,
+          "f1": 0.6055045871559633,
+          "support": 71,
+          "average_precision": 0.863767016344991
+        },
+        "carrot": {
+          "precision": 0.40119760479041916,
+          "recall": 0.8271604938271605,
+          "f1": 0.5403225806451613,
+          "support": 81,
+          "average_precision": 0.6782156943086226
+        },
+        "hot dog": {
+          "precision": 0.37168141592920356,
+          "recall": 0.8235294117647058,
+          "f1": 0.5121951219512195,
+          "support": 51,
+          "average_precision": 0.8146500419221131
+        },
+        "pizza": {
+          "precision": 0.6994818652849741,
+          "recall": 0.8823529411764706,
+          "f1": 0.7803468208092486,
+          "support": 153,
+          "average_precision": 0.9084374225181521
+        },
+        "donut": {
+          "precision": 0.625,
+          "recall": 0.8064516129032258,
+          "f1": 0.704225352112676,
+          "support": 62,
+          "average_precision": 0.8487624925600546
+        },
+        "cake": {
+          "precision": 0.5255102040816326,
+          "recall": 0.8306451612903226,
+          "f1": 0.64375,
+          "support": 124,
+          "average_precision": 0.8473787848015885
+        },
+        "chair": {
+          "precision": 0.3006695069993914,
+          "recall": 0.8517241379310345,
+          "f1": 0.4444444444444444,
+          "support": 580,
+          "average_precision": 0.5360112960723415
+        },
+        "couch": {
+          "precision": 0.3615023474178404,
+          "recall": 0.7897435897435897,
+          "f1": 0.49597423510466987,
+          "support": 195,
+          "average_precision": 0.6715903710232836
+        },
+        "potted plant": {
+          "precision": 0.16220735785953178,
+          "recall": 0.563953488372093,
+          "f1": 0.2519480519480519,
+          "support": 172,
+          "average_precision": 0.22921254173876382
+        },
+        "bed": {
+          "precision": 0.6255924170616114,
+          "recall": 0.8859060402684564,
+          "f1": 0.7333333333333333,
+          "support": 149,
+          "average_precision": 0.8735047449076317
+        },
+        "dining table": {
+          "precision": 0.4057843996494303,
+          "recall": 0.9241516966067864,
+          "f1": 0.5639464068209501,
+          "support": 501,
+          "average_precision": 0.6854105891095428
+        },
+        "toilet": {
+          "precision": 0.7486910994764397,
+          "recall": 0.959731543624161,
+          "f1": 0.8411764705882353,
+          "support": 149,
+          "average_precision": 0.9500635667381375
+        },
+        "tv": {
+          "precision": 0.35789473684210527,
+          "recall": 0.821256038647343,
+          "f1": 0.49853372434017595,
+          "support": 207,
+          "average_precision": 0.6362881119482491
+        },
+        "laptop": {
+          "precision": 0.6039215686274509,
+          "recall": 0.8415300546448088,
+          "f1": 0.7031963470319634,
+          "support": 183,
+          "average_precision": 0.8064356434369946
+        },
+        "mouse": {
+          "precision": 0.3827751196172249,
+          "recall": 0.9090909090909091,
+          "f1": 0.5387205387205387,
+          "support": 88,
+          "average_precision": 0.7807746023201525
+        },
+        "remote": {
+          "precision": 0.4594594594594595,
+          "recall": 0.8206896551724138,
+          "f1": 0.5891089108910891,
+          "support": 145,
+          "average_precision": 0.7854330198749294
+        },
+        "keyboard": {
+          "precision": 0.5051546391752577,
+          "recall": 0.9245283018867925,
+          "f1": 0.6533333333333333,
+          "support": 106,
+          "average_precision": 0.7988243235307252
+        },
+        "cell phone": {
+          "precision": 0.3413566739606127,
+          "recall": 0.7289719626168224,
+          "f1": 0.46497764530551416,
+          "support": 214,
+          "average_precision": 0.685400242486964
+        },
+        "microwave": {
+          "precision": 0.28651685393258425,
+          "recall": 0.9444444444444444,
+          "f1": 0.4396551724137931,
+          "support": 54,
+          "average_precision": 0.477730505911667
+        },
+        "oven": {
+          "precision": 0.49767441860465117,
+          "recall": 0.9304347826086956,
+          "f1": 0.6484848484848484,
+          "support": 115,
+          "average_precision": 0.7378632365207457
+        },
+        "toaster": {
+          "precision": 0.050724637681159424,
+          "recall": 0.875,
+          "f1": 0.0958904109589041,
+          "support": 8,
+          "average_precision": 0.22445766633084674
+        },
+        "sink": {
+          "precision": 0.5070422535211268,
+          "recall": 0.9625668449197861,
+          "f1": 0.6642066420664207,
+          "support": 187,
+          "average_precision": 0.8802544199472071
+        },
+        "refrigerator": {
+          "precision": 0.4146341463414634,
+          "recall": 0.8415841584158416,
+          "f1": 0.5555555555555556,
+          "support": 101,
+          "average_precision": 0.693585231041831
+        },
+        "book": {
+          "precision": 0.23978919631093545,
+          "recall": 0.7913043478260869,
+          "f1": 0.36804853387259856,
+          "support": 230,
+          "average_precision": 0.41790586902267224
+        },
+        "clock": {
+          "precision": 0.4750830564784053,
+          "recall": 0.7009803921568627,
+          "f1": 0.5663366336633663,
+          "support": 204,
+          "average_precision": 0.7205156856116406
+        },
+        "vase": {
+          "precision": 0.27225130890052357,
+          "recall": 0.7591240875912408,
+          "f1": 0.4007707129094412,
+          "support": 137,
+          "average_precision": 0.5846096162034881
+        },
+        "scissors": {
+          "precision": 0.475,
+          "recall": 0.6785714285714286,
+          "f1": 0.5588235294117647,
+          "support": 28,
+          "average_precision": 0.7100379395672424
+        },
+        "teddy bear": {
+          "precision": 0.395,
+          "recall": 0.8404255319148937,
+          "f1": 0.5374149659863946,
+          "support": 94,
+          "average_precision": 0.8168218579482686
+        },
+        "hair drier": {
+          "precision": 0.09411764705882353,
+          "recall": 0.8888888888888888,
+          "f1": 0.1702127659574468,
+          "support": 9,
+          "average_precision": 0.7111942913469631
+        },
+        "toothbrush": {
+          "precision": 0.18,
+          "recall": 0.7941176470588235,
+          "f1": 0.29347826086956524,
+          "support": 34,
+          "average_precision": 0.7566083068328606
+        }
+      }
+    },
+    "multimodal": {
+      "threshold": 0.5,
+      "macro_precision": 0.48545496674601446,
+      "macro_recall": 0.8607143808454267,
+      "macro_f1": 0.5932868783706665,
+      "micro_precision": 0.4381387181738367,
+      "micro_recall": 0.8527099993165197,
+      "micro_f1": 0.5788521319537884,
+      "mean_average_precision": 0.7331371719961931,
+      "exact_match_accuracy": 0.1932,
+      "images_without_class": 48,
+      "false_label_rate_without_class": 0.8958333333333334,
+      "num_images": 5000,
+      "per_class": {
+        "person": {
+          "precision": 0.8956022944550669,
+          "recall": 0.869662086891942,
+          "f1": 0.8824415975885456,
+          "support": 2693,
+          "average_precision": 0.9555556630353464
+        },
+        "bicycle": {
+          "precision": 0.3424657534246575,
+          "recall": 0.6711409395973155,
+          "f1": 0.45351473922902497,
+          "support": 149,
+          "average_precision": 0.5898277522855562
+        },
+        "car": {
+          "precision": 0.39547038327526135,
+          "recall": 0.8485981308411215,
+          "f1": 0.5395127748068924,
+          "support": 535,
+          "average_precision": 0.6492260767676314
+        },
+        "motorcycle": {
+          "precision": 0.5497835497835498,
+          "recall": 0.7987421383647799,
+          "f1": 0.6512820512820513,
+          "support": 159,
+          "average_precision": 0.8283437284875707
+        },
+        "airplane": {
+          "precision": 0.8518518518518519,
+          "recall": 0.9484536082474226,
+          "f1": 0.8975609756097561,
+          "support": 97,
+          "average_precision": 0.9641441496866671
+        },
+        "bus": {
+          "precision": 0.4733893557422969,
+          "recall": 0.8941798941798942,
+          "f1": 0.6190476190476191,
+          "support": 189,
+          "average_precision": 0.8602940087468842
+        },
+        "train": {
+          "precision": 0.8010752688172043,
+          "recall": 0.9490445859872612,
+          "f1": 0.8688046647230321,
+          "support": 157,
+          "average_precision": 0.9534122812963727
+        },
+        "truck": {
+          "precision": 0.28193832599118945,
+          "recall": 0.768,
+          "f1": 0.41245972073039744,
+          "support": 250,
+          "average_precision": 0.572444683047155
+        },
+        "boat": {
+          "precision": 0.5306122448979592,
+          "recall": 0.859504132231405,
+          "f1": 0.6561514195583596,
+          "support": 121,
+          "average_precision": 0.8519146237623054
+        },
+        "traffic light": {
+          "precision": 0.31334622823984526,
+          "recall": 0.8481675392670157,
+          "f1": 0.4576271186440678,
+          "support": 191,
+          "average_precision": 0.6840659441248861
+        },
+        "fire hydrant": {
+          "precision": 0.3093220338983051,
+          "recall": 0.8488372093023255,
+          "f1": 0.453416149068323,
+          "support": 86,
+          "average_precision": 0.7914508887420437
+        },
+        "stop sign": {
+          "precision": 0.24873096446700507,
+          "recall": 0.7101449275362319,
+          "f1": 0.3684210526315789,
+          "support": 69,
+          "average_precision": 0.6573876066304238
+        },
+        "parking meter": {
+          "precision": 0.19424460431654678,
+          "recall": 0.7297297297297297,
+          "f1": 0.3068181818181818,
+          "support": 37,
+          "average_precision": 0.689932274104114
+        },
+        "bench": {
+          "precision": 0.2767402376910017,
+          "recall": 0.6936170212765957,
+          "f1": 0.39563106796116504,
+          "support": 235,
+          "average_precision": 0.5727678108894764
+        },
+        "bird": {
+          "precision": 0.5476190476190477,
+          "recall": 0.736,
+          "f1": 0.6279863481228669,
+          "support": 125,
+          "average_precision": 0.7635612640707967
+        },
+        "cat": {
+          "precision": 0.90625,
+          "recall": 0.9456521739130435,
+          "f1": 0.925531914893617,
+          "support": 184,
+          "average_precision": 0.9734097132273936
+        },
+        "dog": {
+          "precision": 0.8453038674033149,
+          "recall": 0.864406779661017,
+          "f1": 0.8547486033519553,
+          "support": 177,
+          "average_precision": 0.9035602262052743
+        },
+        "horse": {
+          "precision": 0.9212598425196851,
+          "recall": 0.9140625,
+          "f1": 0.9176470588235294,
+          "support": 128,
+          "average_precision": 0.9489301663238631
+        },
+        "sheep": {
+          "precision": 0.7228915662650602,
+          "recall": 0.9230769230769231,
+          "f1": 0.8108108108108109,
+          "support": 65,
+          "average_precision": 0.9456185301975175
+        },
+        "cow": {
+          "precision": 0.8125,
+          "recall": 0.896551724137931,
+          "f1": 0.8524590163934426,
+          "support": 87,
+          "average_precision": 0.9374070278216944
+        },
+        "elephant": {
+          "precision": 0.9666666666666667,
+          "recall": 0.9775280898876404,
+          "f1": 0.9720670391061452,
+          "support": 89,
+          "average_precision": 0.9789633714630305
+        },
+        "bear": {
+          "precision": 0.9074074074074074,
+          "recall": 1.0,
+          "f1": 0.9514563106796117,
+          "support": 49,
+          "average_precision": 0.9976434347323835
+        },
+        "zebra": {
+          "precision": 0.9431818181818182,
+          "recall": 0.9764705882352941,
+          "f1": 0.9595375722543352,
+          "support": 85,
+          "average_precision": 0.9861036497085519
+        },
+        "giraffe": {
+          "precision": 0.970873786407767,
+          "recall": 0.9900990099009901,
+          "f1": 0.9803921568627451,
+          "support": 101,
+          "average_precision": 0.994336954452423
+        },
+        "backpack": {
+          "precision": 0.2069857697283312,
+          "recall": 0.7017543859649122,
+          "f1": 0.3196803196803197,
+          "support": 228,
+          "average_precision": 0.28866277307552507
+        },
+        "umbrella": {
+          "precision": 0.45517241379310347,
+          "recall": 0.7586206896551724,
+          "f1": 0.5689655172413793,
+          "support": 174,
+          "average_precision": 0.7580746463258438
+        },
+        "handbag": {
+          "precision": 0.26841448189762795,
+          "recall": 0.7363013698630136,
+          "f1": 0.3934126258005489,
+          "support": 292,
+          "average_precision": 0.4172927193777552
+        },
+        "tie": {
+          "precision": 0.3985239852398524,
+          "recall": 0.7448275862068966,
+          "f1": 0.5192307692307693,
+          "support": 145,
+          "average_precision": 0.7350454295367232
+        },
+        "suitcase": {
+          "precision": 0.41530054644808745,
+          "recall": 0.7238095238095238,
+          "f1": 0.5277777777777778,
+          "support": 105,
+          "average_precision": 0.7370259250227224
+        },
+        "frisbee": {
+          "precision": 0.7222222222222222,
+          "recall": 0.9285714285714286,
+          "f1": 0.8125,
+          "support": 84,
+          "average_precision": 0.9502875759213857
+        },
+        "skis": {
+          "precision": 0.8489208633093526,
+          "recall": 0.9833333333333333,
+          "f1": 0.9111969111969112,
+          "support": 120,
+          "average_precision": 0.9761221958848925
+        },
+        "snowboard": {
+          "precision": 0.3333333333333333,
+          "recall": 0.9591836734693877,
+          "f1": 0.49473684210526314,
+          "support": 49,
+          "average_precision": 0.8993787750000471
+        },
+        "sports ball": {
+          "precision": 0.46567164179104475,
+          "recall": 0.9230769230769231,
+          "f1": 0.6190476190476191,
+          "support": 169,
+          "average_precision": 0.7244538556499804
+        },
+        "kite": {
+          "precision": 0.8285714285714286,
+          "recall": 0.9560439560439561,
+          "f1": 0.8877551020408163,
+          "support": 91,
+          "average_precision": 0.9731331299275771
+        },
+        "baseball bat": {
+          "precision": 0.6666666666666666,
+          "recall": 0.9690721649484536,
+          "f1": 0.7899159663865546,
+          "support": 97,
+          "average_precision": 0.8423925610181348
+        },
+        "baseball glove": {
+          "precision": 0.717391304347826,
+          "recall": 0.99,
+          "f1": 0.8319327731092437,
+          "support": 100,
+          "average_precision": 0.7725410243607045
+        },
+        "skateboard": {
+          "precision": 0.9185185185185185,
+          "recall": 0.9763779527559056,
+          "f1": 0.9465648854961832,
+          "support": 127,
+          "average_precision": 0.9760193207821699
+        },
+        "surfboard": {
+          "precision": 0.8580246913580247,
+          "recall": 0.9328859060402684,
+          "f1": 0.8938906752411575,
+          "support": 149,
+          "average_precision": 0.955439085811919
+        },
+        "tennis racket": {
+          "precision": 0.9065934065934066,
+          "recall": 0.9880239520958084,
+          "f1": 0.9455587392550143,
+          "support": 167,
+          "average_precision": 0.993006634939214
+        },
+        "bottle": {
+          "precision": 0.26364399664147775,
+          "recall": 0.8284960422163589,
+          "f1": 0.4,
+          "support": 379,
+          "average_precision": 0.44353026829961295
+        },
+        "wine glass": {
+          "precision": 0.22739018087855298,
+          "recall": 0.8,
+          "f1": 0.35412474849094566,
+          "support": 110,
+          "average_precision": 0.5205446980600537
+        },
+        "cup": {
+          "precision": 0.28207236842105265,
+          "recall": 0.8794871794871795,
+          "f1": 0.42714819427148193,
+          "support": 390,
+          "average_precision": 0.4951560970180764
+        },
+        "fork": {
+          "precision": 0.30580357142857145,
+          "recall": 0.8838709677419355,
+          "f1": 0.45439469320066334,
+          "support": 155,
+          "average_precision": 0.5785124221390637
+        },
+        "knife": {
+          "precision": 0.2760942760942761,
+          "recall": 0.9060773480662984,
+          "f1": 0.4232258064516129,
+          "support": 181,
+          "average_precision": 0.4930441351427741
+        },
+        "spoon": {
+          "precision": 0.23792486583184258,
+          "recall": 0.869281045751634,
+          "f1": 0.37359550561797755,
+          "support": 153,
+          "average_precision": 0.38498531190259144
+        },
+        "bowl": {
+          "precision": 0.31314285714285717,
+          "recall": 0.8726114649681529,
+          "f1": 0.4608915054667788,
+          "support": 314,
+          "average_precision": 0.5717822956434114
+        },
+        "banana": {
+          "precision": 0.4943181818181818,
+          "recall": 0.8446601941747572,
+          "f1": 0.6236559139784946,
+          "support": 103,
+          "average_precision": 0.770547922945738
+        },
+        "apple": {
+          "precision": 0.2878787878787879,
+          "recall": 0.75,
+          "f1": 0.41605839416058393,
+          "support": 76,
+          "average_precision": 0.5228070397137772
+        },
+        "sandwich": {
+          "precision": 0.31521739130434784,
+          "recall": 0.8877551020408163,
+          "f1": 0.46524064171123,
+          "support": 98,
+          "average_precision": 0.6235360564742171
+        },
+        "orange": {
+          "precision": 0.2980769230769231,
+          "recall": 0.7294117647058823,
+          "f1": 0.4232081911262799,
+          "support": 85,
+          "average_precision": 0.621660816017219
+        },
+        "broccoli": {
+          "precision": 0.43537414965986393,
+          "recall": 0.9014084507042254,
+          "f1": 0.5871559633027523,
+          "support": 71,
+          "average_precision": 0.8467999993902089
+        },
+        "carrot": {
+          "precision": 0.3444976076555024,
+          "recall": 0.8888888888888888,
+          "f1": 0.496551724137931,
+          "support": 81,
+          "average_precision": 0.5973917573788607
+        },
+        "hot dog": {
+          "precision": 0.36752136752136755,
+          "recall": 0.8431372549019608,
+          "f1": 0.5119047619047619,
+          "support": 51,
+          "average_precision": 0.7767663999285216
+        },
+        "pizza": {
+          "precision": 0.7430167597765364,
+          "recall": 0.869281045751634,
+          "f1": 0.8012048192771084,
+          "support": 153,
+          "average_precision": 0.9012084633682564
+        },
+        "donut": {
+          "precision": 0.46153846153846156,
+          "recall": 0.8709677419354839,
+          "f1": 0.6033519553072626,
+          "support": 62,
+          "average_precision": 0.8116527868736035
+        },
+        "cake": {
+          "precision": 0.43529411764705883,
+          "recall": 0.8951612903225806,
+          "f1": 0.5857519788918206,
+          "support": 124,
+          "average_precision": 0.8364884901174683
+        },
+        "chair": {
+          "precision": 0.36722306525037934,
+          "recall": 0.8344827586206897,
+          "f1": 0.5100105374077977,
+          "support": 580,
+          "average_precision": 0.5549816560150816
+        },
+        "couch": {
+          "precision": 0.4122340425531915,
+          "recall": 0.7948717948717948,
+          "f1": 0.542907180385289,
+          "support": 195,
+          "average_precision": 0.6567105826364604
+        },
+        "potted plant": {
+          "precision": 0.20912547528517111,
+          "recall": 0.6395348837209303,
+          "f1": 0.3151862464183381,
+          "support": 172,
+          "average_precision": 0.2775787308364615
+        },
+        "bed": {
+          "precision": 0.5,
+          "recall": 0.87248322147651,
+          "f1": 0.6356968215158925,
+          "support": 149,
+          "average_precision": 0.8393889809975447
+        },
+        "dining table": {
+          "precision": 0.442156862745098,
+          "recall": 0.9001996007984032,
+          "f1": 0.5930309007232084,
+          "support": 501,
+          "average_precision": 0.6965903918695101
+        },
+        "toilet": {
+          "precision": 0.7409326424870466,
+          "recall": 0.959731543624161,
+          "f1": 0.8362573099415205,
+          "support": 149,
+          "average_precision": 0.9402120293087434
+        },
+        "tv": {
+          "precision": 0.3986013986013986,
+          "recall": 0.8260869565217391,
+          "f1": 0.5377358490566038,
+          "support": 207,
+          "average_precision": 0.7140697681376544
+        },
+        "laptop": {
+          "precision": 0.5166666666666667,
+          "recall": 0.8469945355191257,
+          "f1": 0.6418219461697723,
+          "support": 183,
+          "average_precision": 0.7367220119517607
+        },
+        "mouse": {
+          "precision": 0.418848167539267,
+          "recall": 0.9090909090909091,
+          "f1": 0.5734767025089605,
+          "support": 88,
+          "average_precision": 0.807650505290093
+        },
+        "remote": {
+          "precision": 0.34831460674157305,
+          "recall": 0.8551724137931035,
+          "f1": 0.49500998003992014,
+          "support": 145,
+          "average_precision": 0.7675816266014829
+        },
+        "keyboard": {
+          "precision": 0.47317073170731705,
+          "recall": 0.9150943396226415,
+          "f1": 0.6237942122186495,
+          "support": 106,
+          "average_precision": 0.8339354306451584
+        },
+        "cell phone": {
+          "precision": 0.3432203389830508,
+          "recall": 0.7570093457943925,
+          "f1": 0.47230320699708456,
+          "support": 214,
+          "average_precision": 0.6613057218516448
+        },
+        "microwave": {
+          "precision": 0.2653061224489796,
+          "recall": 0.9629629629629629,
+          "f1": 0.416,
+          "support": 54,
+          "average_precision": 0.45954720091167395
+        },
+        "oven": {
+          "precision": 0.49065420560747663,
+          "recall": 0.9130434782608695,
+          "f1": 0.6382978723404256,
+          "support": 115,
+          "average_precision": 0.7093148604783787
+        },
+        "toaster": {
+          "precision": 0.05333333333333334,
+          "recall": 1.0,
+          "f1": 0.10126582278481013,
+          "support": 8,
+          "average_precision": 0.14468846066976518
+        },
+        "sink": {
+          "precision": 0.4701298701298701,
+          "recall": 0.9679144385026738,
+          "f1": 0.6328671328671329,
+          "support": 187,
+          "average_precision": 0.8709470584732428
+        },
+        "refrigerator": {
+          "precision": 0.38495575221238937,
+          "recall": 0.8613861386138614,
+          "f1": 0.5321100917431193,
+          "support": 101,
+          "average_precision": 0.6489979623103769
+        },
+        "book": {
+          "precision": 0.26187050359712233,
+          "recall": 0.7913043478260869,
+          "f1": 0.3935135135135135,
+          "support": 230,
+          "average_precision": 0.43127878022746846
+        },
+        "clock": {
+          "precision": 0.4021164021164021,
+          "recall": 0.7450980392156863,
+          "f1": 0.5223367697594502,
+          "support": 204,
+          "average_precision": 0.7298449187745242
+        },
+        "vase": {
+          "precision": 0.3058103975535168,
+          "recall": 0.7299270072992701,
+          "f1": 0.43103448275862066,
+          "support": 137,
+          "average_precision": 0.6147295907707772
+        },
+        "scissors": {
+          "precision": 0.1810344827586207,
+          "recall": 0.75,
+          "f1": 0.2916666666666667,
+          "support": 28,
+          "average_precision": 0.730226177398668
+        },
+        "teddy bear": {
+          "precision": 0.47096774193548385,
+          "recall": 0.776595744680851,
+          "f1": 0.5863453815261044,
+          "support": 94,
+          "average_precision": 0.7820460014220664
+        },
+        "hair drier": {
+          "precision": 0.075,
+          "recall": 1.0,
+          "f1": 0.13953488372093023,
+          "support": 9,
+          "average_precision": 0.49737341930324386
+        },
+        "toothbrush": {
+          "precision": 0.19708029197080293,
+          "recall": 0.7941176470588235,
+          "f1": 0.3157894736842105,
+          "support": 34,
+          "average_precision": 0.6996594499562542
+        }
+      }
+    }
+  },
+  "models_on_images_with_a_class": {
+    "image_only": {
+      "threshold": 0.5,
+      "macro_precision": 0.43262045333578564,
+      "macro_recall": 0.7782379290352158,
+      "macro_f1": 0.5401982118600708,
+      "micro_precision": 0.4298816135632856,
+      "micro_recall": 0.8041145512951952,
+      "micro_f1": 0.5602514345579657,
+      "mean_average_precision": 0.6485109170207771,
+      "exact_match_accuracy": 0.14721324717285944,
+      "num_images": 4952,
+      "per_class": {
+        "person": {
+          "precision": 0.8763225100328347,
+          "recall": 0.8919420720386186,
+          "f1": 0.8840633051159367,
+          "support": 2693,
+          "average_precision": 0.960601810657514
+        },
+        "bicycle": {
+          "precision": 0.3111111111111111,
+          "recall": 0.6577181208053692,
+          "f1": 0.4224137931034483,
+          "support": 149,
+          "average_precision": 0.5497192684532819
+        },
+        "car": {
+          "precision": 0.40087719298245617,
+          "recall": 0.8542056074766355,
+          "f1": 0.5456716417910448,
+          "support": 535,
+          "average_precision": 0.6771938197685453
+        },
+        "motorcycle": {
+          "precision": 0.476,
+          "recall": 0.7484276729559748,
+          "f1": 0.5819070904645477,
+          "support": 159,
+          "average_precision": 0.770526811416697
+        },
+        "airplane": {
+          "precision": 0.7049180327868853,
+          "recall": 0.8865979381443299,
+          "f1": 0.7853881278538812,
+          "support": 97,
+          "average_precision": 0.9031972756418567
+        },
+        "bus": {
+          "precision": 0.4808259587020649,
+          "recall": 0.8624338624338624,
+          "f1": 0.6174242424242424,
+          "support": 189,
+          "average_precision": 0.8018878098943676
+        },
+        "train": {
+          "precision": 0.689119170984456,
+          "recall": 0.8471337579617835,
+          "f1": 0.76,
+          "support": 157,
+          "average_precision": 0.8958553632775967
+        },
+        "truck": {
+          "precision": 0.29394387001477107,
+          "recall": 0.796,
+          "f1": 0.42934196332254587,
+          "support": 250,
+          "average_precision": 0.5273198322759347
+        },
+        "boat": {
+          "precision": 0.4682926829268293,
+          "recall": 0.7933884297520661,
+          "f1": 0.588957055214724,
+          "support": 121,
+          "average_precision": 0.7587484274478415
+        },
+        "traffic light": {
+          "precision": 0.40359897172236503,
+          "recall": 0.8219895287958116,
+          "f1": 0.5413793103448276,
+          "support": 191,
+          "average_precision": 0.6748978115667517
+        },
+        "fire hydrant": {
+          "precision": 0.3473053892215569,
+          "recall": 0.6744186046511628,
+          "f1": 0.45849802371541504,
+          "support": 86,
+          "average_precision": 0.6149267555374835
+        },
+        "stop sign": {
+          "precision": 0.28662420382165604,
+          "recall": 0.6521739130434783,
+          "f1": 0.39823008849557523,
+          "support": 69,
+          "average_precision": 0.6127880056844079
+        },
+        "parking meter": {
+          "precision": 0.1511627906976744,
+          "recall": 0.7027027027027027,
+          "f1": 0.24880382775119617,
+          "support": 37,
+          "average_precision": 0.522864003502625
+        },
+        "bench": {
+          "precision": 0.29175946547884185,
+          "recall": 0.5574468085106383,
+          "f1": 0.3830409356725146,
+          "support": 235,
+          "average_precision": 0.4410908285032731
+        },
+        "bird": {
+          "precision": 0.4146341463414634,
+          "recall": 0.544,
+          "f1": 0.47058823529411764,
+          "support": 125,
+          "average_precision": 0.5246264749845907
+        },
+        "cat": {
+          "precision": 0.6260162601626016,
+          "recall": 0.8369565217391305,
+          "f1": 0.7162790697674418,
+          "support": 184,
+          "average_precision": 0.8627685653039537
+        },
+        "dog": {
+          "precision": 0.51931330472103,
+          "recall": 0.6836158192090396,
+          "f1": 0.5902439024390244,
+          "support": 177,
+          "average_precision": 0.6911533508877203
+        },
+        "horse": {
+          "precision": 0.5714285714285714,
+          "recall": 0.78125,
+          "f1": 0.6600660066006601,
+          "support": 128,
+          "average_precision": 0.7646655940491126
+        },
+        "sheep": {
+          "precision": 0.5087719298245614,
+          "recall": 0.8923076923076924,
+          "f1": 0.6480446927374302,
+          "support": 65,
+          "average_precision": 0.8502023405782129
+        },
+        "cow": {
+          "precision": 0.5245901639344263,
+          "recall": 0.735632183908046,
+          "f1": 0.6124401913875598,
+          "support": 87,
+          "average_precision": 0.68845905418107
+        },
+        "elephant": {
+          "precision": 0.7920792079207921,
+          "recall": 0.898876404494382,
+          "f1": 0.8421052631578947,
+          "support": 89,
+          "average_precision": 0.9403820096737295
+        },
+        "bear": {
+          "precision": 0.75,
+          "recall": 0.9183673469387755,
+          "f1": 0.8256880733944955,
+          "support": 49,
+          "average_precision": 0.9295905006867488
+        },
+        "zebra": {
+          "precision": 0.8777777777777778,
+          "recall": 0.9294117647058824,
+          "f1": 0.9028571428571428,
+          "support": 85,
+          "average_precision": 0.9572515481172673
+        },
+        "giraffe": {
+          "precision": 0.8773584905660378,
+          "recall": 0.9207920792079208,
+          "f1": 0.8985507246376812,
+          "support": 101,
+          "average_precision": 0.9637474943276468
+        },
+        "backpack": {
+          "precision": 0.2318181818181818,
+          "recall": 0.6710526315789473,
+          "f1": 0.34459459459459457,
+          "support": 228,
+          "average_precision": 0.36411751397072384
+        },
+        "umbrella": {
+          "precision": 0.41216216216216217,
+          "recall": 0.7011494252873564,
+          "f1": 0.5191489361702127,
+          "support": 174,
+          "average_precision": 0.6501051259235164
+        },
+        "handbag": {
+          "precision": 0.2527881040892193,
+          "recall": 0.6986301369863014,
+          "f1": 0.37124658780709735,
+          "support": 292,
+          "average_precision": 0.40588879181568766
+        },
+        "tie": {
+          "precision": 0.4846938775510204,
+          "recall": 0.6551724137931034,
+          "f1": 0.5571847507331378,
+          "support": 145,
+          "average_precision": 0.673021801376291
+        },
+        "suitcase": {
+          "precision": 0.275,
+          "recall": 0.6285714285714286,
+          "f1": 0.3826086956521739,
+          "support": 105,
+          "average_precision": 0.49856838598098896
+        },
+        "frisbee": {
+          "precision": 0.41358024691358025,
+          "recall": 0.7976190476190477,
+          "f1": 0.5447154471544715,
+          "support": 84,
+          "average_precision": 0.7013115437487516
+        },
+        "skis": {
+          "precision": 0.7218543046357616,
+          "recall": 0.9083333333333333,
+          "f1": 0.8044280442804428,
+          "support": 120,
+          "average_precision": 0.8944164039577334
+        },
+        "snowboard": {
+          "precision": 0.2967741935483871,
+          "recall": 0.9387755102040817,
+          "f1": 0.45098039215686275,
+          "support": 49,
+          "average_precision": 0.6433327859468752
+        },
+        "sports ball": {
+          "precision": 0.4307228915662651,
+          "recall": 0.8461538461538461,
+          "f1": 0.5708582834331337,
+          "support": 169,
+          "average_precision": 0.538985349993945
+        },
+        "kite": {
+          "precision": 0.5891472868217055,
+          "recall": 0.8351648351648352,
+          "f1": 0.6909090909090909,
+          "support": 91,
+          "average_precision": 0.8147293416348603
+        },
+        "baseball bat": {
+          "precision": 0.5625,
+          "recall": 0.8350515463917526,
+          "f1": 0.6721991701244814,
+          "support": 97,
+          "average_precision": 0.7867444967678462
+        },
+        "baseball glove": {
+          "precision": 0.703125,
+          "recall": 0.9,
+          "f1": 0.7894736842105263,
+          "support": 100,
+          "average_precision": 0.8656795720790098
+        },
+        "skateboard": {
+          "precision": 0.5654450261780105,
+          "recall": 0.8503937007874016,
+          "f1": 0.6792452830188679,
+          "support": 127,
+          "average_precision": 0.8422087335284386
+        },
+        "surfboard": {
+          "precision": 0.7222222222222222,
+          "recall": 0.87248322147651,
+          "f1": 0.790273556231003,
+          "support": 149,
+          "average_precision": 0.8978971643920365
+        },
+        "tennis racket": {
+          "precision": 0.8333333333333334,
+          "recall": 0.9281437125748503,
+          "f1": 0.8781869688385269,
+          "support": 167,
+          "average_precision": 0.9477831656753187
+        },
+        "bottle": {
+          "precision": 0.25540765391014975,
+          "recall": 0.8100263852242744,
+          "f1": 0.3883617963314358,
+          "support": 379,
+          "average_precision": 0.4611531178436444
+        },
+        "wine glass": {
+          "precision": 0.28735632183908044,
+          "recall": 0.6818181818181818,
+          "f1": 0.40431266846361186,
+          "support": 110,
+          "average_precision": 0.45267608222692024
+        },
+        "cup": {
+          "precision": 0.2955575702629193,
+          "recall": 0.8358974358974359,
+          "f1": 0.43670462156731416,
+          "support": 390,
+          "average_precision": 0.5241897119620095
+        },
+        "fork": {
+          "precision": 0.3411458333333333,
+          "recall": 0.8451612903225807,
+          "f1": 0.48608534322820035,
+          "support": 155,
+          "average_precision": 0.5112580734094976
+        },
+        "knife": {
+          "precision": 0.30505050505050507,
+          "recall": 0.8342541436464088,
+          "f1": 0.4467455621301775,
+          "support": 181,
+          "average_precision": 0.46062372655770556
+        },
+        "spoon": {
+          "precision": 0.26997840172786175,
+          "recall": 0.8169934640522876,
+          "f1": 0.40584415584415584,
+          "support": 153,
+          "average_precision": 0.4056629489922212
+        },
+        "bowl": {
+          "precision": 0.314214463840399,
+          "recall": 0.802547770700637,
+          "f1": 0.45161290322580644,
+          "support": 314,
+          "average_precision": 0.5523176042949399
+        },
+        "banana": {
+          "precision": 0.4472049689440994,
+          "recall": 0.6990291262135923,
+          "f1": 0.5454545454545454,
+          "support": 103,
+          "average_precision": 0.6353103049802064
+        },
+        "apple": {
+          "precision": 0.2804878048780488,
+          "recall": 0.6052631578947368,
+          "f1": 0.38333333333333336,
+          "support": 76,
+          "average_precision": 0.4076992679314636
+        },
+        "sandwich": {
+          "precision": 0.2730627306273063,
+          "recall": 0.7551020408163265,
+          "f1": 0.4010840108401084,
+          "support": 98,
+          "average_precision": 0.5318488924804965
+        },
+        "orange": {
+          "precision": 0.3893129770992366,
+          "recall": 0.6,
+          "f1": 0.4722222222222222,
+          "support": 85,
+          "average_precision": 0.5366238074651679
+        },
+        "broccoli": {
+          "precision": 0.5241935483870968,
+          "recall": 0.9154929577464789,
+          "f1": 0.6666666666666666,
+          "support": 71,
+          "average_precision": 0.824934556271226
+        },
+        "carrot": {
+          "precision": 0.3010204081632653,
+          "recall": 0.7283950617283951,
+          "f1": 0.4259927797833935,
+          "support": 81,
+          "average_precision": 0.5183255827967198
+        },
+        "hot dog": {
+          "precision": 0.288,
+          "recall": 0.7058823529411765,
+          "f1": 0.4090909090909091,
+          "support": 51,
+          "average_precision": 0.5370778470036244
+        },
+        "pizza": {
+          "precision": 0.5127118644067796,
+          "recall": 0.7908496732026143,
+          "f1": 0.622107969151671,
+          "support": 153,
+          "average_precision": 0.8022880228606388
+        },
+        "donut": {
+          "precision": 0.31007751937984496,
+          "recall": 0.6451612903225806,
+          "f1": 0.418848167539267,
+          "support": 62,
+          "average_precision": 0.4991745631702688
+        },
+        "cake": {
+          "precision": 0.3712121212121212,
+          "recall": 0.7903225806451613,
+          "f1": 0.5051546391752577,
+          "support": 124,
+          "average_precision": 0.5563087043188938
+        },
+        "chair": {
+          "precision": 0.35131195335276966,
+          "recall": 0.8310344827586207,
+          "f1": 0.49385245901639346,
+          "support": 580,
+          "average_precision": 0.5761096166402124
+        },
+        "couch": {
+          "precision": 0.3747016706443914,
+          "recall": 0.8051282051282052,
+          "f1": 0.511400651465798,
+          "support": 195,
+          "average_precision": 0.6484726851278994
+        },
+        "potted plant": {
+          "precision": 0.24472573839662448,
+          "recall": 0.6744186046511628,
+          "f1": 0.3591331269349845,
+          "support": 172,
+          "average_precision": 0.35590707443403574
+        },
+        "bed": {
+          "precision": 0.4541984732824427,
+          "recall": 0.7986577181208053,
+          "f1": 0.5790754257907542,
+          "support": 149,
+          "average_precision": 0.6882592156022693
+        },
+        "dining table": {
+          "precision": 0.4298418972332016,
+          "recall": 0.8682634730538922,
+          "f1": 0.5750165234633179,
+          "support": 501,
+          "average_precision": 0.6890883687707324
+        },
+        "toilet": {
+          "precision": 0.681592039800995,
+          "recall": 0.9194630872483222,
+          "f1": 0.7828571428571428,
+          "support": 149,
+          "average_precision": 0.884198210643489
+        },
+        "tv": {
+          "precision": 0.4047058823529412,
+          "recall": 0.8309178743961353,
+          "f1": 0.5443037974683544,
+          "support": 207,
+          "average_precision": 0.7021586099637849
+        },
+        "laptop": {
+          "precision": 0.4831081081081081,
+          "recall": 0.7814207650273224,
+          "f1": 0.5970772442588727,
+          "support": 183,
+          "average_precision": 0.7078820869638374
+        },
+        "mouse": {
+          "precision": 0.42245989304812837,
+          "recall": 0.8977272727272727,
+          "f1": 0.5745454545454546,
+          "support": 88,
+          "average_precision": 0.7717847163561613
+        },
+        "remote": {
+          "precision": 0.31988472622478387,
+          "recall": 0.7655172413793103,
+          "f1": 0.45121951219512196,
+          "support": 145,
+          "average_precision": 0.5774648500132032
+        },
+        "keyboard": {
+          "precision": 0.5,
+          "recall": 0.8584905660377359,
+          "f1": 0.6319444444444444,
+          "support": 106,
+          "average_precision": 0.7817199275392661
+        },
+        "cell phone": {
+          "precision": 0.2945205479452055,
+          "recall": 0.602803738317757,
+          "f1": 0.39570552147239263,
+          "support": 214,
+          "average_precision": 0.4346372095102007
+        },
+        "microwave": {
+          "precision": 0.31654676258992803,
+          "recall": 0.8148148148148148,
+          "f1": 0.45595854922279794,
+          "support": 54,
+          "average_precision": 0.4552215244298987
+        },
+        "oven": {
+          "precision": 0.519774011299435,
+          "recall": 0.8,
+          "f1": 0.6301369863013698,
+          "support": 115,
+          "average_precision": 0.6975868230185862
+        },
+        "toaster": {
+          "precision": 0.08450704225352113,
+          "recall": 0.75,
+          "f1": 0.1518987341772152,
+          "support": 8,
+          "average_precision": 0.16577373705454693
+        },
+        "sink": {
+          "precision": 0.48314606741573035,
+          "recall": 0.9197860962566845,
+          "f1": 0.6335174953959485,
+          "support": 187,
+          "average_precision": 0.8208463399718869
+        },
+        "refrigerator": {
+          "precision": 0.42441860465116277,
+          "recall": 0.7227722772277227,
+          "f1": 0.5347985347985348,
+          "support": 101,
+          "average_precision": 0.653201850324557
+        },
+        "book": {
+          "precision": 0.281786941580756,
+          "recall": 0.7130434782608696,
+          "f1": 0.4039408866995074,
+          "support": 230,
+          "average_precision": 0.47768930747365207
+        },
+        "clock": {
+          "precision": 0.4618055555555556,
+          "recall": 0.6519607843137255,
+          "f1": 0.540650406504065,
+          "support": 204,
+          "average_precision": 0.6880250167614228
+        },
+        "vase": {
+          "precision": 0.3086816720257235,
+          "recall": 0.7007299270072993,
+          "f1": 0.42857142857142855,
+          "support": 137,
+          "average_precision": 0.5697736215628494
+        },
+        "scissors": {
+          "precision": 0.16981132075471697,
+          "recall": 0.6428571428571429,
+          "f1": 0.26865671641791045,
+          "support": 28,
+          "average_precision": 0.4995549591033402
+        },
+        "teddy bear": {
+          "precision": 0.4316546762589928,
+          "recall": 0.6382978723404256,
+          "f1": 0.5150214592274678,
+          "support": 94,
+          "average_precision": 0.6640686989586276
+        },
+        "hair drier": {
+          "precision": 0.07446808510638298,
+          "recall": 0.7777777777777778,
+          "f1": 0.13592233009708737,
+          "support": 9,
+          "average_precision": 0.31806570855379784
+        },
+        "toothbrush": {
+          "precision": 0.18699186991869918,
+          "recall": 0.6764705882352942,
+          "f1": 0.2929936305732484,
+          "support": 34,
+          "average_precision": 0.42665545510801944
+        }
+      }
+    },
+    "text_only": {
+      "threshold": 0.5,
+      "macro_precision": 0.5007772595119556,
+      "macro_recall": 0.8495661618618687,
+      "macro_f1": 0.6016370412168832,
+      "micro_precision": 0.42390197542597247,
+      "micro_recall": 0.8535985236825917,
+      "micro_f1": 0.5664844759939219,
+      "mean_average_precision": 0.7404137537892085,
+      "exact_match_accuracy": 0.15266558966074315,
+      "num_images": 4952,
+      "per_class": {
+        "person": {
+          "precision": 0.8796095444685467,
+          "recall": 0.9034533976977349,
+          "f1": 0.8913720461623008,
+          "support": 2693,
+          "average_precision": 0.9663794719053372
+        },
+        "bicycle": {
+          "precision": 0.18009478672985782,
+          "recall": 0.7651006711409396,
+          "f1": 0.2915601023017903,
+          "support": 149,
+          "average_precision": 0.5593629847139976
+        },
+        "car": {
+          "precision": 0.35471100554235946,
+          "recall": 0.8373831775700935,
+          "f1": 0.4983314794215795,
+          "support": 535,
+          "average_precision": 0.5888783576677352
+        },
+        "motorcycle": {
+          "precision": 0.5075757575757576,
+          "recall": 0.8427672955974843,
+          "f1": 0.6335697399527187,
+          "support": 159,
+          "average_precision": 0.840395264421039
+        },
+        "airplane": {
+          "precision": 0.9387755102040817,
+          "recall": 0.9484536082474226,
+          "f1": 0.9435897435897436,
+          "support": 97,
+          "average_precision": 0.9615558676064878
+        },
+        "bus": {
+          "precision": 0.3957845433255269,
+          "recall": 0.8941798941798942,
+          "f1": 0.5487012987012987,
+          "support": 189,
+          "average_precision": 0.845182653761571
+        },
+        "train": {
+          "precision": 0.9135802469135802,
+          "recall": 0.9426751592356688,
+          "f1": 0.9278996865203761,
+          "support": 157,
+          "average_precision": 0.958851039726662
+        },
+        "truck": {
+          "precision": 0.2792511700468019,
+          "recall": 0.716,
+          "f1": 0.40179573512906847,
+          "support": 250,
+          "average_precision": 0.5249851646048919
+        },
+        "boat": {
+          "precision": 0.4622222222222222,
+          "recall": 0.859504132231405,
+          "f1": 0.6011560693641619,
+          "support": 121,
+          "average_precision": 0.8239965623916166
+        },
+        "traffic light": {
+          "precision": 0.34507042253521125,
+          "recall": 0.7696335078534031,
+          "f1": 0.47649918962722854,
+          "support": 191,
+          "average_precision": 0.6583467968828264
+        },
+        "fire hydrant": {
+          "precision": 0.4117647058823529,
+          "recall": 0.813953488372093,
+          "f1": 0.546875,
+          "support": 86,
+          "average_precision": 0.7971450359524921
+        },
+        "stop sign": {
+          "precision": 0.38524590163934425,
+          "recall": 0.6811594202898551,
+          "f1": 0.49214659685863876,
+          "support": 69,
+          "average_precision": 0.6863668748293891
+        },
+        "parking meter": {
+          "precision": 0.2109375,
+          "recall": 0.7297297297297297,
+          "f1": 0.32727272727272727,
+          "support": 37,
+          "average_precision": 0.6939341819337975
+        },
+        "bench": {
+          "precision": 0.19148936170212766,
+          "recall": 0.6893617021276596,
+          "f1": 0.299722479185939,
+          "support": 235,
+          "average_precision": 0.5476519891882816
+        },
+        "bird": {
+          "precision": 0.6643356643356644,
+          "recall": 0.76,
+          "f1": 0.7089552238805971,
+          "support": 125,
+          "average_precision": 0.7934297892483896
+        },
+        "cat": {
+          "precision": 0.9621621621621622,
+          "recall": 0.967391304347826,
+          "f1": 0.964769647696477,
+          "support": 184,
+          "average_precision": 0.9895316493519248
+        },
+        "dog": {
+          "precision": 0.8102564102564103,
+          "recall": 0.8926553672316384,
+          "f1": 0.8494623655913979,
+          "support": 177,
+          "average_precision": 0.9279361649732625
+        },
+        "horse": {
+          "precision": 0.9512195121951219,
+          "recall": 0.9140625,
+          "f1": 0.9322709163346613,
+          "support": 128,
+          "average_precision": 0.9478413783636489
+        },
+        "sheep": {
+          "precision": 0.6161616161616161,
+          "recall": 0.9384615384615385,
+          "f1": 0.7439024390243902,
+          "support": 65,
+          "average_precision": 0.9548524757924695
+        },
+        "cow": {
+          "precision": 0.8163265306122449,
+          "recall": 0.9195402298850575,
+          "f1": 0.8648648648648649,
+          "support": 87,
+          "average_precision": 0.9425282791046665
+        },
+        "elephant": {
+          "precision": 0.9885057471264368,
+          "recall": 0.9662921348314607,
+          "f1": 0.9772727272727273,
+          "support": 89,
+          "average_precision": 0.9795281902675778
+        },
+        "bear": {
+          "precision": 0.8571428571428571,
+          "recall": 0.9795918367346939,
+          "f1": 0.9142857142857143,
+          "support": 49,
+          "average_precision": 0.9910860896082573
+        },
+        "zebra": {
+          "precision": 0.9021739130434783,
+          "recall": 0.9764705882352941,
+          "f1": 0.9378531073446328,
+          "support": 85,
+          "average_precision": 0.9853167559021165
+        },
+        "giraffe": {
+          "precision": 0.9705882352941176,
+          "recall": 0.9801980198019802,
+          "f1": 0.9753694581280788,
+          "support": 101,
+          "average_precision": 0.997105056249485
+        },
+        "backpack": {
+          "precision": 0.1780673181324647,
+          "recall": 0.7192982456140351,
+          "f1": 0.2854656222802437,
+          "support": 228,
+          "average_precision": 0.27639590455367996
+        },
+        "umbrella": {
+          "precision": 0.5060728744939271,
+          "recall": 0.7183908045977011,
+          "f1": 0.5938242280285035,
+          "support": 174,
+          "average_precision": 0.7404678411212998
+        },
+        "handbag": {
+          "precision": 0.21970443349753693,
+          "recall": 0.7636986301369864,
+          "f1": 0.34123947972456004,
+          "support": 292,
+          "average_precision": 0.38851008028999395
+        },
+        "tie": {
+          "precision": 0.40625,
+          "recall": 0.7172413793103448,
+          "f1": 0.5187032418952618,
+          "support": 145,
+          "average_precision": 0.7176802144437789
+        },
+        "suitcase": {
+          "precision": 0.41237113402061853,
+          "recall": 0.7619047619047619,
+          "f1": 0.5351170568561873,
+          "support": 105,
+          "average_precision": 0.7533546687398405
+        },
+        "frisbee": {
+          "precision": 0.8478260869565217,
+          "recall": 0.9285714285714286,
+          "f1": 0.8863636363636364,
+          "support": 84,
+          "average_precision": 0.9580133720234595
+        },
+        "skis": {
+          "precision": 0.8623188405797102,
+          "recall": 0.9916666666666667,
+          "f1": 0.9224806201550387,
+          "support": 120,
+          "average_precision": 0.9718740011521334
+        },
+        "snowboard": {
+          "precision": 0.34814814814814815,
+          "recall": 0.9591836734693877,
+          "f1": 0.5108695652173914,
+          "support": 49,
+          "average_precision": 0.8876396555571084
+        },
+        "sports ball": {
+          "precision": 0.47005988023952094,
+          "recall": 0.9289940828402367,
+          "f1": 0.6242544731610338,
+          "support": 169,
+          "average_precision": 0.7503279218930408
+        },
+        "kite": {
+          "precision": 0.8514851485148515,
+          "recall": 0.945054945054945,
+          "f1": 0.8958333333333334,
+          "support": 91,
+          "average_precision": 0.9644740037514522
+        },
+        "baseball bat": {
+          "precision": 0.6713286713286714,
+          "recall": 0.9896907216494846,
+          "f1": 0.8,
+          "support": 97,
+          "average_precision": 0.911837479790431
+        },
+        "baseball glove": {
+          "precision": 0.704225352112676,
+          "recall": 1.0,
+          "f1": 0.8264462809917356,
+          "support": 100,
+          "average_precision": 0.8250354923135023
+        },
+        "skateboard": {
+          "precision": 0.9919354838709677,
+          "recall": 0.968503937007874,
+          "f1": 0.9800796812749004,
+          "support": 127,
+          "average_precision": 0.9812693230054327
+        },
+        "surfboard": {
+          "precision": 0.9266666666666666,
+          "recall": 0.9328859060402684,
+          "f1": 0.9297658862876255,
+          "support": 149,
+          "average_precision": 0.9617313942469317
+        },
+        "tennis racket": {
+          "precision": 0.9822485207100592,
+          "recall": 0.9940119760479041,
+          "f1": 0.9880952380952381,
+          "support": 167,
+          "average_precision": 0.9994706251115592
+        },
+        "bottle": {
+          "precision": 0.2604611443210931,
+          "recall": 0.8047493403693932,
+          "f1": 0.3935483870967742,
+          "support": 379,
+          "average_precision": 0.39278650339926013
+        },
+        "wine glass": {
+          "precision": 0.1957547169811321,
+          "recall": 0.7545454545454545,
+          "f1": 0.31086142322097376,
+          "support": 110,
+          "average_precision": 0.5135370008756862
+        },
+        "cup": {
+          "precision": 0.25609756097560976,
+          "recall": 0.8615384615384616,
+          "f1": 0.39482961222091656,
+          "support": 390,
+          "average_precision": 0.4653291752205013
+        },
+        "fork": {
+          "precision": 0.31786542923433875,
+          "recall": 0.8838709677419355,
+          "f1": 0.46757679180887374,
+          "support": 155,
+          "average_precision": 0.5962910555879606
+        },
+        "knife": {
+          "precision": 0.25842696629213485,
+          "recall": 0.8895027624309392,
+          "f1": 0.40049751243781095,
+          "support": 181,
+          "average_precision": 0.5106906512412823
+        },
+        "spoon": {
+          "precision": 0.24849699398797595,
+          "recall": 0.8104575163398693,
+          "f1": 0.3803680981595092,
+          "support": 153,
+          "average_precision": 0.3435816689733836
+        },
+        "bowl": {
+          "precision": 0.3237410071942446,
+          "recall": 0.8598726114649682,
+          "f1": 0.47038327526132406,
+          "support": 314,
+          "average_precision": 0.524879747248953
+        },
+        "banana": {
+          "precision": 0.47752808988764045,
+          "recall": 0.8252427184466019,
+          "f1": 0.604982206405694,
+          "support": 103,
+          "average_precision": 0.7553900239611183
+        },
+        "apple": {
+          "precision": 0.32903225806451614,
+          "recall": 0.6710526315789473,
+          "f1": 0.44155844155844154,
+          "support": 76,
+          "average_precision": 0.604022258116409
+        },
+        "sandwich": {
+          "precision": 0.3169811320754717,
+          "recall": 0.8571428571428571,
+          "f1": 0.4628099173553719,
+          "support": 98,
+          "average_precision": 0.7162500623394757
+        },
+        "orange": {
+          "precision": 0.416,
+          "recall": 0.611764705882353,
+          "f1": 0.49523809523809526,
+          "support": 85,
+          "average_precision": 0.6055650923608282
+        },
+        "broccoli": {
+          "precision": 0.4489795918367347,
+          "recall": 0.9295774647887324,
+          "f1": 0.6055045871559633,
+          "support": 71,
+          "average_precision": 0.8638086788081466
+        },
+        "carrot": {
+          "precision": 0.40119760479041916,
+          "recall": 0.8271604938271605,
+          "f1": 0.5403225806451613,
+          "support": 81,
+          "average_precision": 0.6782439789038596
+        },
+        "hot dog": {
+          "precision": 0.37168141592920356,
+          "recall": 0.8235294117647058,
+          "f1": 0.5121951219512195,
+          "support": 51,
+          "average_precision": 0.8147680374866394
+        },
+        "pizza": {
+          "precision": 0.6994818652849741,
+          "recall": 0.8823529411764706,
+          "f1": 0.7803468208092486,
+          "support": 153,
+          "average_precision": 0.9085790689090655
+        },
+        "donut": {
+          "precision": 0.6329113924050633,
+          "recall": 0.8064516129032258,
+          "f1": 0.7092198581560284,
+          "support": 62,
+          "average_precision": 0.8494263893473801
+        },
+        "cake": {
+          "precision": 0.5255102040816326,
+          "recall": 0.8306451612903226,
+          "f1": 0.64375,
+          "support": 124,
+          "average_precision": 0.8475726144270096
+        },
+        "chair": {
+          "precision": 0.3010359536867764,
+          "recall": 0.8517241379310345,
+          "f1": 0.444844664565511,
+          "support": 580,
+          "average_precision": 0.5361717226851529
+        },
+        "couch": {
+          "precision": 0.3615023474178404,
+          "recall": 0.7897435897435897,
+          "f1": 0.49597423510466987,
+          "support": 195,
+          "average_precision": 0.6716206106475855
+        },
+        "potted plant": {
+          "precision": 0.1624790619765494,
+          "recall": 0.563953488372093,
+          "f1": 0.25227568270481143,
+          "support": 172,
+          "average_precision": 0.22944860173251003
+        },
+        "bed": {
+          "precision": 0.6285714285714286,
+          "recall": 0.8859060402684564,
+          "f1": 0.7353760445682451,
+          "support": 149,
+          "average_precision": 0.8753171837125695
+        },
+        "dining table": {
+          "precision": 0.4072119613016711,
+          "recall": 0.9241516966067864,
+          "f1": 0.5653235653235653,
+          "support": 501,
+          "average_precision": 0.6859978262188274
+        },
+        "toilet": {
+          "precision": 0.7606382978723404,
+          "recall": 0.959731543624161,
+          "f1": 0.8486646884272997,
+          "support": 149,
+          "average_precision": 0.954690000249505
+        },
+        "tv": {
+          "precision": 0.35789473684210527,
+          "recall": 0.821256038647343,
+          "f1": 0.49853372434017595,
+          "support": 207,
+          "average_precision": 0.6363537976646142
+        },
+        "laptop": {
+          "precision": 0.6039215686274509,
+          "recall": 0.8415300546448088,
+          "f1": 0.7031963470319634,
+          "support": 183,
+          "average_precision": 0.8065087164158187
+        },
+        "mouse": {
+          "precision": 0.3827751196172249,
+          "recall": 0.9090909090909091,
+          "f1": 0.5387205387205387,
+          "support": 88,
+          "average_precision": 0.78080995726965
+        },
+        "remote": {
+          "precision": 0.4594594594594595,
+          "recall": 0.8206896551724138,
+          "f1": 0.5891089108910891,
+          "support": 145,
+          "average_precision": 0.7854467695425351
+        },
+        "keyboard": {
+          "precision": 0.5051546391752577,
+          "recall": 0.9245283018867925,
+          "f1": 0.6533333333333333,
+          "support": 106,
+          "average_precision": 0.7988552404933208
+        },
+        "cell phone": {
+          "precision": 0.3413566739606127,
+          "recall": 0.7289719626168224,
+          "f1": 0.46497764530551416,
+          "support": 214,
+          "average_precision": 0.6854453357242701
+        },
+        "microwave": {
+          "precision": 0.288135593220339,
+          "recall": 0.9444444444444444,
+          "f1": 0.44155844155844154,
+          "support": 54,
+          "average_precision": 0.4780367876730799
+        },
+        "oven": {
+          "precision": 0.5023474178403756,
+          "recall": 0.9304347826086956,
+          "f1": 0.6524390243902439,
+          "support": 115,
+          "average_precision": 0.7428313698129334
+        },
+        "toaster": {
+          "precision": 0.051094890510948905,
+          "recall": 0.875,
+          "f1": 0.09655172413793103,
+          "support": 8,
+          "average_precision": 0.22453294486140982
+        },
+        "sink": {
+          "precision": 0.5128205128205128,
+          "recall": 0.9625668449197861,
+          "f1": 0.6691449814126395,
+          "support": 187,
+          "average_precision": 0.8851846676182
+        },
+        "refrigerator": {
+          "precision": 0.4166666666666667,
+          "recall": 0.8415841584158416,
+          "f1": 0.5573770491803278,
+          "support": 101,
+          "average_precision": 0.6937674130888093
+        },
+        "book": {
+          "precision": 0.24010554089709762,
+          "recall": 0.7913043478260869,
+          "f1": 0.3684210526315789,
+          "support": 230,
+          "average_precision": 0.4180724855703724
+        },
+        "clock": {
+          "precision": 0.4782608695652174,
+          "recall": 0.7009803921568627,
+          "f1": 0.5685884691848907,
+          "support": 204,
+          "average_precision": 0.721716915200067
+        },
+        "vase": {
+          "precision": 0.27225130890052357,
+          "recall": 0.7591240875912408,
+          "f1": 0.4007707129094412,
+          "support": 137,
+          "average_precision": 0.5847481053017424
+        },
+        "scissors": {
+          "precision": 0.5,
+          "recall": 0.6785714285714286,
+          "f1": 0.5757575757575758,
+          "support": 28,
+          "average_precision": 0.7112364112687474
+        },
+        "teddy bear": {
+          "precision": 0.3969849246231156,
+          "recall": 0.8404255319148937,
+          "f1": 0.5392491467576792,
+          "support": 94,
+          "average_precision": 0.8169735249661276
+        },
+        "hair drier": {
+          "precision": 0.09523809523809523,
+          "recall": 0.8888888888888888,
+          "f1": 0.17204301075268819,
+          "support": 9,
+          "average_precision": 0.7116012418338
+        },
+        "toothbrush": {
+          "precision": 0.18243243243243243,
+          "recall": 0.7941176470588235,
+          "f1": 0.2967032967032967,
+          "support": 34,
+          "average_precision": 0.7567406139365035
+        }
+      }
+    },
+    "multimodal": {
+      "threshold": 0.5,
+      "macro_precision": 0.4873839007952581,
+      "macro_recall": 0.8607143808454267,
+      "macro_f1": 0.5950014043670007,
+      "micro_precision": 0.4400395033860045,
+      "micro_recall": 0.8527099993165197,
+      "micro_f1": 0.5805085731568295,
+      "mean_average_precision": 0.7339503148965935,
+      "exact_match_accuracy": 0.19406300484652667,
+      "num_images": 4952,
+      "per_class": {
+        "person": {
+          "precision": 0.8973180076628352,
+          "recall": 0.869662086891942,
+          "f1": 0.8832736187063926,
+          "support": 2693,
+          "average_precision": 0.9560120547380819
+        },
+        "bicycle": {
+          "precision": 0.3448275862068966,
+          "recall": 0.6711409395973155,
+          "f1": 0.45558086560364464,
+          "support": 149,
+          "average_precision": 0.5907548824300597
+        },
+        "car": {
+          "precision": 0.4,
+          "recall": 0.8485981308411215,
+          "f1": 0.5437125748502994,
+          "support": 535,
+          "average_precision": 0.6516549498380285
+        },
+        "motorcycle": {
+          "precision": 0.5521739130434783,
+          "recall": 0.7987421383647799,
+          "f1": 0.6529562982005142,
+          "support": 159,
+          "average_precision": 0.8287832485379546
+        },
+        "airplane": {
+          "precision": 0.8518518518518519,
+          "recall": 0.9484536082474226,
+          "f1": 0.8975609756097561,
+          "support": 97,
+          "average_precision": 0.9641918836030094
+        },
+        "bus": {
+          "precision": 0.4747191011235955,
+          "recall": 0.8941798941798942,
+          "f1": 0.6201834862385321,
+          "support": 189,
+          "average_precision": 0.8613229336348217
+        },
+        "train": {
+          "precision": 0.8142076502732241,
+          "recall": 0.9490445859872612,
+          "f1": 0.8764705882352941,
+          "support": 157,
+          "average_precision": 0.9545593733656316
+        },
+        "truck": {
+          "precision": 0.2831858407079646,
+          "recall": 0.768,
+          "f1": 0.41379310344827586,
+          "support": 250,
+          "average_precision": 0.572993508609204
+        },
+        "boat": {
+          "precision": 0.5306122448979592,
+          "recall": 0.859504132231405,
+          "f1": 0.6561514195583596,
+          "support": 121,
+          "average_precision": 0.8520647133644632
+        },
+        "traffic light": {
+          "precision": 0.3220675944333996,
+          "recall": 0.8481675392670157,
+          "f1": 0.4668587896253602,
+          "support": 191,
+          "average_precision": 0.6910789788230893
+        },
+        "fire hydrant": {
+          "precision": 0.3146551724137931,
+          "recall": 0.8488372093023255,
+          "f1": 0.4591194968553459,
+          "support": 86,
+          "average_precision": 0.7962353734859836
+        },
+        "stop sign": {
+          "precision": 0.28160919540229884,
+          "recall": 0.7101449275362319,
+          "f1": 0.40329218106995884,
+          "support": 69,
+          "average_precision": 0.6729875599718794
+        },
+        "parking meter": {
+          "precision": 0.19708029197080293,
+          "recall": 0.7297297297297297,
+          "f1": 0.3103448275862069,
+          "support": 37,
+          "average_precision": 0.6904079864447534
+        },
+        "bench": {
+          "precision": 0.2767402376910017,
+          "recall": 0.6936170212765957,
+          "f1": 0.39563106796116504,
+          "support": 235,
+          "average_precision": 0.5728721992515496
+        },
+        "bird": {
+          "precision": 0.5476190476190477,
+          "recall": 0.736,
+          "f1": 0.6279863481228669,
+          "support": 125,
+          "average_precision": 0.7637675991961359
+        },
+        "cat": {
+          "precision": 0.90625,
+          "recall": 0.9456521739130435,
+          "f1": 0.925531914893617,
+          "support": 184,
+          "average_precision": 0.9734209478742584
+        },
+        "dog": {
+          "precision": 0.85,
+          "recall": 0.864406779661017,
+          "f1": 0.8571428571428571,
+          "support": 177,
+          "average_precision": 0.9045743775228411
+        },
+        "horse": {
+          "precision": 0.9212598425196851,
+          "recall": 0.9140625,
+          "f1": 0.9176470588235294,
+          "support": 128,
+          "average_precision": 0.9489680377272859
+        },
+        "sheep": {
+          "precision": 0.7228915662650602,
+          "recall": 0.9230769230769231,
+          "f1": 0.8108108108108109,
+          "support": 65,
+          "average_precision": 0.945653685393963
+        },
+        "cow": {
+          "precision": 0.8125,
+          "recall": 0.896551724137931,
+          "f1": 0.8524590163934426,
+          "support": 87,
+          "average_precision": 0.9374367205273815
+        },
+        "elephant": {
+          "precision": 0.9666666666666667,
+          "recall": 0.9775280898876404,
+          "f1": 0.9720670391061452,
+          "support": 89,
+          "average_precision": 0.97897423447211
+        },
+        "bear": {
+          "precision": 0.9074074074074074,
+          "recall": 1.0,
+          "f1": 0.9514563106796117,
+          "support": 49,
+          "average_precision": 0.9976434347323835
+        },
+        "zebra": {
+          "precision": 0.9431818181818182,
+          "recall": 0.9764705882352941,
+          "f1": 0.9595375722543352,
+          "support": 85,
+          "average_precision": 0.9861294356898189
+        },
+        "giraffe": {
+          "precision": 0.970873786407767,
+          "recall": 0.9900990099009901,
+          "f1": 0.9803921568627451,
+          "support": 101,
+          "average_precision": 0.9943657049555568
+        },
+        "backpack": {
+          "precision": 0.2069857697283312,
+          "recall": 0.7017543859649122,
+          "f1": 0.3196803196803197,
+          "support": 228,
+          "average_precision": 0.2887142087157047
+        },
+        "umbrella": {
+          "precision": 0.45517241379310347,
+          "recall": 0.7586206896551724,
+          "f1": 0.5689655172413793,
+          "support": 174,
+          "average_precision": 0.7581469765362591
+        },
+        "handbag": {
+          "precision": 0.26875,
+          "recall": 0.7363013698630136,
+          "f1": 0.39377289377289376,
+          "support": 292,
+          "average_precision": 0.4174191365878235
+        },
+        "tie": {
+          "precision": 0.3985239852398524,
+          "recall": 0.7448275862068966,
+          "f1": 0.5192307692307693,
+          "support": 145,
+          "average_precision": 0.7350962685133448
+        },
+        "suitcase": {
+          "precision": 0.41530054644808745,
+          "recall": 0.7238095238095238,
+          "f1": 0.5277777777777778,
+          "support": 105,
+          "average_precision": 0.7370447750982776
+        },
+        "frisbee": {
+          "precision": 0.7222222222222222,
+          "recall": 0.9285714285714286,
+          "f1": 0.8125,
+          "support": 84,
+          "average_precision": 0.950323309064547
+        },
+        "skis": {
+          "precision": 0.8489208633093526,
+          "recall": 0.9833333333333333,
+          "f1": 0.9111969111969112,
+          "support": 120,
+          "average_precision": 0.9761221958848925
+        },
+        "snowboard": {
+          "precision": 0.3333333333333333,
+          "recall": 0.9591836734693877,
+          "f1": 0.49473684210526314,
+          "support": 49,
+          "average_precision": 0.8994011687524567
+        },
+        "sports ball": {
+          "precision": 0.46567164179104475,
+          "recall": 0.9230769230769231,
+          "f1": 0.6190476190476191,
+          "support": 169,
+          "average_precision": 0.7244640889817259
+        },
+        "kite": {
+          "precision": 0.8285714285714286,
+          "recall": 0.9560439560439561,
+          "f1": 0.8877551020408163,
+          "support": 91,
+          "average_precision": 0.9731648699136114
+        },
+        "baseball bat": {
+          "precision": 0.6666666666666666,
+          "recall": 0.9690721649484536,
+          "f1": 0.7899159663865546,
+          "support": 97,
+          "average_precision": 0.842399729374144
+        },
+        "baseball glove": {
+          "precision": 0.717391304347826,
+          "recall": 0.99,
+          "f1": 0.8319327731092437,
+          "support": 100,
+          "average_precision": 0.7725410243607045
+        },
+        "skateboard": {
+          "precision": 0.9253731343283582,
+          "recall": 0.9763779527559056,
+          "f1": 0.9501915708812261,
+          "support": 127,
+          "average_precision": 0.976108938069336
+        },
+        "surfboard": {
+          "precision": 0.8633540372670807,
+          "recall": 0.9328859060402684,
+          "f1": 0.896774193548387,
+          "support": 149,
+          "average_precision": 0.9558748849052703
+        },
+        "tennis racket": {
+          "precision": 0.9065934065934066,
+          "recall": 0.9880239520958084,
+          "f1": 0.9455587392550143,
+          "support": 167,
+          "average_precision": 0.9930092322068884
+        },
+        "bottle": {
+          "precision": 0.26430976430976433,
+          "recall": 0.8284960422163589,
+          "f1": 0.400765794511806,
+          "support": 379,
+          "average_precision": 0.44421383744968884
+        },
+        "wine glass": {
+          "precision": 0.22739018087855298,
+          "recall": 0.8,
+          "f1": 0.35412474849094566,
+          "support": 110,
+          "average_precision": 0.5205728568592227
+        },
+        "cup": {
+          "precision": 0.2827699917559769,
+          "recall": 0.8794871794871795,
+          "f1": 0.4279475982532751,
+          "support": 390,
+          "average_precision": 0.4954950992721122
+        },
+        "fork": {
+          "precision": 0.30580357142857145,
+          "recall": 0.8838709677419355,
+          "f1": 0.45439469320066334,
+          "support": 155,
+          "average_precision": 0.5785991508111697
+        },
+        "knife": {
+          "precision": 0.27702702702702703,
+          "recall": 0.9060773480662984,
+          "f1": 0.4243208279430789,
+          "support": 181,
+          "average_precision": 0.49349377478555023
+        },
+        "spoon": {
+          "precision": 0.23877917414721722,
+          "recall": 0.869281045751634,
+          "f1": 0.37464788732394366,
+          "support": 153,
+          "average_precision": 0.3861450873710878
+        },
+        "bowl": {
+          "precision": 0.3138602520045819,
+          "recall": 0.8726114649681529,
+          "f1": 0.46166807076663857,
+          "support": 314,
+          "average_precision": 0.5725438554720629
+        },
+        "banana": {
+          "precision": 0.4943181818181818,
+          "recall": 0.8446601941747572,
+          "f1": 0.6236559139784946,
+          "support": 103,
+          "average_precision": 0.7705724203474957
+        },
+        "apple": {
+          "precision": 0.2878787878787879,
+          "recall": 0.75,
+          "f1": 0.41605839416058393,
+          "support": 76,
+          "average_precision": 0.5230017384237255
+        },
+        "sandwich": {
+          "precision": 0.31636363636363635,
+          "recall": 0.8877551020408163,
+          "f1": 0.46648793565683644,
+          "support": 98,
+          "average_precision": 0.623617787716283
+        },
+        "orange": {
+          "precision": 0.2980769230769231,
+          "recall": 0.7294117647058823,
+          "f1": 0.4232081911262799,
+          "support": 85,
+          "average_precision": 0.6218003284936107
+        },
+        "broccoli": {
+          "precision": 0.43537414965986393,
+          "recall": 0.9014084507042254,
+          "f1": 0.5871559633027523,
+          "support": 71,
+          "average_precision": 0.8469730016491263
+        },
+        "carrot": {
+          "precision": 0.3444976076555024,
+          "recall": 0.8888888888888888,
+          "f1": 0.496551724137931,
+          "support": 81,
+          "average_precision": 0.5974504968912647
+        },
+        "hot dog": {
+          "precision": 0.36752136752136755,
+          "recall": 0.8431372549019608,
+          "f1": 0.5119047619047619,
+          "support": 51,
+          "average_precision": 0.7768027181870943
+        },
+        "pizza": {
+          "precision": 0.7430167597765364,
+          "recall": 0.869281045751634,
+          "f1": 0.8012048192771084,
+          "support": 153,
+          "average_precision": 0.9013476266357558
+        },
+        "donut": {
+          "precision": 0.47368421052631576,
+          "recall": 0.8709677419354839,
+          "f1": 0.6136363636363636,
+          "support": 62,
+          "average_precision": 0.8156876703140171
+        },
+        "cake": {
+          "precision": 0.43700787401574803,
+          "recall": 0.8951612903225806,
+          "f1": 0.5873015873015873,
+          "support": 124,
+          "average_precision": 0.8369573234592776
+        },
+        "chair": {
+          "precision": 0.36806083650190113,
+          "recall": 0.8344827586206897,
+          "f1": 0.5108179419525066,
+          "support": 580,
+          "average_precision": 0.555096481100736
+        },
+        "couch": {
+          "precision": 0.4122340425531915,
+          "recall": 0.7948717948717948,
+          "f1": 0.542907180385289,
+          "support": 195,
+          "average_precision": 0.6567323878482546
+        },
+        "potted plant": {
+          "precision": 0.2099236641221374,
+          "recall": 0.6395348837209303,
+          "f1": 0.3160919540229885,
+          "support": 172,
+          "average_precision": 0.2777713255549892
+        },
+        "bed": {
+          "precision": 0.5038759689922481,
+          "recall": 0.87248322147651,
+          "f1": 0.6388206388206388,
+          "support": 149,
+          "average_precision": 0.8400596382376946
+        },
+        "dining table": {
+          "precision": 0.4430255402750491,
+          "recall": 0.9001996007984032,
+          "f1": 0.5938117182356814,
+          "support": 501,
+          "average_precision": 0.6968311755217522
+        },
+        "toilet": {
+          "precision": 0.7486910994764397,
+          "recall": 0.959731543624161,
+          "f1": 0.8411764705882353,
+          "support": 149,
+          "average_precision": 0.9451951267803549
+        },
+        "tv": {
+          "precision": 0.3986013986013986,
+          "recall": 0.8260869565217391,
+          "f1": 0.5377358490566038,
+          "support": 207,
+          "average_precision": 0.7141551289391586
+        },
+        "laptop": {
+          "precision": 0.5166666666666667,
+          "recall": 0.8469945355191257,
+          "f1": 0.6418219461697723,
+          "support": 183,
+          "average_precision": 0.7368057565711207
+        },
+        "mouse": {
+          "precision": 0.418848167539267,
+          "recall": 0.9090909090909091,
+          "f1": 0.5734767025089605,
+          "support": 88,
+          "average_precision": 0.8076995403964711
+        },
+        "remote": {
+          "precision": 0.34831460674157305,
+          "recall": 0.8551724137931035,
+          "f1": 0.49500998003992014,
+          "support": 145,
+          "average_precision": 0.7676019286820661
+        },
+        "keyboard": {
+          "precision": 0.47317073170731705,
+          "recall": 0.9150943396226415,
+          "f1": 0.6237942122186495,
+          "support": 106,
+          "average_precision": 0.8339688452707621
+        },
+        "cell phone": {
+          "precision": 0.3432203389830508,
+          "recall": 0.7570093457943925,
+          "f1": 0.47230320699708456,
+          "support": 214,
+          "average_precision": 0.6613560804288462
+        },
+        "microwave": {
+          "precision": 0.26804123711340205,
+          "recall": 0.9629629629629629,
+          "f1": 0.41935483870967744,
+          "support": 54,
+          "average_precision": 0.4600688685742055
+        },
+        "oven": {
+          "precision": 0.49528301886792453,
+          "recall": 0.9130434782608695,
+          "f1": 0.6422018348623854,
+          "support": 115,
+          "average_precision": 0.7118975091232013
+        },
+        "toaster": {
+          "precision": 0.053691275167785234,
+          "recall": 1.0,
+          "f1": 0.10191082802547771,
+          "support": 8,
+          "average_precision": 0.14479584898591638
+        },
+        "sink": {
+          "precision": 0.47506561679790027,
+          "recall": 0.9679144385026738,
+          "f1": 0.6373239436619719,
+          "support": 187,
+          "average_precision": 0.8747873611645299
+        },
+        "refrigerator": {
+          "precision": 0.38839285714285715,
+          "recall": 0.8613861386138614,
+          "f1": 0.5353846153846153,
+          "support": 101,
+          "average_precision": 0.6495510854615592
+        },
+        "book": {
+          "precision": 0.26262626262626265,
+          "recall": 0.7913043478260869,
+          "f1": 0.39436619718309857,
+          "support": 230,
+          "average_precision": 0.4314640606286313
+        },
+        "clock": {
+          "precision": 0.40425531914893614,
+          "recall": 0.7450980392156863,
+          "f1": 0.5241379310344828,
+          "support": 204,
+          "average_precision": 0.731764908926601
+        },
+        "vase": {
+          "precision": 0.3067484662576687,
+          "recall": 0.7299270072992701,
+          "f1": 0.4319654427645788,
+          "support": 137,
+          "average_precision": 0.6149085439675317
+        },
+        "scissors": {
+          "precision": 0.18421052631578946,
+          "recall": 0.75,
+          "f1": 0.29577464788732394,
+          "support": 28,
+          "average_precision": 0.7320208126548903
+        },
+        "teddy bear": {
+          "precision": 0.474025974025974,
+          "recall": 0.776595744680851,
+          "f1": 0.5887096774193549,
+          "support": 94,
+          "average_precision": 0.7822048808752889
+        },
+        "hair drier": {
+          "precision": 0.075,
+          "recall": 1.0,
+          "f1": 0.13953488372093023,
+          "support": 9,
+          "average_precision": 0.49737341930324386
+        },
+        "toothbrush": {
+          "precision": 0.19852941176470587,
+          "recall": 0.7941176470588235,
+          "f1": 0.3176470588235294,
+          "support": 34,
+          "average_precision": 0.6999550714358931
+        }
+      }
+    }
+  },
+  "training_run": {
+    "config": {
+      "backbone": "efficientnetb0",
+      "rnn": "gru",
+      "rnn_units": 64,
+      "bidirectional": true,
+      "embedding": "word2vec",
+      "embedding_dim": 128,
+      "fusion_layers": 3,
+      "fusion_units": 256,
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "fusion_training": "two_stage",
+      "caption_mask_prob": 0.0,
+      "caption_drop_prob": 0.0
+    },
+    "epochs_requested": 12,
+    "fine_tune": true,
+    "embedding": {
+      "embedding": "word2vec",
+      "coverage": 0.5926,
+      "word2vec_vocabulary": 6836
+    },
+    "tensorflow": "2.21.0",
+    "models": {
+      "image_only": {
+        "epochs_completed": 7,
+        "seconds": 857,
+        "history": {
+          "frozen_phase": {
+            "loss": [
+              0.34824031591415405,
+              0.2644709646701813,
+              0.23962117731571198,
+              0.22033052146434784,
+              0.20477603375911713
+            ],
+            "val_loss": [
+              0.2828359305858612,
+              0.27515169978141785,
+              0.2748234272003174,
+              0.2806209921836853,
+              0.2835913896560669
+            ]
+          },
+          "fine_tune_phase": {
+            "loss": [
+              0.20573721826076508,
+              0.1829361468553543
+            ],
+            "val_loss": [
+              0.26924848556518555,
+              0.27688106894493103
+            ]
+          }
+        },
+        "config": {
+          "backbone": "efficientnetb0",
+          "rnn": "gru",
+          "rnn_units": 64,
+          "bidirectional": true,
+          "embedding": "word2vec",
+          "embedding_dim": 128,
+          "fusion_layers": 3,
+          "fusion_units": 256,
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 16,
+          "fusion_training": "two_stage",
+          "caption_mask_prob": 0.0,
+          "caption_drop_prob": 0.0
+        }
+      },
+      "text_only": {
+        "epochs_completed": 7,
+        "seconds": 80,
+        "history": {
+          "frozen_phase": {
+            "loss": [
+              0.40972843766212463,
+              0.26890042424201965,
+              0.2419721484184265,
+              0.2238270789384842,
+              0.208792045712471,
+              0.19193892180919647,
+              0.1781633347272873
+            ],
+            "val_loss": [
+              0.2704192101955414,
+              0.2426409274339676,
+              0.23254026472568512,
+              0.2304980307817459,
+              0.22819258272647858,
+              0.23354049026966095,
+              0.24058149755001068
+            ]
+          }
+        },
+        "config": {
+          "backbone": "efficientnetb0",
+          "rnn": "gru",
+          "rnn_units": 64,
+          "bidirectional": true,
+          "embedding": "word2vec",
+          "embedding_dim": 128,
+          "fusion_layers": 3,
+          "fusion_units": 256,
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 16,
+          "fusion_training": "two_stage",
+          "caption_mask_prob": 0.0,
+          "caption_drop_prob": 0.0
+        }
+      },
+      "multimodal": {
+        "epochs_completed": 10,
+        "seconds": 1464,
+        "history": {
+          "fusion_head": {
+            "loss": [
+              0.33354267477989197,
+              0.24013201892375946,
+              0.2227204591035843,
+              0.21432186663150787,
+              0.20951122045516968
+            ],
+            "val_loss": [
+              0.24656341969966888,
+              0.23668812215328217,
+              0.23018433153629303,
+              0.23119917511940002,
+              0.23093640804290771
+            ]
+          },
+          "branch_fine_tune": {
+            "loss": [
+              0.2060619294643402,
+              0.20043937861919403,
+              0.1948457658290863,
+              0.19220088422298431,
+              0.19008153676986694
+            ],
+            "val_loss": [
+              0.22606416046619415,
+              0.22462280094623566,
+              0.22419311106204987,
+              0.22482356429100037,
+              0.22565233707427979
+            ]
+          },
+          "transferred_layers": [
+            "image_encoder",
+            "image_projection",
+            "word_embedding",
+            "bidirectional_gru",
+            "text_projection"
+          ]
+        },
+        "config": {
+          "backbone": "efficientnetb0",
+          "rnn": "gru",
+          "rnn_units": 64,
+          "bidirectional": true,
+          "embedding": "word2vec",
+          "embedding_dim": 128,
+          "fusion_layers": 3,
+          "fusion_units": 256,
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 16,
+          "fusion_training": "two_stage",
+          "caption_mask_prob": 0.0,
+          "caption_drop_prob": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "dataset": "PASCAL VOC 2007 test",
+  "photos": 4952,
+  "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "boat",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "bottle",
+    "chair",
+    "couch",
+    "potted plant",
+    "dining table",
+    "tv"
+  ],
+  "support": {
+    "person": 2097,
+    "bicycle": 250,
+    "car": 775,
+    "motorcycle": 233,
+    "airplane": 205,
+    "bus": 183,
+    "train": 259,
+    "boat": 176,
+    "bird": 289,
+    "cat": 332,
+    "dog": 433,
+    "horse": 279,
+    "sheep": 98,
+    "cow": 127,
+    "bottle": 240,
+    "chair": 545,
+    "couch": 355,
+    "potted plant": 254,
+    "dining table": 247,
+    "tv": 255
+  },
+  "metrics": {
+    "image_only": {
+      "threshold": 0.5,
+      "macro_precision": 0.5588435667782408,
+      "macro_recall": 0.8751361997347507,
+      "macro_f1": 0.6660365941048607,
+      "micro_precision": 0.5321050134429859,
+      "micro_recall": 0.8816823899371069,
+      "micro_f1": 0.6636749186310287,
+      "mean_average_precision": 0.8072956062889924,
+      "exact_match_accuracy": 0.3255250403877221,
+      "num_images": 4952,
+      "per_class": {
+        "person": {
+          "precision": 0.7562854825628548,
+          "recall": 0.8893657606103959,
+          "f1": 0.8174446635985098,
+          "support": 2097,
+          "average_precision": 0.9284116371901076
+        },
+        "bicycle": {
+          "precision": 0.59375,
+          "recall": 0.836,
+          "f1": 0.6943521594684385,
+          "support": 250,
+          "average_precision": 0.8244810986939246
+        },
+        "car": {
+          "precision": 0.5359877488514548,
+          "recall": 0.9032258064516129,
+          "f1": 0.6727534839019702,
+          "support": 775,
+          "average_precision": 0.7775054542639225
+        },
+        "motorcycle": {
+          "precision": 0.5060827250608273,
+          "recall": 0.8927038626609443,
+          "f1": 0.6459627329192547,
+          "support": 233,
+          "average_precision": 0.8944833976261384
+        },
+        "airplane": {
+          "precision": 0.897196261682243,
+          "recall": 0.9365853658536586,
+          "f1": 0.9164677804295943,
+          "support": 205,
+          "average_precision": 0.9724890127051226
+        },
+        "bus": {
+          "precision": 0.5160256410256411,
+          "recall": 0.8797814207650273,
+          "f1": 0.6505050505050505,
+          "support": 183,
+          "average_precision": 0.8589488807720566
+        },
+        "train": {
+          "precision": 0.8145695364238411,
+          "recall": 0.9498069498069498,
+          "f1": 0.8770053475935828,
+          "support": 259,
+          "average_precision": 0.9632895803706347
+        },
+        "boat": {
+          "precision": 0.6926406926406926,
+          "recall": 0.9090909090909091,
+          "f1": 0.7862407862407862,
+          "support": 176,
+          "average_precision": 0.8915630571852275
+        },
+        "bird": {
+          "precision": 0.7177177177177178,
+          "recall": 0.8269896193771626,
+          "f1": 0.7684887459807074,
+          "support": 289,
+          "average_precision": 0.8618403489278667
+        },
+        "cat": {
+          "precision": 0.599609375,
+          "recall": 0.9246987951807228,
+          "f1": 0.7274881516587678,
+          "support": 332,
+          "average_precision": 0.9058814166842482
+        },
+        "dog": {
+          "precision": 0.6810035842293907,
+          "recall": 0.8775981524249422,
+          "f1": 0.7669021190716448,
+          "support": 433,
+          "average_precision": 0.8799228855278327
+        },
+        "horse": {
+          "precision": 0.7408536585365854,
+          "recall": 0.8709677419354839,
+          "f1": 0.800658978583196,
+          "support": 279,
+          "average_precision": 0.9066228798232232
+        },
+        "sheep": {
+          "precision": 0.551948051948052,
+          "recall": 0.8673469387755102,
+          "f1": 0.6746031746031746,
+          "support": 98,
+          "average_precision": 0.8608742675974482
+        },
+        "cow": {
+          "precision": 0.5645161290322581,
+          "recall": 0.8267716535433071,
+          "f1": 0.670926517571885,
+          "support": 127,
+          "average_precision": 0.8205341631909819
+        },
+        "bottle": {
+          "precision": 0.19796954314720813,
+          "recall": 0.8125,
+          "f1": 0.3183673469387755,
+          "support": 240,
+          "average_precision": 0.4251597680147534
+        },
+        "chair": {
+          "precision": 0.36771300448430494,
+          "recall": 0.9027522935779817,
+          "f1": 0.5225703664365374,
+          "support": 545,
+          "average_precision": 0.653525503298022
+        },
+        "couch": {
+          "precision": 0.3939393939393939,
+          "recall": 0.8422535211267606,
+          "f1": 0.5368043087971275,
+          "support": 355,
+          "average_precision": 0.6188175204110306
+        },
+        "potted plant": {
+          "precision": 0.3227953410981697,
+          "recall": 0.7637795275590551,
+          "f1": 0.45380116959064326,
+          "support": 254,
+          "average_precision": 0.5414521614416106
+        },
+        "dining table": {
+          "precision": 0.291044776119403,
+          "recall": 0.9473684210526315,
+          "f1": 0.445290199809705,
+          "support": 247,
+          "average_precision": 0.7752179211531145
+        },
+        "tv": {
+          "precision": 0.4352226720647773,
+          "recall": 0.8431372549019608,
+          "f1": 0.5740987983978638,
+          "support": 255,
+          "average_precision": 0.7848911709025832
+        }
+      }
+    },
+    "multimodal_no_caption": {
+      "threshold": 0.5,
+      "macro_precision": 0.4398531329281389,
+      "macro_recall": 0.806524925516238,
+      "macro_f1": 0.5085562324471071,
+      "micro_precision": 0.33832965183548963,
+      "micro_recall": 0.8428983228511531,
+      "micro_f1": 0.48284920813630566,
+      "mean_average_precision": 0.6461847232111628,
+      "exact_match_accuracy": 0.09046849757673667,
+      "num_images": 4952,
+      "per_class": {
+        "person": {
+          "precision": 0.5843222985633979,
+          "recall": 0.8922269909394372,
+          "f1": 0.7061709756557841,
+          "support": 2097,
+          "average_precision": 0.758035067697381
+        },
+        "bicycle": {
+          "precision": 0.2584415584415584,
+          "recall": 0.796,
+          "f1": 0.39019607843137255,
+          "support": 250,
+          "average_precision": 0.5356339472300677
+        },
+        "car": {
+          "precision": 0.3678391959798995,
+          "recall": 0.944516129032258,
+          "f1": 0.5294755877034358,
+          "support": 775,
+          "average_precision": 0.62199134973456
+        },
+        "motorcycle": {
+          "precision": 0.8392857142857143,
+          "recall": 0.6051502145922747,
+          "f1": 0.7032418952618454,
+          "support": 233,
+          "average_precision": 0.753460002325538
+        },
+        "airplane": {
+          "precision": 0.9230769230769231,
+          "recall": 0.7024390243902439,
+          "f1": 0.7977839335180056,
+          "support": 205,
+          "average_precision": 0.8608629331674771
+        },
+        "bus": {
+          "precision": 0.31094049904030713,
+          "recall": 0.8852459016393442,
+          "f1": 0.4602272727272727,
+          "support": 183,
+          "average_precision": 0.6124524748681441
+        },
+        "train": {
+          "precision": 0.851528384279476,
+          "recall": 0.752895752895753,
+          "f1": 0.7991803278688525,
+          "support": 259,
+          "average_precision": 0.8429291984197282
+        },
+        "boat": {
+          "precision": 0.6475409836065574,
+          "recall": 0.8977272727272727,
+          "f1": 0.7523809523809524,
+          "support": 176,
+          "average_precision": 0.8631091545483549
+        },
+        "bird": {
+          "precision": 0.5581395348837209,
+          "recall": 0.16608996539792387,
+          "f1": 0.256,
+          "support": 289,
+          "average_precision": 0.3561613609837821
+        },
+        "cat": {
+          "precision": 0.516245487364621,
+          "recall": 0.8614457831325302,
+          "f1": 0.6455981941309256,
+          "support": 332,
+          "average_precision": 0.8244760962912382
+        },
+        "dog": {
+          "precision": 0.3389830508474576,
+          "recall": 0.8775981524249422,
+          "f1": 0.48906048906048905,
+          "support": 433,
+          "average_precision": 0.7556119892205724
+        },
+        "horse": {
+          "precision": 0.545662100456621,
+          "recall": 0.8566308243727598,
+          "f1": 0.6666666666666666,
+          "support": 279,
+          "average_precision": 0.8409231406982871
+        },
+        "sheep": {
+          "precision": 0.23743016759776536,
+          "recall": 0.8673469387755102,
+          "f1": 0.37280701754385964,
+          "support": 98,
+          "average_precision": 0.6434657749269772
+        },
+        "cow": {
+          "precision": 0.5394736842105263,
+          "recall": 0.6456692913385826,
+          "f1": 0.5878136200716846,
+          "support": 127,
+          "average_precision": 0.6342443750586907
+        },
+        "bottle": {
+          "precision": 0.0988962472406181,
+          "recall": 0.9333333333333333,
+          "f1": 0.17884231536926148,
+          "support": 240,
+          "average_precision": 0.309053021092186
+        },
+        "chair": {
+          "precision": 0.20192307692307693,
+          "recall": 0.963302752293578,
+          "f1": 0.3338632750397456,
+          "support": 545,
+          "average_precision": 0.5701829163449225
+        },
+        "couch": {
+          "precision": 0.3259176863181313,
+          "recall": 0.8253521126760563,
+          "f1": 0.46730462519936206,
+          "support": 355,
+          "average_precision": 0.4716242786378574
+        },
+        "potted plant": {
+          "precision": 0.21058091286307054,
+          "recall": 0.7992125984251969,
+          "f1": 0.3333333333333333,
+          "support": 254,
+          "average_precision": 0.3884809169567512
+        },
+        "dining table": {
+          "precision": 0.16243315508021391,
+          "recall": 0.9838056680161943,
+          "f1": 0.27882960413080893,
+          "support": 247,
+          "average_precision": 0.6393018967999692
+        },
+        "tv": {
+          "precision": 0.2784019975031211,
+          "recall": 0.8745098039215686,
+          "f1": 0.42234848484848486,
+          "support": 255,
+          "average_precision": 0.6416945692207685
+        }
+      }
+    }
+  },
+  "seconds_cpu": 216.4
+}

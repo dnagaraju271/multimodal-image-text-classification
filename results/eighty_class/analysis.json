@@ -1,0 +1,670 @@
+{
+  "split": "official_val",
+  "images": 5000,
+  "captions_changed_by_masking": 4906,
+  "masked_captions_still_with_class_word": 0,
+  "class_words": {
+    "person": [
+      "person",
+      "persons",
+      "people",
+      "man",
+      "men",
+      "woman",
+      "women",
+      "boy",
+      "boys",
+      "girl",
+      "girls",
+      "child",
+      "children",
+      "kid",
+      "kids",
+      "guy",
+      "guys",
+      "lady",
+      "ladies",
+      "player",
+      "players",
+      "skier",
+      "skiers",
+      "surfer",
+      "surfers",
+      "skateboarder",
+      "skateboarders",
+      "snowboarder",
+      "snowboarders",
+      "rider",
+      "riders",
+      "baby",
+      "babies",
+      "toddler",
+      "toddlers",
+      "adult",
+      "adults",
+      "teenager",
+      "teenagers",
+      "someone",
+      "crowd"
+    ],
+    "bicycle": [
+      "bicycle",
+      "bicycles",
+      "bike",
+      "bikes",
+      "biking",
+      "biker",
+      "bikers",
+      "cyclist",
+      "cyclists",
+      "cycling"
+    ],
+    "car": [
+      "car",
+      "cars",
+      "automobile",
+      "automobiles",
+      "sedan",
+      "sedans",
+      "taxi",
+      "taxis",
+      "cab",
+      "cabs",
+      "suv"
+    ],
+    "motorcycle": [
+      "motorcycle",
+      "motorcycles",
+      "motorbike",
+      "motorbikes",
+      "motorcyclist",
+      "motorcyclists",
+      "moped",
+      "mopeds",
+      "scooter",
+      "scooters"
+    ],
+    "airplane": [
+      "airplane",
+      "airplanes",
+      "aeroplane",
+      "aeroplanes",
+      "plane",
+      "planes",
+      "jet",
+      "jets",
+      "airliner",
+      "airliners",
+      "aircraft"
+    ],
+    "bus": [
+      "bus",
+      "buses",
+      "busses"
+    ],
+    "train": [
+      "train",
+      "trains",
+      "locomotive",
+      "locomotives",
+      "subway"
+    ],
+    "truck": [
+      "truck",
+      "trucks",
+      "lorry",
+      "pickup"
+    ],
+    "boat": [
+      "boat",
+      "boats",
+      "ship",
+      "ships",
+      "sailboat",
+      "sailboats",
+      "canoe",
+      "canoes",
+      "kayak",
+      "kayaks",
+      "yacht",
+      "yachts",
+      "ferry"
+    ],
+    "traffic light": [
+      "traffic light",
+      "traffic lights",
+      "stoplight",
+      "stoplights",
+      "traffic signal",
+      "traffic signals"
+    ],
+    "fire hydrant": [
+      "fire hydrant",
+      "fire hydrants",
+      "hydrant",
+      "hydrants"
+    ],
+    "stop sign": [
+      "stop sign",
+      "stop signs"
+    ],
+    "parking meter": [
+      "parking meter",
+      "parking meters",
+      "meter",
+      "meters"
+    ],
+    "bench": [
+      "bench",
+      "benches"
+    ],
+    "bird": [
+      "bird",
+      "birds",
+      "seagull",
+      "seagulls",
+      "gull",
+      "gulls",
+      "pigeon",
+      "pigeons",
+      "duck",
+      "ducks",
+      "parrot",
+      "parrots",
+      "goose",
+      "geese",
+      "swan",
+      "swans"
+    ],
+    "cat": [
+      "cat",
+      "cats",
+      "kitten",
+      "kittens",
+      "kitty"
+    ],
+    "dog": [
+      "dog",
+      "dogs",
+      "puppy",
+      "puppies",
+      "pup"
+    ],
+    "horse": [
+      "horse",
+      "horses",
+      "pony",
+      "ponies"
+    ],
+    "sheep": [
+      "sheep",
+      "lamb",
+      "lambs"
+    ],
+    "cow": [
+      "cow",
+      "cows",
+      "cattle",
+      "bull",
+      "bulls",
+      "calf"
+    ],
+    "elephant": [
+      "elephant",
+      "elephants"
+    ],
+    "bear": [
+      "bear",
+      "bears"
+    ],
+    "zebra": [
+      "zebra",
+      "zebras"
+    ],
+    "giraffe": [
+      "giraffe",
+      "giraffes"
+    ],
+    "backpack": [
+      "backpack",
+      "backpacks"
+    ],
+    "umbrella": [
+      "umbrella",
+      "umbrellas",
+      "parasol"
+    ],
+    "handbag": [
+      "handbag",
+      "handbags",
+      "purse",
+      "purses"
+    ],
+    "tie": [
+      "tie",
+      "ties",
+      "necktie"
+    ],
+    "suitcase": [
+      "suitcase",
+      "suitcases",
+      "luggage"
+    ],
+    "frisbee": [
+      "frisbee",
+      "frisbees"
+    ],
+    "skis": [
+      "skis",
+      "ski",
+      "skiing"
+    ],
+    "snowboard": [
+      "snowboard",
+      "snowboards",
+      "snowboarding"
+    ],
+    "sports ball": [
+      "ball",
+      "balls",
+      "soccer",
+      "football",
+      "baseball",
+      "basketball",
+      "volleyball"
+    ],
+    "kite": [
+      "kite",
+      "kites"
+    ],
+    "baseball bat": [
+      "baseball bat",
+      "bat",
+      "bats"
+    ],
+    "baseball glove": [
+      "baseball glove",
+      "glove",
+      "gloves",
+      "mitt"
+    ],
+    "skateboard": [
+      "skateboard",
+      "skateboards",
+      "skateboarding"
+    ],
+    "surfboard": [
+      "surfboard",
+      "surfboards",
+      "surfing"
+    ],
+    "tennis racket": [
+      "tennis racket",
+      "racket",
+      "rackets",
+      "racquet",
+      "racquets"
+    ],
+    "bottle": [
+      "bottle",
+      "bottles"
+    ],
+    "wine glass": [
+      "wine glass",
+      "wine glasses"
+    ],
+    "cup": [
+      "cup",
+      "cups",
+      "mug",
+      "mugs"
+    ],
+    "fork": [
+      "fork",
+      "forks"
+    ],
+    "knife": [
+      "knife",
+      "knives"
+    ],
+    "spoon": [
+      "spoon",
+      "spoons"
+    ],
+    "bowl": [
+      "bowl",
+      "bowls"
+    ],
+    "banana": [
+      "banana",
+      "bananas"
+    ],
+    "apple": [
+      "apple",
+      "apples"
+    ],
+    "sandwich": [
+      "sandwich",
+      "sandwiches"
+    ],
+    "orange": [
+      "orange",
+      "oranges"
+    ],
+    "broccoli": [
+      "broccoli"
+    ],
+    "carrot": [
+      "carrot",
+      "carrots"
+    ],
+    "hot dog": [
+      "hot dog",
+      "hot dogs",
+      "hotdog",
+      "hotdogs"
+    ],
+    "pizza": [
+      "pizza",
+      "pizzas"
+    ],
+    "donut": [
+      "donut",
+      "donuts",
+      "doughnut",
+      "doughnuts"
+    ],
+    "cake": [
+      "cake",
+      "cakes",
+      "cupcake",
+      "cupcakes"
+    ],
+    "chair": [
+      "chair",
+      "chairs"
+    ],
+    "couch": [
+      "couch",
+      "couches",
+      "sofa",
+      "sofas"
+    ],
+    "potted plant": [
+      "potted plant",
+      "potted plants",
+      "plant",
+      "plants"
+    ],
+    "bed": [
+      "bed",
+      "beds"
+    ],
+    "dining table": [
+      "dining table",
+      "table",
+      "tables"
+    ],
+    "toilet": [
+      "toilet",
+      "toilets"
+    ],
+    "tv": [
+      "tv",
+      "tvs",
+      "television",
+      "televisions"
+    ],
+    "laptop": [
+      "laptop",
+      "laptops",
+      "notebook"
+    ],
+    "mouse": [
+      "mouse",
+      "mice"
+    ],
+    "remote": [
+      "remote",
+      "remotes",
+      "controller",
+      "controllers"
+    ],
+    "keyboard": [
+      "keyboard",
+      "keyboards"
+    ],
+    "cell phone": [
+      "cell phone",
+      "cell phones",
+      "cellphone",
+      "cellphones",
+      "phone",
+      "phones",
+      "smartphone"
+    ],
+    "microwave": [
+      "microwave",
+      "microwaves"
+    ],
+    "oven": [
+      "oven",
+      "ovens",
+      "stove"
+    ],
+    "toaster": [
+      "toaster",
+      "toasters"
+    ],
+    "sink": [
+      "sink",
+      "sinks"
+    ],
+    "refrigerator": [
+      "refrigerator",
+      "refrigerators",
+      "fridge",
+      "fridges"
+    ],
+    "book": [
+      "book",
+      "books"
+    ],
+    "clock": [
+      "clock",
+      "clocks"
+    ],
+    "vase": [
+      "vase",
+      "vases"
+    ],
+    "scissors": [
+      "scissors"
+    ],
+    "teddy bear": [
+      "teddy bear",
+      "teddy bears",
+      "teddy"
+    ],
+    "hair drier": [
+      "hair drier",
+      "hair dryer",
+      "hairdryer",
+      "blow dryer"
+    ],
+    "toothbrush": [
+      "toothbrush",
+      "toothbrushes"
+    ]
+  },
+  "image_only_independent_of_caption": true,
+  "caption_robustness": {
+    "original": {
+      "image_only": {
+        "macro_f1": 0.5386936556311364,
+        "micro_f1": 0.558641975308642,
+        "mean_average_precision": 0.6471985569632419,
+        "exact_match_accuracy": 0.1474
+      },
+      "text_only": {
+        "macro_f1": 0.5990593652767515,
+        "micro_f1": 0.5639902456647399,
+        "mean_average_precision": 0.739210704435215,
+        "exact_match_accuracy": 0.1516
+      },
+      "multimodal": {
+        "macro_f1": 0.5932868783706665,
+        "micro_f1": 0.5788521319537884,
+        "mean_average_precision": 0.7331371719961931,
+        "exact_match_accuracy": 0.1932
+      }
+    },
+    "class_words_removed": {
+      "image_only": {
+        "macro_f1": 0.5386936556311364,
+        "micro_f1": 0.558641975308642,
+        "mean_average_precision": 0.6471985569632419,
+        "exact_match_accuracy": 0.1474
+      },
+      "text_only": {
+        "macro_f1": 0.4244233655688549,
+        "micro_f1": 0.47158262897114545,
+        "mean_average_precision": 0.4658313569954068,
+        "exact_match_accuracy": 0.0556
+      },
+      "multimodal": {
+        "macro_f1": 0.5058518118884122,
+        "micro_f1": 0.520005506102597,
+        "mean_average_precision": 0.6077608052072988,
+        "exact_match_accuracy": 0.106
+      }
+    },
+    "no_caption": {
+      "image_only": {
+        "macro_f1": 0.5386936556311364,
+        "micro_f1": 0.558641975308642,
+        "mean_average_precision": 0.6471985569632419,
+        "exact_match_accuracy": 0.1474
+      },
+      "text_only": {
+        "macro_f1": 0.021077510335499542,
+        "micro_f1": 0.19681133422415845,
+        "mean_average_precision": 0.0365775,
+        "exact_match_accuracy": 0.0
+      },
+      "multimodal": {
+        "macro_f1": 0.3888870004002949,
+        "micro_f1": 0.3868572809834594,
+        "mean_average_precision": 0.48407746663236983,
+        "exact_match_accuracy": 0.046
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "resamples": 2000,
+    "comparisons": {
+      "multimodal_vs_text_only": {
+        "macro_f1": {
+          "difference": -0.005772486906085006,
+          "ci95": [
+            -0.010084348026801748,
+            -0.001573423519794645
+          ],
+          "share_of_resamples_above_zero": 0.0055
+        },
+        "micro_f1": {
+          "difference": 0.014861886289048498,
+          "ci95": [
+            0.011152406470089058,
+            0.018541433510447722
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "mean_average_precision": {
+          "difference": -0.006073532439021867,
+          "ci95": [
+            -0.012649772488783106,
+            0.000419274305508981
+          ],
+          "share_of_resamples_above_zero": 0.038
+        },
+        "exact_match_accuracy": {
+          "difference": 0.0416,
+          "ci95": [
+            0.03359499999999999,
+            0.04999999999999999
+          ],
+          "share_of_resamples_above_zero": 1.0
+        }
+      },
+      "multimodal_vs_image_only": {
+        "macro_f1": {
+          "difference": 0.054593222739530156,
+          "ci95": [
+            0.04891195812217784,
+            0.06048939518137299
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "micro_f1": {
+          "difference": 0.02021015664514636,
+          "ci95": [
+            0.015601904845537784,
+            0.02475082200957039
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "mean_average_precision": {
+          "difference": 0.0859386150329512,
+          "ci95": [
+            0.07705906726883255,
+            0.09337318910189847
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "exact_match_accuracy": {
+          "difference": 0.04580000000000001,
+          "ci95": [
+            0.03620000000000001,
+            0.055400000000000005
+          ],
+          "share_of_resamples_above_zero": 1.0
+        }
+      },
+      "text_only_vs_image_only": {
+        "macro_f1": {
+          "difference": 0.06036570964561516,
+          "ci95": [
+            0.054126054778075805,
+            0.06668331550833417
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "micro_f1": {
+          "difference": 0.005348270356097862,
+          "ci95": [
+            -0.0001957548112401008,
+            0.010637420611272994
+          ],
+          "share_of_resamples_above_zero": 0.9725
+        },
+        "mean_average_precision": {
+          "difference": 0.09201214747197306,
+          "ci95": [
+            0.08197880906523088,
+            0.09982046181884045
+          ],
+          "share_of_resamples_above_zero": 1.0
+        },
+        "exact_match_accuracy": {
+          "difference": 0.004200000000000009,
+          "ci95": [
+            -0.006199999999999983,
+            0.014600000000000002
+          ],
+          "share_of_resamples_above_zero": 0.7855
+        }
+      }
+    }
+  }
+}
