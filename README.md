@@ -20,7 +20,7 @@ This project tests whether combining a photo with its caption classifies objects
 
 ## Results
 
-Held-out evaluation on 750 official COCO val2017 images, used once, after all model selection was done on train2017:
+Version 1, held-out evaluation on 750 official COCO val2017 images, used once, after all model selection was done on train2017 (these files are kept under the Git tag `seven-class-v1`):
 
 | Model | Macro-F1 | Micro-F1 | mAP | Exact match |
 |---|---:|---:|---:|---:|
@@ -45,7 +45,22 @@ To check how the image model works outside COCO, it was run on the PASCAL VOC 20
 | 1,958 photos with at least one of the seven classes | Macro-F1 **0.855**, mAP **0.960**, 95% of the classes present found |
 | 2,994 photos with none of the seven classes | A false label on **95%** of them; the highest score still separates the two groups with AUROC 0.93 |
 
-The second row is the main limitation: every training image contained at least one class, so the model never learned to answer "none". Training with such photos and choosing the threshold on held-out data is the next step. Script: [scripts/eval_voc2007.py](scripts/eval_voc2007.py); results: [results/real_world/voc2007_results.json](results/real_world/voc2007_results.json). A narrated demo video (1 min 45 s) is in [docs/linkedin/](docs/linkedin/).
+The second row was the main limitation of version 1: every training image contained at least one class, so the model never learned to answer "none". A narrated demo video of version 1 (1 min 45 s) is in [docs/linkedin/](docs/linkedin/).
+
+### Update: training with photos that contain none of the classes
+
+The models were retrained with 2,000 extra train2017 photos that contain none of the seven classes, each with its own captions. Everything else stayed the same. The class weights are still counted on photos that contain a class. Per-class thresholds were chosen on the early-stopping split of train2017, never on a test set.
+
+| Test | Version 1 | Updated, threshold 0.5 | Updated, tuned thresholds |
+|---|---:|---:|---:|
+| VOC 2007: false labels on 2,994 photos without a class (image model) | 95.3% | 42.3% | **27.3%** |
+| VOC 2007: macro-F1 on 1,958 photos with a class (image model) | 0.855 | 0.862 | **0.868** |
+| COCO val2017: false labels on 500 photos without a class (image / text / fusion) | not measured | 29.6% / 20.8% / 20.0% | 23.0% / 9.8% / 12.0% |
+| COCO val2017: macro-F1 on the 750 photos with a class (image / text / fusion) | 0.750 / 0.856 / 0.858 | 0.752 / 0.844 / 0.845 | |
+
+False labels drop sharply, while scores on photos that contain a class stay about the same. The files in [results/](results/) now hold the updated run, and [results/real_world/voc2007_results.json](results/real_world/voc2007_results.json) holds its VOC test (script: [scripts/eval_voc2007.py](scripts/eval_voc2007.py)). The live demo still runs version 1 and will be updated to these models.
+
+An 80-class version (all COCO object types) was also trained as a scaling experiment. It is kept on the branch [`eighty-classes`](../../tree/eighty-classes): COCO val2017 mAP 0.647 for the image model, and VOC 2007 macro-F1 0.666 on its 20 classes.
 
 ### Model selection
 
@@ -121,4 +136,4 @@ Endpoints: `GET /api/health`, `GET /api/models/status`, `GET /api/metrics`, `POS
 
 ## Limitations
 
-COCO captions name the object far more reliably than real-world text, which favours the text model. The subset has 3,750 images, so differences under about 0.01 macro-F1 cannot be separated from chance. Training ran on a CPU, which limited fine-tuning. The models were trained only on photos containing at least one of the classes, so on photos with none of them they still raise a label 95% of the time (see the real-world test above). Section 10 of the report covers these and the next steps.
+COCO captions name the object far more reliably than real-world text, which favours the text model. The subset has 3,750 images, so differences under about 0.01 macro-F1 cannot be separated from chance. Training ran on a CPU, which limited fine-tuning. Version 1 was trained only on photos containing at least one of the classes, so on photos with none of them it raised a label 95% of the time; the updated models bring this to 27% (see the update above), but not to zero. Section 10 of the report covers these and the next steps.
